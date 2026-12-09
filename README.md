@@ -1,16 +1,15 @@
-# PackWise, step 03: Load the local catalog, generate starter lists, add the TripSession facade
+# PackWise, step 04: Add compliance rules and the Observer pattern
 
-Reads destinations and starter items from local JSON and builds a starter packing list per trip purpose (Strategy + Template Method). TripSession becomes the single entry point (Facade).
+Every change to the trip now notifies observers that re-run the checks: overflow alerts, airline limits, aviation security and customs bans.
 
 ## What this step adds
-- resources/data/destinations.json, items.json
-- ItemTemplate (matches season / purpose, scales per-day items)
-- service/: CatalogRepository + DataRepository
-- PackingStrategy, AbstractPackingStrategy, Business / Tourism / Outdoor strategies, PackingStrategyFactory
-- TripSession facade: createTrip (starts with the tier's bags), add / edit / move / remove items, add / remove bags
-- PackWiseTest (use-case tests)
+- policy/: ComplianceRule, ComplianceFinding, ComplianceSeverity
+- AirlineLimitRule (size, weight, extra-bag warning), SecurityRule (100 ml liquids, lithium batteries, 27,000 mAh), CustomsProhibitionRule
+- service/: TripObserver, FindingProvider, CapacityObserver, ComplianceObserver
+- TripSession registers and notifies observers
+- TestFixture wiring the observers
 
-**Tests:** 16 tests
+**Tests:** 20 tests
 
 ## Run it
 Requires Java 21+.
