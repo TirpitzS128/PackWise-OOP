@@ -1,7 +1,7 @@
 package com.packwise.model;
 
 /**
- * Factory for the preset bags. Creates the n-th bag of a category.
+ * Factory for the preset bags. Creates the n-th bag of a category and rebuilds a saved bag from its id.
  * Bag ids always look like "<prefix>-<number>" (personal-1, carryon-2, checked-1, ...).
  */
 public final class LuggageFactory {
@@ -25,6 +25,21 @@ public final class LuggageFactory {
             default -> throw new IllegalArgumentException("Unknown bag category: " + category);
         };
         return prefix + "-" + number;
+    }
+
+    /** Rebuilds a saved bag; the id must have been made by this factory. */
+    public static Luggage restore(String category, String id) {
+        int number;
+        try {
+            number = Integer.parseInt(id.substring(id.lastIndexOf('-') + 1));
+        } catch (RuntimeException e) {
+            throw new IllegalArgumentException("Unrecognised bag id: " + id);
+        }
+        Luggage bag = create(category, number);
+        if (!bag.getId().equals(id)) {
+            throw new IllegalArgumentException("Bag id " + id + " does not match category " + category + ".");
+        }
+        return bag;
     }
 
     private static String normalize(String category) {

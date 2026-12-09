@@ -80,6 +80,15 @@ public class TripSession {
         return trip;
     }
 
+    /** Makes an existing trip (for example one loaded from disk) the active trip. */
+    public void openTrip(Trip trip) {
+        if (trip == null) {
+            throw new IllegalArgumentException("Trip cannot be null.");
+        }
+        this.currentTrip = trip;
+        notifyObservers();
+    }
+
     /** Adds a bag beyond the tier's allowance (e.g. a second carry-on); the extra-luggage warning turns on. */
     public Luggage addExtraLuggage(String category) {
         Luggage bag = requireTrip().addNewLuggage(category);
