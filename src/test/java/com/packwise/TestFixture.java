@@ -8,6 +8,8 @@ import com.packwise.service.CapacityObserver;
 import com.packwise.service.CatalogRepository;
 import com.packwise.service.ComplianceObserver;
 import com.packwise.service.DataRepository;
+import com.packwise.service.LuggageRecommender;
+import com.packwise.service.TravelTipsGenerator;
 import com.packwise.service.TripSession;
 
 import java.util.ArrayList;
@@ -22,10 +24,14 @@ final class TestFixture {
     final CapacityObserver capacityObserver = new CapacityObserver();
     final ComplianceObserver complianceObserver = new ComplianceObserver(List.of(
             new AirlineLimitRule(), new SecurityRule(), new CustomsProhibitionRule()));
+    final LuggageRecommender luggageRecommender = new LuggageRecommender();
+    final TravelTipsGenerator tipsGenerator = new TravelTipsGenerator();
 
     TestFixture() {
         session.registerObserver(capacityObserver);
         session.registerObserver(complianceObserver);
+        session.registerObserver(luggageRecommender);
+        session.registerObserver(tipsGenerator);
     }
 
     List<ComplianceFinding> allFindings() {
