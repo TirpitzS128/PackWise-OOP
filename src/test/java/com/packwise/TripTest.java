@@ -5,6 +5,7 @@ import com.packwise.model.CarryOn;
 import com.packwise.model.CheckedBag;
 import com.packwise.model.Destination;
 import com.packwise.model.ItemTag;
+import com.packwise.model.ItemTemplate;
 import com.packwise.model.LiquidItem;
 import com.packwise.model.PackableItem;
 import com.packwise.model.PackableItemFactory;
@@ -16,6 +17,9 @@ import com.packwise.policy.AirlinePolicy;
 import com.packwise.policy.AirlinePolicyFactory;
 import com.packwise.policy.PremiumAirlinePolicy;
 import com.packwise.policy.TranspacificAirlinePolicy;
+import com.packwise.service.BusinessPackingStrategy;
+import com.packwise.service.OutdoorPackingStrategy;
+import com.packwise.service.PackingStrategyFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -24,13 +28,14 @@ import java.util.List;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Unit tests for the model classes, the airline policies and the factories.
+ * Unit tests for the model classes and the two factories.
  */
 class TripTest {
 
@@ -112,6 +117,8 @@ class TripTest {
     void factoriesReturnTheRightConcreteClasses() {
         assertEquals("BUDGET", AirlinePolicyFactory.fromCode("budget").getTierCode());
         assertThrows(IllegalArgumentException.class, () -> AirlinePolicyFactory.fromCode("FIRST"));
+        assertInstanceOf(BusinessPackingStrategy.class, PackingStrategyFactory.forPurpose(TripPurpose.BUSINESS));
+        assertInstanceOf(OutdoorPackingStrategy.class, PackingStrategyFactory.forPurpose(TripPurpose.OUTDOOR));
     }
 
     @Test
@@ -125,5 +132,18 @@ class TripTest {
         assertTrue(PackableItemFactory.create("FOOD", "Jerky", null, 0.2, 0.4, 0, 0, Set.of()).hasTag(ItemTag.PROHIBITED_FOOD));
         // A plain item has no battery to resize
         assertThrows(IllegalArgumentException.class, () -> shirt.setBatteryMah(1000));
+    }
+
+    @Test
+    void itemTemplateMatchesSeasonAndPurposeAndScalesByDays() {
+        ItemTemplate socks = new ItemTemplate("socks", "Socks (per day)", "Clothing", 0.05, 0.2, 0, 0,
+                List.of(), List.of("ALL"), List.of("TOURISM"), true);
+
+        assertTrue(socks.matches(Season.WINTER, TripPurpose.TOURISM));
+        assertFalse(socks.matches(Season.WINTER, TripPurpose.BUSINESS));
+
+        PackableItem packed = socks.toPackableItem(4);
+        assertEquals("Socks x4", packed.getName());
+        assertEquals(0.8, packed.getVolumeL());
     }
 }
