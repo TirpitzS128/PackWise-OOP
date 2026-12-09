@@ -3,12 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PackWise</title>
+  <title>PackWise — API preview</title>
   <link rel="icon" href="data:," />
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; color: #1d2433; }
+    pre { background: #f4f5f7; padding: 1rem; border-radius: 8px; overflow: auto; max-height: 70vh; }
+    button { margin-right: 0.5rem; }
+  </style>
 </head>
 <body>
   <h1>PackWise</h1>
-  <p>Travel packing, luggage advisory &amp; compliance assistant — under construction.</p>
-  <p>The domain model is being built first; run <code>./mvnw test</code> to see what works so far.</p>
+  <p>The JSON API is running. The real GUI comes in the next step; for now this page just shows what the server returns.</p>
+  <p>
+    <button type="button" data-path="/api/state">GET /api/state</button>
+    <button type="button" data-path="/api/catalog">GET /api/catalog</button>
+  </p>
+  <pre id="output">Loading…</pre>
+  <script>
+    const output = document.getElementById("output");
+    async function show(path) {
+      output.textContent = "Loading " + path + "…";
+      const res = await fetch(path);
+      output.textContent = JSON.stringify(await res.json(), null, 2);
+    }
+    document.querySelectorAll("[data-path]").forEach(btn =>
+      btn.addEventListener("click", () => show(btn.dataset.path)));
+    show("/api/state");
+  </script>
 </body>
 </html>
