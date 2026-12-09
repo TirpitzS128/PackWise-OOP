@@ -25,7 +25,7 @@ public class PackableItem {
         this(null, name, category, weightKg, volumeL, liquidMl, tags);
     }
 
-    /** Creates an item with a known id; a blank id gets a new random one. */
+    /** Creates an item with a known id (e.g. when reloading a saved trip); a blank id gets a new random one. */
     public PackableItem(String id, String name, String category, double weightKg, double volumeL, int liquidMl, Set<ItemTag> tags) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Item name cannot be blank.");
