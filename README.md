@@ -1,15 +1,13 @@
-# PackWise, step 04: Add compliance rules and the Observer pattern
+# PackWise, step 05: Add the luggage recommender and travel tips
 
-Every change to the trip now notifies observers that re-run the checks: overflow alerts, airline limits, aviation security and customs bans.
+Two more observers turn the trip into advice: which bag size and features to look for, and short travel tips.
 
 ## What this step adds
-- policy/: ComplianceRule, ComplianceFinding, ComplianceSeverity
-- AirlineLimitRule (size, weight, extra-bag warning), SecurityRule (100 ml liquids, lithium batteries, 27,000 mAh), CustomsProhibitionRule
-- service/: TripObserver, FindingProvider, CapacityObserver, ComplianceObserver
-- TripSession registers and notifies observers
-- TestFixture wiring the observers
+- service/: LuggageAdviceProvider + LuggageRecommender, TipProvider + TravelTipsGenerator
+- Season now carries its packing tip; TripPurpose carries its luggage feature and weather exposure
+- Trip.needsWeatherProtection(), Trip.containsItemTagged()
 
-**Tests:** 20 tests
+**Tests:** 23 tests
 
 ## Run it
 Requires Java 21+.
