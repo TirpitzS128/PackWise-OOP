@@ -1,14 +1,23 @@
 package com.packwise.model;
 
+import com.packwise.policy.AirlinePolicy;
+import com.packwise.policy.BaggageAllowance;
+
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
 /**
  * Abstract base class for all luggage containers.
  * Composed of Dimensions; aggregates the PackableItems currently packed inside it.
+ * Each subclass states its own category, whether it travels in the cabin, and which
+ * airline allowance applies to it, so no other class needs to switch on the bag type.
  */
 public abstract class Luggage {
+    public static final double TIGHT_THRESHOLD_PERCENT = 85.0;
+    public static final double FULL_PERCENT = 100.0;
+
     private final String id;
     private final String name;
     private final Dimensions dimensions;
@@ -17,7 +26,12 @@ public abstract class Luggage {
     private final List<PackableItem> items = new ArrayList<>();
 
     protected Luggage(String id, String name, Dimensions dimensions, double maxCapacityL, double emptyWeightKg) {
-        // TODO: validate input
+        if (id == null || id.isBlank() || name == null || name.isBlank() || dimensions == null) {
+            throw new IllegalArgumentException("Luggage needs an id, a name and dimensions.");
+        }
+        if (maxCapacityL <= 0 || emptyWeightKg < 0) {
+            throw new IllegalArgumentException("Capacity must be positive and empty weight non-negative.");
+        }
         this.id = id;
         this.name = name;
         this.dimensions = dimensions;
@@ -25,11 +39,12 @@ public abstract class Luggage {
         this.emptyWeightKg = emptyWeightKg;
     }
 
-    /** PERSONAL_ITEM, CARRY_ON or CHECKED_BAG. */
     public abstract String getCategory();
 
-    /** True for bags that travel in the cabin. */
     public abstract boolean isCabinBag();
+
+    /** Returns the part of the airline policy that applies to this kind of bag. */
+    public abstract BaggageAllowance getAllowance(AirlinePolicy policy);
 
     public String getId() {
         return id;
@@ -52,37 +67,79 @@ public abstract class Luggage {
     }
 
     public List<PackableItem> getItems() {
-        // TODO: return a read-only view
-        return items;
+        return Collections.unmodifiableList(items);
+    }
+
+    public boolean isEmpty() {
+        return items.isEmpty();
     }
 
     public void addItem(PackableItem item) {
-        // TODO
-        throw new UnsupportedOperationException("TODO");
+        if (item == null) {
+            throw new IllegalArgumentException("Item cannot be null.");
+        }
+        items.add(item);
     }
 
     public Optional<PackableItem> removeItemById(String itemId) {
-        // TODO
-        throw new UnsupportedOperationException("TODO");
+        for (int i = 0; i < items.size(); i++) {
+            if (items.get(i).getId().equals(itemId)) {
+                return Optional.of(items.remove(i));
+            }
+        }
+        return Optional.empty();
+    }
+
+    public Optional<PackableItem> findItemById(String itemId) {
+        return items.stream().filter(i -> i.getId().equals(itemId)).findFirst();
     }
 
     public double getUsedVolumeL() {
-        // TODO: sum of item volumes
-        throw new UnsupportedOperationException("TODO");
+        double sum = items.stream().mapToDouble(PackableItem::getVolumeL).sum();
+        return round2(sum);
+    }
+
+    public double getItemsWeightKg() {
+        double sum = items.stream().mapToDouble(PackableItem::getWeightKg).sum();
+        return round2(sum);
     }
 
     public double getTotalWeightKg() {
-        // TODO: empty weight + item weights
-        throw new UnsupportedOperationException("TODO");
+        return round2(emptyWeightKg + getItemsWeightKg());
     }
 
     public double getFillPercentage() {
-        // TODO
-        throw new UnsupportedOperationException("TODO");
+        return Math.round((getUsedVolumeL() / maxCapacityL) * 1000.0) / 10.0;
     }
 
     public boolean isOverflowing() {
-        // TODO
-        throw new UnsupportedOperationException("TODO");
+        return getUsedVolumeL() > maxCapacityL;
+    }
+
+    public CapacityStatus getCapacityStatus() {
+        double pct = getFillPercentage();
+        if (pct > FULL_PERCENT) {
+            return CapacityStatus.OVERFLOW;
+        }
+        if (pct >= TIGHT_THRESHOLD_PERCENT) {
+            return CapacityStatus.TIGHT;
+        }
+        return CapacityStatus.SAFE;
+    }
+
+    /** " #2", " #3", ... for the second and later bag of a kind; nothing for the first. */
+    protected static String numberSuffix(int number) {
+        return number > 1 ? " #" + number : "";
+    }
+
+    protected static int requirePositive(int number) {
+        if (number < 1) {
+            throw new IllegalArgumentException("Bag number must be 1 or more.");
+        }
+        return number;
+    }
+
+    private static double round2(double value) {
+        return Math.round(value * 100.0) / 100.0;
     }
 }

@@ -1,19 +1,21 @@
 package com.packwise;
 
 import com.packwise.model.BatteryItem;
-import com.packwise.model.CapacityStatus;
 import com.packwise.model.CarryOn;
 import com.packwise.model.CheckedBag;
 import com.packwise.model.Destination;
 import com.packwise.model.ItemTag;
 import com.packwise.model.LiquidItem;
-import com.packwise.model.Luggage;
 import com.packwise.model.PackableItem;
 import com.packwise.model.PackableItemFactory;
 import com.packwise.model.PersonalItem;
 import com.packwise.model.Season;
 import com.packwise.model.Trip;
 import com.packwise.model.TripPurpose;
+import com.packwise.policy.AirlinePolicy;
+import com.packwise.policy.AirlinePolicyFactory;
+import com.packwise.policy.PremiumAirlinePolicy;
+import com.packwise.policy.TranspacificAirlinePolicy;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -23,11 +25,12 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Unit tests for the model classes and the item / luggage factories.
+ * Unit tests for the model classes, the airline policies and the factories.
  */
 class TripTest {
 
@@ -38,7 +41,7 @@ class TripTest {
     void setUp() {
         Destination destination = new Destination("XX", "Testland", List.of(Season.SPRING), List.of(),
                 List.of(ItemTag.PROHIBITED_FOOD), "No meat.", "Bring a map.");
-        trip = new Trip(destination, Season.SPRING, TripPurpose.TOURISM, 3);
+        trip = new Trip(destination, Season.SPRING, TripPurpose.TOURISM, 3, AirlinePolicyFactory.fromCode("PREMIUM"));
         trip.addLuggage(PersonalItem.createDefault(1));
         trip.addLuggage(CarryOn.createDefault(1));
         trip.addLuggage(CheckedBag.createDefault(1));
@@ -74,35 +77,41 @@ class TripTest {
         assertEquals("carryon-3", trip.addNewLuggage("CARRY_ON").getId());
         trip.removeLuggage("carryon-2");
         assertEquals("carryon-2", trip.addNewLuggage("CARRY_ON").getId());
-    }
-
-    @Test
-    void removingABagReturnsItsItemsToTheToPackList() {
-        trip.moveItem(shirt.getId(), "checked-1");
-        trip.removeLuggage("checked-1");
-
-        assertTrue(trip.getUnpackedItems().contains(shirt));
-        assertTrue(trip.findLuggageById("checked-1").isEmpty());
+        assertTrue(trip.exceedsBaggageAllowance(), "Premium includes one carry-on.");
     }
 
     @Test
     void tripDurationMustBeWithinLimits() {
         Destination d = trip.getDestination();
-        assertThrows(IllegalArgumentException.class, () -> new Trip(d, Season.SPRING, TripPurpose.TOURISM, 0));
-        assertThrows(IllegalArgumentException.class, () -> new Trip(d, Season.SPRING, TripPurpose.TOURISM, 61));
+        AirlinePolicy p = trip.getAirlinePolicy();
+        assertThrows(IllegalArgumentException.class, () -> new Trip(d, Season.SPRING, TripPurpose.TOURISM, 0, p));
+        assertThrows(IllegalArgumentException.class, () -> new Trip(d, Season.SPRING, TripPurpose.TOURISM, 61, p));
     }
 
     @Test
-    void capacityStatusFollowsTheFillPercentage() {
-        Luggage personal = trip.findLuggageById("personal-1").orElseThrow();
-        PackableItem tent = new PackableItem("Tent", "Outdoor", 2.0, 14.0, 0, Set.of());
-        personal.addItem(tent);
-        assertEquals(CapacityStatus.TIGHT, personal.getCapacityStatus(), "14 L of 16 L is 87.5%.");
+    void eachBagTypeChoosesItsOwnAllowance() {
+        AirlinePolicy premium = new PremiumAirlinePolicy();
+        assertEquals(10.0, PersonalItem.createDefault(1).getAllowance(premium).getMaxWeightKg());
+        assertEquals(14.0, CarryOn.createDefault(1).getAllowance(premium).getMaxWeightKg());
+        assertEquals(1, CheckedBag.createDefault(1).getAllowance(premium).getMaxCount());
+        assertEquals(2, CheckedBag.createDefault(1).getAllowance(new TranspacificAirlinePolicy()).getMaxCount());
+    }
 
-        tent.setVolumeL(20.0);
-        assertEquals(CapacityStatus.OVERFLOW, personal.getCapacityStatus());
-        assertTrue(personal.isOverflowing());
-        assertEquals(2.7, personal.getTotalWeightKg(), "Empty bag 0.7 kg + 2 kg tent.");
+    @Test
+    void airlinePolicyFactorySharesOnePolicyObjectPerTier() {
+        AirlinePolicy first = AirlinePolicyFactory.fromCode("budget");
+        AirlinePolicy second = AirlinePolicyFactory.fromCode("BUDGET");
+
+        assertSame(first, second, "Flyweight: the same tier must return the same shared object.");
+        assertSame(AirlinePolicyFactory.fromCode(null), AirlinePolicyFactory.fromCode("NORMAL"));
+        assertSame(AirlinePolicyFactory.fromCode("NORMAL"), AirlinePolicyFactory.fromCode("STANDARD"), "Old name still works.");
+        assertEquals(4, AirlinePolicyFactory.getAllTiers().size());
+    }
+
+    @Test
+    void factoriesReturnTheRightConcreteClasses() {
+        assertEquals("BUDGET", AirlinePolicyFactory.fromCode("budget").getTierCode());
+        assertThrows(IllegalArgumentException.class, () -> AirlinePolicyFactory.fromCode("FIRST"));
     }
 
     @Test

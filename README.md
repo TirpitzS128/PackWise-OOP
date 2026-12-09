@@ -1,16 +1,14 @@
-# PackWise, step 01: Implement the core domain model
+# PackWise, step 02: Add airline tier policies and baggage allowances
 
-Fills in the model: items and their subtypes, the luggage hierarchy with capacity tracking, and Trip as the aggregate root that owns where every item lives.
+Adds the airline tiers. Each bag picks its own allowance from the policy (polymorphism), and the tier objects are shared through a Factory + Flyweight pool.
 
 ## What this step adds
-- PackableItem (validation, random ids, tags) + LiquidItem, BatteryItem
-- PackableItemFactory: picks the right item subclass from the item type
-- Luggage: fill percentage, CapacityStatus (SAFE / TIGHT / OVERFLOW), weights; createDefault(n) presets on each bag
-- LuggageFactory: n-th bag of a category (personal-1, carryon-2, ...)
-- Trip: add / find / move / remove items and bags, duration limits
-- TripTest
+- policy/: abstract AirlinePolicy + Budget, Standard (Normal), Premium, Transpacific
+- BaggageAllowance value object (count, weight, dimensions per bag type)
+- AirlinePolicyFactory (Factory + Flyweight)
+- Luggage.getAllowance(policy); Trip now has an airline policy, countBagsPerAllowance(), exceedsBaggageAllowance()
 
-**Tests:** 8 tests
+**Tests:** 9 tests
 
 ## Run it
 Requires Java 21+.
