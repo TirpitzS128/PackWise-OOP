@@ -11,12 +11,14 @@ import com.packwise.service.DataRepository;
 import com.packwise.service.LuggageRecommender;
 import com.packwise.service.TravelTipsGenerator;
 import com.packwise.service.TripSession;
+import com.packwise.web.ApiController;
+import com.packwise.web.ResponsePresenter;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Wires a TripSession with every observer, the way the application will.
+ * Wires the same objects Main wires, without starting a web server.
  */
 final class TestFixture {
     final CatalogRepository catalog = new DataRepository();
@@ -26,12 +28,16 @@ final class TestFixture {
             new AirlineLimitRule(), new SecurityRule(), new CustomsProhibitionRule()));
     final LuggageRecommender luggageRecommender = new LuggageRecommender();
     final TravelTipsGenerator tipsGenerator = new TravelTipsGenerator();
+    final ApiController controller;
 
     TestFixture() {
         session.registerObserver(capacityObserver);
         session.registerObserver(complianceObserver);
         session.registerObserver(luggageRecommender);
         session.registerObserver(tipsGenerator);
+        ResponsePresenter presenter = new ResponsePresenter(
+                session, catalog, List.of(capacityObserver, complianceObserver), luggageRecommender, tipsGenerator);
+        controller = new ApiController(session, presenter);
     }
 
     List<ComplianceFinding> allFindings() {

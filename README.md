@@ -1,13 +1,15 @@
-# PackWise, step 05: Add the luggage recommender and travel tips
+# PackWise, step 06: Expose the app through a JSON web API
 
-Two more observers turn the trip into advice: which bag size and features to look for, and short travel tips.
+Main becomes the composition root and starts a Javalin JSON API. The page is still a simple preview that prints what the API returns.
 
 ## What this step adds
-- service/: LuggageAdviceProvider + LuggageRecommender, TipProvider + TravelTipsGenerator
-- Season now carries its packing tip; TripPurpose carries its luggage feature and weather exposure
-- Trip.needsWeatherProtection(), Trip.containsItemTagged()
+- web/: ApiController (one method per use case), ResponsePresenter
+- web/dto/: request and response records, EnumParser, ErrorResponse
+- Main.buildApplication() wires every object and opens an example trip
+- public/index.html: API preview page
+- ApiControllerTest
 
-**Tests:** 23 tests
+**Tests:** 29 tests
 
 ## Run it
 Requires Java 21+.
