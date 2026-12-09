@@ -1,14 +1,16 @@
-# PackWise, step 02: Add airline tier policies and baggage allowances
+# PackWise, step 03: Load the local catalog, generate starter lists, add the TripSession facade
 
-Adds the airline tiers. Each bag picks its own allowance from the policy (polymorphism), and the tier objects are shared through a Factory + Flyweight pool.
+Reads destinations and starter items from local JSON and builds a starter packing list per trip purpose (Strategy + Template Method). TripSession becomes the single entry point (Facade).
 
 ## What this step adds
-- policy/: abstract AirlinePolicy + Budget, Standard (Normal), Premium, Transpacific
-- BaggageAllowance value object (count, weight, dimensions per bag type)
-- AirlinePolicyFactory (Factory + Flyweight)
-- Luggage.getAllowance(policy); Trip now has an airline policy, countBagsPerAllowance(), exceedsBaggageAllowance()
+- resources/data/destinations.json, items.json
+- ItemTemplate (matches season / purpose, scales per-day items)
+- service/: CatalogRepository + DataRepository
+- PackingStrategy, AbstractPackingStrategy, Business / Tourism / Outdoor strategies, PackingStrategyFactory
+- TripSession facade: createTrip (starts with the tier's bags), add / edit / move / remove items, add / remove bags
+- PackWiseTest (use-case tests)
 
-**Tests:** 9 tests
+**Tests:** 16 tests
 
 ## Run it
 Requires Java 21+.
