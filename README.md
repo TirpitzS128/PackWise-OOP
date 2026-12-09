@@ -1,15 +1,12 @@
-# PackWise, step 06: Expose the app through a JSON web API
+# PackWise, step 07: Build the PackWise web GUI
 
-Main becomes the composition root and starts a Javalin JSON API. The page is still a simple preview that prints what the API returns.
+The full interactive page: trip form, packing board with a column per bag, drag and drop with fit preview, item menus, compliance checks and advice panels.
 
 ## What this step adds
-- web/: ApiController (one method per use case), ResponsePresenter
-- web/dto/: request and response records, EnumParser, ErrorResponse
-- Main.buildApplication() wires every object and opens an example trip
-- public/index.html: API preview page
-- ApiControllerTest
+- public/index.html, style.css
+- js/: PackWiseGUI (the page as an object), ApiClient, ItemMenu, UiFormat, main.js
 
-**Tests:** 29 tests
+**Tests:** 29 tests (GUI is checked by hand in the browser)
 
 ## Run it
 Requires Java 21+.
