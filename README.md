@@ -1,14 +1,16 @@
-# PackWise, step 00: Skeleton: Maven project, package layout and class outlines
+# PackWise, step 01: Implement the core domain model
 
-Barebones starting point. The build (pom.xml, Maven wrapper), the package layout (model / policy / service / web), and outlines of the core model classes with fields and method signatures but TODO bodies. Main starts Javalin and serves a placeholder page.
+Fills in the model: items and their subtypes, the luggage hierarchy with capacity tracking, and Trip as the aggregate root that owns where every item lives.
 
 ## What this step adds
-- pom.xml, mvnw, mvnw.cmd, .mvn/, .gitignore
-- model/: Season, TripPurpose, ItemTag enums; outlines of Dimensions, PackableItem, abstract Luggage (PersonalItem, CarryOn, CheckedBag), Destination, Trip
-- policy/ and service/: package-info.java describing what will go there
-- web/Main.java + public/index.html placeholder
+- PackableItem (validation, random ids, tags) + LiquidItem, BatteryItem
+- PackableItemFactory: picks the right item subclass from the item type
+- Luggage: fill percentage, CapacityStatus (SAFE / TIGHT / OVERFLOW), weights; createDefault(n) presets on each bag
+- LuggageFactory: n-th bag of a category (personal-1, carryon-2, ...)
+- Trip: add / find / move / remove items and bags, duration limits
+- TripTest
 
-**Tests:** No tests yet.
+**Tests:** 8 tests
 
 ## Run it
 Requires Java 21+.
