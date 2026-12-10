@@ -1,18 +1,30 @@
 package com.packwise.web;
 
-import io.javalin.Javalin;
-import io.javalin.http.staticfiles.Location;
+import java.nio.file.Path;
 
 /**
- * Application entry point. For now it only serves the placeholder page in /public;
- * the JSON API and the composition root are added once the domain is ready.
+ * Minimal entry point: instantiates PackWiseApplication as an object and starts it.
  */
 public class Main {
     public static final int PORT = 8080;
+    /** Set -Dpackwise.dataFile=/some/path.json to save the trip somewhere else. */
+    public static final String DATA_FILE_PROPERTY = "packwise.dataFile";
 
     public static void main(String[] args) {
-        Javalin app = Javalin.create(config -> config.staticFiles.add("/public", Location.CLASSPATH));
-        app.start(PORT);
-        System.out.println("PackWise is running! Open http://localhost:" + PORT + " in your browser.");
+        PackWiseApplication application = new PackWiseApplication(PORT, resolveDataFile());
+        application.start();
+    }
+
+    /** Convenience factory used by tests to build the full application object graph without starting HTTP. */
+    public static ApiController buildApplication(Path dataFile) {
+        return new PackWiseApplication(PORT, dataFile).build();
+    }
+
+    private static Path resolveDataFile() {
+        String custom = System.getProperty(DATA_FILE_PROPERTY);
+        if (custom != null && !custom.isBlank()) {
+            return Path.of(custom);
+        }
+        return Path.of(System.getProperty("user.home"), ".packwise", "trip.json");
     }
 }
