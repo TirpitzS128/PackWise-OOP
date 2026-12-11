@@ -4,11 +4,14 @@ import com.packwise.policy.AirlineLimitRule;
 import com.packwise.policy.ComplianceFinding;
 import com.packwise.policy.CustomsProhibitionRule;
 import com.packwise.policy.SecurityRule;
+import com.packwise.policy.TravelDocumentRule;
 import com.packwise.service.CapacityObserver;
 import com.packwise.service.CatalogRepository;
 import com.packwise.service.ComplianceObserver;
 import com.packwise.service.DataRepository;
+import com.packwise.service.FindingProvider;
 import com.packwise.service.LuggageRecommender;
+import com.packwise.service.ReadinessChecker;
 import com.packwise.service.TravelTipsGenerator;
 import com.packwise.service.TripSession;
 import com.packwise.web.ApiController;
@@ -25,9 +28,10 @@ final class TestFixture {
     final TripSession session = new TripSession(catalog);
     final CapacityObserver capacityObserver = new CapacityObserver();
     final ComplianceObserver complianceObserver = new ComplianceObserver(List.of(
-            new AirlineLimitRule(), new SecurityRule(), new CustomsProhibitionRule()));
+            new AirlineLimitRule(), new SecurityRule(), new CustomsProhibitionRule(), new TravelDocumentRule()));
     final LuggageRecommender luggageRecommender = new LuggageRecommender();
     final TravelTipsGenerator tipsGenerator = new TravelTipsGenerator();
+    final ReadinessChecker readinessChecker;
     final ApiController controller;
 
     TestFixture() {
@@ -35,9 +39,11 @@ final class TestFixture {
         session.registerObserver(complianceObserver);
         session.registerObserver(luggageRecommender);
         session.registerObserver(tipsGenerator);
+        List<FindingProvider> providers = List.of(capacityObserver, complianceObserver);
         ResponsePresenter presenter = new ResponsePresenter(
-                session, catalog, List.of(capacityObserver, complianceObserver), luggageRecommender, tipsGenerator);
-        controller = new ApiController(session, presenter);
+                session, catalog, providers, luggageRecommender, tipsGenerator);
+        readinessChecker = new ReadinessChecker(session, providers);
+        controller = new ApiController(session, presenter, readinessChecker);
     }
 
     List<ComplianceFinding> allFindings() {

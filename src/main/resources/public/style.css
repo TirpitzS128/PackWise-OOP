@@ -196,6 +196,65 @@ button {
   color: var(--accent-ink);
 }
 
+.btn-readiness {
+  height: 32px;
+  padding: 0 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--safe);
+  color: #fff;
+}
+.btn-readiness:hover { filter: brightness(0.95); }
+
+.readiness-panel {
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.readiness-panel.hidden { display: none; }
+.readiness-panel.ready {
+  background: var(--safe-bg);
+  border-color: var(--safe);
+}
+.readiness-panel.not-ready {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+}
+.readiness-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.readiness-title {
+  font-size: 1rem;
+  font-weight: 800;
+  margin: 0;
+}
+.readiness-panel.ready .readiness-title { color: var(--safe); }
+.readiness-panel.not-ready .readiness-title { color: var(--danger); }
+.readiness-meta { font-size: 0.82rem; color: var(--text-2); margin: 0 0 8px 0; }
+.readiness-list {
+  margin: 4px 0 0 0;
+  padding-left: 18px;
+  font-size: 0.84rem;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.readiness-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 8px;
+  color: var(--text-2);
+}
+
 .icon-btn {
   display: grid;
   place-items: center;
@@ -389,12 +448,20 @@ button {
   flex-direction: column;
   min-width: 0;
   min-height: 460px;
+  max-height: 72vh;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
   border-top: 4px solid var(--col-color);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
   transition: border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.column .item-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
 }
 .luggage-unit.PERSONAL_ITEM { --col-color: var(--bag-personal); }
 .luggage-unit.CARRY_ON { --col-color: var(--bag-carry); }

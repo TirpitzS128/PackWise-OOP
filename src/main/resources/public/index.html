@@ -55,8 +55,12 @@
       <div class="summary-side">
         <a id="checksSummary" class="checks-summary" href="#tipsPanel" title="Jump to compliance checks"></a>
         <span id="totalsBadge" class="stat-pill" title="Total weight and volume of all items">0.0 kg · 0.0 L</span>
+        <button type="button" id="checkReadinessBtn" class="btn btn-readiness">Check readiness</button>
       </div>
     </section>
+
+    <!-- Readiness check result panel (shown when user clicks "Check readiness") -->
+    <section id="readinessPanel" class="readiness-panel hidden" role="status" aria-live="polite"></section>
 
     <!-- Always-on warning when user carries above the normally allowed luggage amount -->
     <section id="overAllowanceBanner" class="over-allowance-banner hidden" role="alert" aria-live="polite"></section>

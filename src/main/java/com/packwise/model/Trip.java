@@ -74,9 +74,14 @@ public class Trip {
         return Collections.unmodifiableList(luggageContainers);
     }
 
+    public static final int MAX_LUGGAGE = 5;
+
     public void addLuggage(Luggage luggage) {
         if (luggage == null) {
             throw new IllegalArgumentException("Luggage cannot be null.");
+        }
+        if (luggageContainers.size() >= MAX_LUGGAGE) {
+            throw new IllegalArgumentException("You can pack at most " + MAX_LUGGAGE + " bags per trip.");
         }
         if (findLuggageById(luggage.getId()).isPresent()) {
             throw new IllegalArgumentException("A bag with id " + luggage.getId() + " already exists.");

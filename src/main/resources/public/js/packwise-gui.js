@@ -35,6 +35,8 @@ export class PackWiseGUI {
   #airlineBanner;
   #checksSummary;
   #totalsBadge;
+  #checkReadinessBtn;
+  #readinessPanel;
   #unpackedCount;
   #unpackedDropZone;
   #bagsGrid;
@@ -77,6 +79,8 @@ export class PackWiseGUI {
     this.#airlineBanner = document.getElementById("airlineBanner");
     this.#checksSummary = document.getElementById("checksSummary");
     this.#totalsBadge = document.getElementById("totalsBadge");
+    this.#checkReadinessBtn = document.getElementById("checkReadinessBtn");
+    this.#readinessPanel = document.getElementById("readinessPanel");
     this.#unpackedCount = document.getElementById("unpackedCount");
     this.#unpackedDropZone = document.getElementById("unpackedDropZone");
     this.#bagsGrid = document.getElementById("bagsGrid");
@@ -158,6 +162,18 @@ export class PackWiseGUI {
     return this.#applyServerState(this.#api.deleteLuggage(bagId));
   }
 
+  /** UC-09 Check Departure Readiness */
+  async checkReadiness() {
+    try {
+      const report = await this.#api.checkReadiness();
+      this.#renderReadiness(report);
+      return true;
+    } catch (err) {
+      this.#showToast(err.message);
+      return false;
+    }
+  }
+
   // ======================= Setup =======================
 
   async #loadCatalog() {
@@ -219,6 +235,7 @@ export class PackWiseGUI {
       btn.addEventListener("click", () => this.addExtraLuggage(btn.dataset.addBag)));
 
     this.#checksSummary.addEventListener("click", () => this.viewComplianceAndTips());
+    this.#checkReadinessBtn.addEventListener("click", () => this.checkReadiness());
     this.#setupDropZone(this.#unpackedDropZone);
   }
 
@@ -252,12 +269,36 @@ export class PackWiseGUI {
   async #applyServerState(request) {
     try {
       this.#state = await request;
+      this.#readinessPanel.classList.add("hidden");
       this.#render();
       return true;
     } catch (err) {
       this.#showToast(err.message);
       return false;
     }
+  }
+
+  #renderReadiness(report) {
+    this.#readinessPanel.className = `readiness-panel ${report.ready ? "ready" : "not-ready"}`;
+
+    const blockersHtml = (report.blockers || []).length
+      ? `<div class="readiness-label">Must fix before departure</div><ul class="readiness-list">${report.blockers.map(b => `<li>${UiFormat.escapeHtml(b)}</li>`).join("")}</ul>`
+      : "";
+    const warningsHtml = (report.warnings || []).length
+      ? `<div class="readiness-label">Heads up</div><ul class="readiness-list">${report.warnings.map(w => `<li>${UiFormat.escapeHtml(w)}</li>`).join("")}</ul>`
+      : "";
+
+    this.#readinessPanel.innerHTML = `
+      <div class="readiness-head">
+        <h3 class="readiness-title">${report.ready ? "✓ Ready to Go!" : "✕ Not Ready Yet"}</h3>
+        <button type="button" class="icon-btn" id="closeReadinessBtn" aria-label="Dismiss readiness check">✕</button>
+      </div>
+      <p class="readiness-meta">${report.packedItemCount} item${report.packedItemCount === 1 ? "" : "s"} packed · ${report.unpackedItemCount} left in To pack</p>
+      ${blockersHtml}
+      ${warningsHtml}
+    `;
+    this.#readinessPanel.querySelector("#closeReadinessBtn")
+      .addEventListener("click", () => this.#readinessPanel.classList.add("hidden"));
   }
 
   #showToast(msg) {
@@ -425,6 +466,12 @@ export class PackWiseGUI {
     this.#dragState = null;
     document.body.classList.remove("is-dragging");
     document.body.dataset.season = trip.season;
+
+    const atBagLimit = trip.luggageContainers.length >= 5;
+    this.#addBagButtons.forEach(btn => {
+      btn.disabled = atBagLimit;
+      btn.title = atBagLimit ? "Maximum of 5 bags per trip reached" : "";
+    });
 
     // Index findings by the item / bag they refer to.
     this.#findingsByItem = {};

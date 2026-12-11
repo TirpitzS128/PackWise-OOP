@@ -1,5 +1,7 @@
 package com.packwise.web;
 
+import com.packwise.service.ReadinessChecker;
+import com.packwise.service.ReadinessReport;
 import com.packwise.service.TripSession;
 import com.packwise.web.dto.AddItemRequest;
 import com.packwise.web.dto.AddLuggageRequest;
@@ -11,6 +13,8 @@ import com.packwise.web.dto.StateResponse;
 import com.packwise.web.dto.UpdateItemRequest;
 import io.javalin.Javalin;
 
+import java.util.List;
+
 /**
  * Server-side boundary object. Each public method handles one request from the PackWiseGUI
  * and maps it to one call on TripSession, then returns the fresh state.
@@ -19,15 +23,22 @@ import io.javalin.Javalin;
 public class ApiController {
     private final TripSession session;
     private final ResponsePresenter presenter;
+    private final ReadinessChecker readinessChecker;
 
     public ApiController(TripSession session, ResponsePresenter presenter) {
+        this(session, presenter, new ReadinessChecker(session, List.of()));
+    }
+
+    public ApiController(TripSession session, ResponsePresenter presenter, ReadinessChecker readinessChecker) {
         this.session = session;
         this.presenter = presenter;
+        this.readinessChecker = readinessChecker;
     }
 
     public void registerRoutes(Javalin app) {
         app.get("/api/catalog", ctx -> ctx.json(getCatalog()));
         app.get("/api/state", ctx -> ctx.json(getState()));
+        app.get("/api/readiness", ctx -> ctx.json(checkReadiness()));
         app.post("/api/trip", ctx -> ctx.json(createTrip(ctx.bodyAsClass(CreateTripRequest.class))));
         app.post("/api/items", ctx -> ctx.json(addItem(ctx.bodyAsClass(AddItemRequest.class))));
         app.put("/api/items/{id}", ctx ->
@@ -50,6 +61,10 @@ public class ApiController {
 
     public StateResponse getState() {
         return presenter.presentState();
+    }
+
+    public ReadinessReport checkReadiness() {
+        return readinessChecker.evaluate();
     }
 
     public StateResponse createTrip(CreateTripRequest req) {

@@ -11,6 +11,10 @@ export class ApiClient {
     return this.#request("/api/state");
   }
 
+  checkReadiness() {
+    return this.#request("/api/readiness");
+  }
+
   createTrip(req) {
     return this.#request("/api/trip", "POST", req);
   }

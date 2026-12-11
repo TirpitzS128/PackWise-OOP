@@ -2,6 +2,7 @@ package com.packwise;
 
 import com.packwise.model.CapacityStatus;
 import com.packwise.model.PackableItem;
+import com.packwise.service.ReadinessReport;
 import com.packwise.web.ApiController;
 import com.packwise.web.dto.AddItemRequest;
 import com.packwise.web.dto.AddLuggageRequest;
@@ -82,6 +83,13 @@ class ApiControllerTest {
         assertEquals(2, state.trip().luggageContainers().size());
         assertFalse(state.trip().aboveAllowedAmount());
         assertThrows(IllegalArgumentException.class, () -> api.removeLuggage("checked-1"));
+
+        // Adding up to 5 total bags succeeds, but a 6th bag is rejected
+        api.addLuggage(new AddLuggageRequest("CHECKED_BAG"));
+        api.addLuggage(new AddLuggageRequest("CHECKED_BAG"));
+        state = api.addLuggage(new AddLuggageRequest("CARRY_ON"));
+        assertEquals(5, state.trip().luggageContainers().size());
+        assertThrows(IllegalArgumentException.class, () -> api.addLuggage(new AddLuggageRequest("PERSONAL_ITEM")));
     }
 
     @Test
@@ -99,5 +107,23 @@ class ApiControllerTest {
         assertEquals(4, catalog.airlineTiers().size());
         assertEquals(4, catalog.seasons().size());
         assertFalse(catalog.destinations().isEmpty());
+    }
+
+    @Test
+    void readinessCheckRequiresPassportInCabinAndNoBlockers() {
+        // Fresh trip has nothing packed yet -> not ready
+        ReadinessReport initial = api.checkReadiness();
+        assertFalse(initial.ready());
+        assertTrue(initial.blockers().stream().anyMatch(b -> b.contains("Passport")));
+
+        // Pack the Passport into Personal Backpack -> now ready to go!
+        PackableItem passport = api.getState().trip().unpackedItems().stream()
+                .filter(i -> i.getName().toLowerCase().contains("passport"))
+                .findFirst().orElseThrow();
+        api.moveItem(passport.getId(), new MoveItemRequest("personal-1"));
+
+        ReadinessReport afterPassport = api.checkReadiness();
+        assertTrue(afterPassport.ready(), "Packing passport in cabin with no errors should be Ready to Go.");
+        assertEquals("Ready to Go!", afterPassport.headline());
     }
 }
