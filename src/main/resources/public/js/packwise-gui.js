@@ -38,6 +38,7 @@ export class PackWiseGUI {
   #checkReadinessBtn;
   #readinessPanel;
   #unpackedCount;
+  #itemSearchInput;
   #unpackedDropZone;
   #bagsGrid;
   #findingsList;
@@ -82,6 +83,7 @@ export class PackWiseGUI {
     this.#checkReadinessBtn = document.getElementById("checkReadinessBtn");
     this.#readinessPanel = document.getElementById("readinessPanel");
     this.#unpackedCount = document.getElementById("unpackedCount");
+    this.#itemSearchInput = document.getElementById("itemSearchInput");
     this.#unpackedDropZone = document.getElementById("unpackedDropZone");
     this.#bagsGrid = document.getElementById("bagsGrid");
     this.#findingsList = document.getElementById("findingsList");
@@ -236,6 +238,9 @@ export class PackWiseGUI {
 
     this.#checksSummary.addEventListener("click", () => this.viewComplianceAndTips());
     this.#checkReadinessBtn.addEventListener("click", () => this.checkReadiness());
+    this.#itemSearchInput.addEventListener("input", () => {
+      if (this.#state) this.#renderUnpacked(this.#state.trip);
+    });
     this.#setupDropZone(this.#unpackedDropZone);
   }
 
@@ -511,16 +516,32 @@ export class PackWiseGUI {
   }
 
   #renderUnpacked(trip) {
-    const count = trip.unpackedItems.length;
-    this.#unpackedCount.textContent =
-      count === 0 ? "Everything is packed" : `${count} item${count === 1 ? "" : "s"} left`;
+    const recommendedLeft = trip.unpackedItems.filter(i => (i.tags || []).includes("RECOMMENDED")).length;
+    this.#unpackedCount.textContent = recommendedLeft === 0
+      ? "All recommended items packed"
+      : `${recommendedLeft} recommended item${recommendedLeft === 1 ? "" : "s"} left`;
+
+    const query = (this.#itemSearchInput.value || "").trim().toLowerCase();
+    const visibleItems = query
+      ? trip.unpackedItems.filter(item => {
+          const hay = [
+            item.name,
+            item.category,
+            ...(item.tags || []).map(t => UiFormat.tagLabel(t))
+          ].join(" ").toLowerCase();
+          return hay.includes(query);
+        })
+      : trip.unpackedItems;
 
     this.#unpackedDropZone.innerHTML = "";
-    if (count === 0) {
+    if (trip.unpackedItems.length === 0) {
       this.#unpackedDropZone.innerHTML =
         `<div class="empty-drop">${UiFormat.ICONS.check}<span>All items are packed into your luggage!</span></div>`;
+    } else if (visibleItems.length === 0) {
+      this.#unpackedDropZone.innerHTML =
+        `<div class="empty-drop"><span>No items match "${UiFormat.escapeHtml(query)}"</span></div>`;
     } else {
-      trip.unpackedItems.forEach(item =>
+      visibleItems.forEach(item =>
         this.#unpackedDropZone.appendChild(this.#createItemCard(item, PackWiseGUI.UNPACKED_ID)));
     }
   }

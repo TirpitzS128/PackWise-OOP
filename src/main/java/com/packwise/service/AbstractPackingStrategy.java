@@ -1,6 +1,7 @@
 package com.packwise.service;
 
 import com.packwise.model.Destination;
+import com.packwise.model.ItemTag;
 import com.packwise.model.ItemTemplate;
 import com.packwise.model.PackableItem;
 import com.packwise.model.Season;
@@ -10,8 +11,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Template Method: fixes the steps of building a starter list (filter the catalog, then add extras)
- * and lets each subclass supply its purpose and its purpose-specific extras.
+ * Template Method: builds the full "To pack" catalog list for a trip,
+ * tagging context-matching items (and purpose-specific extras) as RECOMMENDED
+ * and placing them at the top while keeping all other catalog items available below.
  */
 public abstract class AbstractPackingStrategy implements PackingStrategy {
 
@@ -20,14 +22,30 @@ public abstract class AbstractPackingStrategy implements PackingStrategy {
     @Override
     public final List<PackableItem> generateStarterList(Destination destination, Season season, int durationDays,
                                                         List<ItemTemplate> catalog) {
-        List<PackableItem> result = new ArrayList<>();
+        List<PackableItem> recommended = new ArrayList<>();
+        List<PackableItem> optional = new ArrayList<>();
         TripPurpose purpose = targetPurpose();
+
         for (ItemTemplate template : catalog) {
+            PackableItem item = template.toPackableItem(durationDays);
             if (template.matches(season, purpose)) {
-                result.add(template.toPackableItem(durationDays));
+                item.addTag(ItemTag.RECOMMENDED);
+                recommended.add(item);
+            } else {
+                optional.add(item);
             }
         }
-        addPurposeSpecificExtras(destination, season, durationDays, result);
+
+        List<PackableItem> extras = new ArrayList<>();
+        addPurposeSpecificExtras(destination, season, durationDays, extras);
+        for (PackableItem extra : extras) {
+            extra.addTag(ItemTag.RECOMMENDED);
+            recommended.add(extra);
+        }
+
+        List<PackableItem> result = new ArrayList<>(recommended.size() + optional.size());
+        result.addAll(recommended);
+        result.addAll(optional);
         return result;
     }
 

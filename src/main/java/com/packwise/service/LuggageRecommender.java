@@ -24,8 +24,20 @@ public class LuggageRecommender implements TripObserver, LuggageAdviceProvider {
 
     @Override
     public void onTripUpdated(Trip trip) {
-        this.recommendedBagType = chooseBagType(trip.getTotalItemsVolumeL());
+        this.recommendedBagType = chooseBagType(relevantVolumeL(trip));
         this.recommendedFeatures = chooseFeatures(trip);
+    }
+
+    /** Sizes the recommended bag from packed items plus recommended/custom unpacked items. */
+    private double relevantVolumeL(Trip trip) {
+        double packed = trip.getLuggageContainers().stream()
+                .mapToDouble(b -> b.getUsedVolumeL())
+                .sum();
+        double relevantUnpacked = trip.getUnpackedItems().stream()
+                .filter(i -> i.hasTag(ItemTag.RECOMMENDED) || "Custom".equalsIgnoreCase(i.getCategory()))
+                .mapToDouble(i -> i.getVolumeL())
+                .sum();
+        return Math.round((packed + relevantUnpacked) * 100.0) / 100.0;
     }
 
     @Override
