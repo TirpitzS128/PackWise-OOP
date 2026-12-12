@@ -1,5 +1,6 @@
 package com.packwise.service;
 
+import com.packwise.model.ItemTag;
 import com.packwise.model.Luggage;
 import com.packwise.model.Trip;
 import com.packwise.policy.ComplianceFinding;
@@ -50,7 +51,9 @@ public class ReadinessChecker {
         for (Luggage bag : trip.getLuggageContainers()) {
             packedCount += bag.getItems().size();
         }
-        int unpackedCount = trip.getUnpackedItems().size();
+        int unpackedCount = (int) trip.getUnpackedItems().stream()
+                .filter(i -> i.hasTag(ItemTag.RECOMMENDED))
+                .count();
 
         if (packedCount == 0) {
             blockers.add("No items have been packed into your luggage yet.");
@@ -64,7 +67,7 @@ public class ReadinessChecker {
         }
 
         if (unpackedCount > 0) {
-            warnings.add(unpackedCount + " item" + (unpackedCount == 1 ? "" : "s")
+            warnings.add(unpackedCount + " recommended item" + (unpackedCount == 1 ? "" : "s")
                     + " still in your \"To pack\" list.");
         }
 

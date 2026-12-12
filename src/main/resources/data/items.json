@@ -12,6 +12,18 @@
     "scalesWithDays": false
   },
   {
+    "id": "wallet_cards",
+    "name": "Wallet, ID & Travel Cards",
+    "category": "Essentials",
+    "weightKg": 0.15,
+    "volumeL": 0.2,
+    "liquidMl": 0,
+    "tags": ["ESSENTIAL"],
+    "seasons": ["ALL"],
+    "purposes": ["ALL"],
+    "scalesWithDays": false
+  },
+  {
     "id": "phone_charger",
     "name": "Phone & USB-C Charger",
     "category": "Tech",
@@ -62,6 +74,82 @@
     "scalesWithDays": false
   },
   {
+    "id": "over_ear_headphones",
+    "name": "Over-Ear Headphones + Case",
+    "category": "Tech",
+    "weightKg": 0.45,
+    "volumeL": 1.6,
+    "liquidMl": 0,
+    "batteryMah": 800,
+    "tags": ["LITHIUM_BATTERY", "FRAGILE"],
+    "seasons": ["ALL"],
+    "purposes": ["BUSINESS", "TOURISM"],
+    "scalesWithDays": false
+  },
+  {
+    "id": "tablet_ereader",
+    "name": "Tablet / E-Reader",
+    "category": "Tech",
+    "weightKg": 0.5,
+    "volumeL": 0.8,
+    "liquidMl": 0,
+    "batteryMah": 7500,
+    "tags": ["LITHIUM_BATTERY", "FRAGILE"],
+    "seasons": ["ALL"],
+    "purposes": ["TOURISM"],
+    "scalesWithDays": false
+  },
+  {
+    "id": "laptop",
+    "name": "Laptop 14\" + Sleeve",
+    "category": "Tech",
+    "weightKg": 1.6,
+    "volumeL": 2.5,
+    "liquidMl": 0,
+    "batteryMah": 15000,
+    "tags": ["LITHIUM_BATTERY", "FRAGILE"],
+    "seasons": ["ALL"],
+    "purposes": ["BUSINESS"],
+    "scalesWithDays": false
+  },
+  {
+    "id": "laptop_charger_mouse",
+    "name": "Laptop Charger & Wireless Mouse",
+    "category": "Tech",
+    "weightKg": 0.45,
+    "volumeL": 0.7,
+    "liquidMl": 0,
+    "tags": [],
+    "seasons": ["ALL"],
+    "purposes": ["BUSINESS"],
+    "scalesWithDays": false
+  },
+  {
+    "id": "camera",
+    "name": "Mirrorless Camera",
+    "category": "Tech",
+    "weightKg": 0.85,
+    "volumeL": 2.2,
+    "liquidMl": 0,
+    "batteryMah": 2200,
+    "tags": ["LITHIUM_BATTERY", "FRAGILE"],
+    "seasons": ["ALL"],
+    "purposes": ["TOURISM", "OUTDOOR"],
+    "scalesWithDays": false
+  },
+  {
+    "id": "travel_tripod",
+    "name": "Compact Travel Tripod",
+    "category": "Tech",
+    "weightKg": 0.75,
+    "volumeL": 1.5,
+    "liquidMl": 0,
+    "tags": [],
+    "seasons": ["SPRING", "SUMMER"],
+    "purposes": ["OUTDOOR"],
+    "scalesWithDays": false
+  },
+  {
     "id": "toiletries_kit",
     "name": "Travel Toiletries (80ml)",
     "category": "Toiletries",
@@ -86,6 +174,90 @@
     "scalesWithDays": false
   },
   {
+    "id": "hand_sanitizer",
+    "name": "Hand Sanitizer (60ml)",
+    "category": "Toiletries",
+    "weightKg": 0.1,
+    "volumeL": 0.2,
+    "liquidMl": 60,
+    "tags": ["LIQUID"],
+    "seasons": ["ALL"],
+    "purposes": ["ALL"],
+    "scalesWithDays": false
+  },
+  {
+    "id": "skincare_moisturizer",
+    "name": "Skincare & Lip Balm (75ml)",
+    "category": "Toiletries",
+    "weightKg": 0.2,
+    "volumeL": 0.4,
+    "liquidMl": 75,
+    "tags": ["LIQUID"],
+    "seasons": ["WINTER", "FALL"],
+    "purposes": ["ALL"],
+    "scalesWithDays": false
+  },
+  {
+    "id": "shaving_kit",
+    "name": "Grooming / Shaving Kit",
+    "category": "Toiletries",
+    "weightKg": 0.3,
+    "volumeL": 0.6,
+    "liquidMl": 0,
+    "tags": [],
+    "seasons": ["ALL"],
+    "purposes": ["BUSINESS"],
+    "scalesWithDays": false
+  },
+  {
+    "id": "sunscreen",
+    "name": "Sunscreen Lotion (90ml)",
+    "category": "Toiletries",
+    "weightKg": 0.15,
+    "volumeL": 0.3,
+    "liquidMl": 90,
+    "tags": ["LIQUID"],
+    "seasons": ["SUMMER", "SPRING"],
+    "purposes": ["TOURISM", "OUTDOOR"],
+    "scalesWithDays": false
+  },
+  {
+    "id": "insect_repellent",
+    "name": "Insect Repellent Spray (80ml)",
+    "category": "Toiletries",
+    "weightKg": 0.15,
+    "volumeL": 0.3,
+    "liquidMl": 80,
+    "tags": ["LIQUID"],
+    "seasons": ["SUMMER", "SPRING"],
+    "purposes": ["OUTDOOR"],
+    "scalesWithDays": false
+  },
+  {
+    "id": "contact_lens_kit",
+    "name": "Glasses / Contact Lens Case (60ml)",
+    "category": "Toiletries",
+    "weightKg": 0.15,
+    "volumeL": 0.3,
+    "liquidMl": 60,
+    "tags": ["LIQUID", "FRAGILE"],
+    "seasons": ["ALL"],
+    "purposes": ["TOURISM"],
+    "scalesWithDays": false
+  },
+  {
+    "id": "full_size_shampoo",
+    "name": "Full-Size Shampoo Bottle (250ml)",
+    "category": "Toiletries",
+    "weightKg": 0.35,
+    "volumeL": 0.5,
+    "liquidMl": 250,
+    "tags": ["LIQUID"],
+    "seasons": ["SUMMER"],
+    "purposes": ["OUTDOOR"],
+    "scalesWithDays": false
+  },
+  {
     "id": "sleep_kit",
     "name": "Sleep Mask & Earplugs",
     "category": "Essentials",
@@ -98,6 +270,18 @@
     "scalesWithDays": false
   },
   {
+    "id": "neck_pillow",
+    "name": "Inflatable Travel Neck Pillow",
+    "category": "Essentials",
+    "weightKg": 0.25,
+    "volumeL": 1.2,
+    "liquidMl": 0,
+    "tags": [],
+    "seasons": ["ALL"],
+    "purposes": ["TOURISM"],
+    "scalesWithDays": false
+  },
+  {
     "id": "medications",
     "name": "Personal Medications",
     "category": "Essentials",
@@ -105,6 +289,18 @@
     "volumeL": 0.4,
     "liquidMl": 0,
     "tags": ["ESSENTIAL"],
+    "seasons": ["ALL"],
+    "purposes": ["ALL"],
+    "scalesWithDays": false
+  },
+  {
+    "id": "laundry_bag",
+    "name": "Foldable Laundry Bag",
+    "category": "Essentials",
+    "weightKg": 0.1,
+    "volumeL": 0.3,
+    "liquidMl": 0,
+    "tags": [],
     "seasons": ["ALL"],
     "purposes": ["ALL"],
     "scalesWithDays": false
@@ -158,6 +354,30 @@
     "scalesWithDays": false
   },
   {
+    "id": "shorts_pair",
+    "name": "Lightweight Shorts (2 pairs)",
+    "category": "Clothing",
+    "weightKg": 0.45,
+    "volumeL": 1.6,
+    "liquidMl": 0,
+    "tags": [],
+    "seasons": ["SUMMER"],
+    "purposes": ["TOURISM", "OUTDOOR"],
+    "scalesWithDays": false
+  },
+  {
+    "id": "gym_wear",
+    "name": "Activewear / Gym Outfit",
+    "category": "Clothing",
+    "weightKg": 0.4,
+    "volumeL": 1.5,
+    "liquidMl": 0,
+    "tags": [],
+    "seasons": ["SPRING", "SUMMER"],
+    "purposes": ["OUTDOOR"],
+    "scalesWithDays": false
+  },
+  {
     "id": "sleepwear",
     "name": "Sleepwear / Lounge Set",
     "category": "Clothing",
@@ -182,11 +402,35 @@
     "scalesWithDays": false
   },
   {
+    "id": "hoodie",
+    "name": "Pullover Hoodie",
+    "category": "Clothing",
+    "weightKg": 0.65,
+    "volumeL": 3.0,
+    "liquidMl": 0,
+    "tags": [],
+    "seasons": ["FALL", "WINTER"],
+    "purposes": ["TOURISM", "OUTDOOR"],
+    "scalesWithDays": false
+  },
+  {
     "id": "blazer",
     "name": "Business Blazer",
     "category": "Clothing",
     "weightKg": 0.85,
     "volumeL": 4.5,
+    "liquidMl": 0,
+    "tags": [],
+    "seasons": ["ALL"],
+    "purposes": ["BUSINESS"],
+    "scalesWithDays": false
+  },
+  {
+    "id": "dress_slacks",
+    "name": "Tailored Suit Trousers",
+    "category": "Clothing",
+    "weightKg": 0.55,
+    "volumeL": 2.2,
     "liquidMl": 0,
     "tags": [],
     "seasons": ["ALL"],
@@ -201,19 +445,6 @@
     "volumeL": 0.6,
     "liquidMl": 0,
     "tags": [],
-    "seasons": ["ALL"],
-    "purposes": ["BUSINESS"],
-    "scalesWithDays": false
-  },
-  {
-    "id": "laptop",
-    "name": "Laptop 14\" + Sleeve",
-    "category": "Tech",
-    "weightKg": 1.6,
-    "volumeL": 2.5,
-    "liquidMl": 0,
-    "batteryMah": 15000,
-    "tags": ["LITHIUM_BATTERY", "FRAGILE"],
     "seasons": ["ALL"],
     "purposes": ["BUSINESS"],
     "scalesWithDays": false
@@ -243,11 +474,59 @@
     "scalesWithDays": false
   },
   {
+    "id": "sandals_flipflops",
+    "name": "Sandals / Flip-Flops",
+    "category": "Footwear",
+    "weightKg": 0.4,
+    "volumeL": 1.6,
+    "liquidMl": 0,
+    "tags": [],
+    "seasons": ["SUMMER"],
+    "purposes": ["TOURISM", "OUTDOOR"],
+    "scalesWithDays": false
+  },
+  {
+    "id": "winter_boots",
+    "name": "Waterproof Snow Boots",
+    "category": "Footwear",
+    "weightKg": 1.45,
+    "volumeL": 6.0,
+    "liquidMl": 0,
+    "tags": [],
+    "seasons": ["WINTER"],
+    "purposes": ["OUTDOOR"],
+    "scalesWithDays": false
+  },
+  {
+    "id": "hiking_boots",
+    "name": "Hiking Boots",
+    "category": "Footwear",
+    "weightKg": 1.3,
+    "volumeL": 5.5,
+    "liquidMl": 0,
+    "tags": [],
+    "seasons": ["ALL"],
+    "purposes": ["OUTDOOR"],
+    "scalesWithDays": false
+  },
+  {
     "id": "day_sling",
     "name": "Foldable Sightseeing Sling Bag",
     "category": "Accessories",
     "weightKg": 0.3,
     "volumeL": 1.0,
+    "liquidMl": 0,
+    "tags": [],
+    "seasons": ["ALL"],
+    "purposes": ["TOURISM"],
+    "scalesWithDays": false
+  },
+  {
+    "id": "tote_bag",
+    "name": "Packable Shopping Tote",
+    "category": "Accessories",
+    "weightKg": 0.15,
+    "volumeL": 0.4,
     "liquidMl": 0,
     "tags": [],
     "seasons": ["ALL"],
@@ -303,6 +582,18 @@
     "scalesWithDays": false
   },
   {
+    "id": "windbreaker",
+    "name": "Lightweight Windbreaker",
+    "category": "Outerwear",
+    "weightKg": 0.35,
+    "volumeL": 1.4,
+    "liquidMl": 0,
+    "tags": [],
+    "seasons": ["SPRING", "SUMMER"],
+    "purposes": ["OUTDOOR", "TOURISM"],
+    "scalesWithDays": false
+  },
+  {
     "id": "sunglasses_hat",
     "name": "Sunglasses & Sun Hat",
     "category": "Accessories",
@@ -311,18 +602,6 @@
     "liquidMl": 0,
     "tags": ["FRAGILE"],
     "seasons": ["SUMMER"],
-    "purposes": ["TOURISM", "OUTDOOR"],
-    "scalesWithDays": false
-  },
-  {
-    "id": "sunscreen",
-    "name": "Sunscreen Lotion (90ml)",
-    "category": "Toiletries",
-    "weightKg": 0.15,
-    "volumeL": 0.3,
-    "liquidMl": 90,
-    "tags": ["LIQUID"],
-    "seasons": ["SUMMER", "SPRING"],
     "purposes": ["TOURISM", "OUTDOOR"],
     "scalesWithDays": false
   },
@@ -336,18 +615,6 @@
     "tags": [],
     "seasons": ["SUMMER"],
     "purposes": ["TOURISM", "OUTDOOR"],
-    "scalesWithDays": false
-  },
-  {
-    "id": "hiking_boots",
-    "name": "Hiking Boots",
-    "category": "Footwear",
-    "weightKg": 1.3,
-    "volumeL": 5.5,
-    "liquidMl": 0,
-    "tags": [],
-    "seasons": ["ALL"],
-    "purposes": ["OUTDOOR"],
     "scalesWithDays": false
   },
   {
@@ -376,6 +643,18 @@
     "scalesWithDays": false
   },
   {
+    "id": "trekking_poles",
+    "name": "Collapsible Trekking Poles",
+    "category": "Outdoor",
+    "weightKg": 0.55,
+    "volumeL": 2.0,
+    "liquidMl": 0,
+    "tags": [],
+    "seasons": ["SPRING", "SUMMER", "FALL"],
+    "purposes": ["OUTDOOR"],
+    "scalesWithDays": false
+  },
+  {
     "id": "water_bottle",
     "name": "Reusable Water Bottle (Empty)",
     "category": "Outdoor",
@@ -388,16 +667,27 @@
     "scalesWithDays": false
   },
   {
-    "id": "camera",
-    "name": "Mirrorless Camera",
-    "category": "Tech",
-    "weightKg": 0.85,
-    "volumeL": 2.2,
+    "id": "packaged_snacks",
+    "name": "Sealed Granola Bars & Nuts",
+    "category": "Food",
+    "weightKg": 0.35,
+    "volumeL": 0.8,
     "liquidMl": 0,
-    "batteryMah": 2200,
-    "tags": ["LITHIUM_BATTERY", "FRAGILE"],
+    "tags": [],
     "seasons": ["ALL"],
-    "purposes": ["TOURISM", "OUTDOOR"],
+    "purposes": ["OUTDOOR", "TOURISM"],
+    "scalesWithDays": false
+  },
+  {
+    "id": "souvenir_space",
+    "name": "Packable Souvenir / Gift Box",
+    "category": "Accessories",
+    "weightKg": 0.6,
+    "volumeL": 2.5,
+    "liquidMl": 0,
+    "tags": ["FRAGILE"],
+    "seasons": ["ALL"],
+    "purposes": ["TOURISM"],
     "scalesWithDays": false
   }
 ]

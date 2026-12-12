@@ -40,10 +40,12 @@ class PackWiseTest {
         List<PackableItem> unpacked = session.getCurrentTrip().getUnpackedItems();
 
         assertFalse(unpacked.isEmpty(), "Starter packing list should not be empty.");
-        assertTrue(unpacked.stream().anyMatch(i -> i.getName().contains("Winter Coat")),
-                "Winter trip should include a winter coat.");
-        assertTrue(unpacked.stream().anyMatch(i -> i.getName().contains("Laptop")),
-                "Business trip should include a laptop.");
+        assertTrue(unpacked.stream().anyMatch(i -> i.getName().contains("Winter Coat") && i.hasTag(ItemTag.RECOMMENDED)),
+                "Winter coat should be tagged RECOMMENDED on a winter trip.");
+        assertTrue(unpacked.stream().anyMatch(i -> i.getName().contains("Laptop") && i.hasTag(ItemTag.RECOMMENDED)),
+                "Laptop should be tagged RECOMMENDED on a business trip.");
+        assertTrue(unpacked.stream().anyMatch(i -> i.getName().contains("Swimwear") && !i.hasTag(ItemTag.RECOMMENDED)),
+                "Non-matching catalog items (like Swimwear in winter) should still appear without RECOMMENDED tag.");
     }
 
     @Test

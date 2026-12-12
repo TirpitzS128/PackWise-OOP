@@ -122,6 +122,12 @@ public class PackableItem {
         return tags.contains(tag);
     }
 
+    public void addTag(ItemTag tag) {
+        if (tag != null) {
+            tags.add(tag);
+        }
+    }
+
     /** Copy of the tags with one required tag added; used by item subclasses. */
     protected static Set<ItemTag> withTag(Set<ItemTag> tags, ItemTag required) {
         Set<ItemTag> copy = (tags == null || tags.isEmpty()) ? EnumSet.noneOf(ItemTag.class) : EnumSet.copyOf(tags);

@@ -122,7 +122,8 @@ p { margin: 0; }
 
 select,
 input[type="number"],
-input[type="text"] {
+input[type="text"],
+input[type="search"] {
   font: inherit;
   font-size: 0.92rem;
   color: var(--text);
@@ -725,6 +726,7 @@ body.is-dragging .item-card:not(.dragging) { pointer-events: none; }
   color: #3d4556;
   white-space: nowrap;
 }
+.tag.RECOMMENDED { background: var(--safe-bg); color: var(--safe); font-weight: 700; }
 .tag.LIQUID { background: #e5effd; color: #1a5bb5; }
 .tag.LITHIUM_BATTERY { background: #fdf0d8; color: #8a4b04; }
 .tag.PROHIBITED_FOOD { background: #fde6e6; color: #b01f22; }
