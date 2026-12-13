@@ -8,7 +8,10 @@ import com.packwise.model.TripPurpose;
 import com.packwise.model.CapacityStatus;
 import com.packwise.policy.ComplianceFinding;
 import com.packwise.policy.ComplianceSeverity;
+import com.packwise.policy.TravelDocumentRule;
+import com.packwise.service.ReadinessReport;
 import com.packwise.service.TripSession;
+import com.packwise.web.dto.TripView;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -40,11 +43,11 @@ class PackWiseTest {
         List<PackableItem> unpacked = session.getCurrentTrip().getUnpackedItems();
 
         assertFalse(unpacked.isEmpty(), "Starter packing list should not be empty.");
-        assertTrue(unpacked.stream().anyMatch(i -> i.getName().contains("Winter Coat") && i.hasTag(ItemTag.RECOMMENDED)),
+        assertTrue(unpacked.stream().anyMatch(i -> i.getName().contains("Winter Coat") && i.isRecommended()),
                 "Winter coat should be tagged RECOMMENDED on a winter trip.");
-        assertTrue(unpacked.stream().anyMatch(i -> i.getName().contains("Laptop") && i.hasTag(ItemTag.RECOMMENDED)),
+        assertTrue(unpacked.stream().anyMatch(i -> i.getName().contains("Laptop") && i.isRecommended()),
                 "Laptop should be tagged RECOMMENDED on a business trip.");
-        assertTrue(unpacked.stream().anyMatch(i -> i.getName().contains("Swimwear") && !i.hasTag(ItemTag.RECOMMENDED)),
+        assertTrue(unpacked.stream().anyMatch(i -> i.getName().contains("Swimwear") && !i.isRecommended()),
                 "Non-matching catalog items (like Swimwear in winter) should still appear without RECOMMENDED tag.");
     }
 
@@ -220,5 +223,166 @@ class PackWiseTest {
         List<String> tips = app.tipsGenerator.getTips();
         assertTrue(tips.stream().anyMatch(t -> t.contains("fragile")));
         assertTrue(tips.stream().anyMatch(t -> t.startsWith("No meat products allowed without declaration (Japan)")));
+    }
+
+    // ---------- Travel documents & departure readiness ----------
+
+    private PackableItem cataloguePassport() {
+        return session.getCurrentTrip().getUnpackedItems().stream()
+                .filter(i -> i.hasTag(ItemTag.TRAVEL_DOCUMENT)).findFirst().orElseThrow();
+    }
+
+    private ReadinessReport readiness() {
+        return app.readinessChecker.evaluate(session.getCurrentTrip());
+    }
+
+    @Test
+    void unpackedPassportIsAWarningWhilePackingButBlocksDeparture() {
+        session.createTrip("JP", Season.SPRING, TripPurpose.TOURISM, 3, "NORMAL");
+        session.moveItem(session.getCurrentTrip().getUnpackedItems().get(1).getId(), "carryon-1");
+
+        assertTrue(app.allFindings().stream().anyMatch(f -> f.getCategory().equals(TravelDocumentRule.CATEGORY)
+                && f.getSeverity() == ComplianceSeverity.WARNING && f.isDepartureBlocker()));
+        ReadinessReport report = readiness();
+        assertFalse(report.ready());
+        assertEquals(1L, report.blockers().stream().filter(b -> b.contains("Passport")).count(),
+                "The passport is reported once, as a blocker.");
+        assertTrue(report.warnings().stream().noneMatch(w -> w.contains("Passport")));
+    }
+
+    @Test
+    void passportInCheckedBagIsAnErrorAndBlocksDeparture() {
+        session.createTrip("JP", Season.SPRING, TripPurpose.TOURISM, 3, "PREMIUM");
+        PackableItem passport = cataloguePassport();
+        session.moveItem(passport.getId(), "checked-1");
+
+        assertTrue(app.allFindings().stream().anyMatch(f -> f.getSeverity() == ComplianceSeverity.ERROR
+                && f.getCategory().equals(TravelDocumentRule.CATEGORY) && "checked-1".equals(f.getBagId())));
+        assertFalse(readiness().ready());
+
+        session.moveItem(passport.getId(), "personal-1");
+        assertTrue(readiness().ready(), "Passport in a cabin bag and nothing else wrong: ready to go.");
+    }
+
+    @Test
+    void travelerAddedDocumentCountsAsThePassport() {
+        session.createTrip("JP", Season.SPRING, TripPurpose.TOURISM, 3, "NORMAL");
+        session.removeItem(cataloguePassport().getId());
+        assertTrue(app.allFindings().stream().anyMatch(f -> f.getSeverity() == ComplianceSeverity.ERROR
+                && f.getCategory().equals(TravelDocumentRule.CATEGORY)), "No passport at all is an error.");
+
+        PackableItem myPassport = session.addCustomItem("DOCUMENT", "My Passport", null, 0.1, 0.2, 0, 0,
+                EnumSet.noneOf(ItemTag.class), "personal-1");
+
+        assertTrue(myPassport.hasTag(ItemTag.TRAVEL_DOCUMENT));
+        assertTrue(app.allFindings().stream().noneMatch(f -> f.getCategory().equals(TravelDocumentRule.CATEGORY)));
+        assertTrue(readiness().ready());
+    }
+
+    @Test
+    void anItemNamedPassportIsNotATravelDocumentUnlessTaggedSo() {
+        session.createTrip("JP", Season.SPRING, TripPurpose.TOURISM, 3, "NORMAL");
+        session.addCustomItem("Passport Holder Wallet", "Accessories", 0.1, 0.2, 0,
+                EnumSet.noneOf(ItemTag.class), "personal-1");
+
+        assertFalse(readiness().ready(), "A wallet called 'Passport Holder' is not the passport itself.");
+    }
+
+    @Test
+    void readinessCountsAreSuppliedByTheTrip() {
+        session.createTrip("JP", Season.SPRING, TripPurpose.TOURISM, 3, "NORMAL");
+        ReadinessReport before = readiness();
+        assertEquals(0, before.packedItemCount());
+        assertTrue(before.blockers().contains("No items have been packed into your luggage yet."));
+        assertEquals(session.getCurrentTrip().getUnpackedRecommendedCount(), before.unpackedItemCount());
+
+        session.moveItem(cataloguePassport().getId(), "personal-1");
+        ReadinessReport after = readiness();
+        assertEquals(1, after.packedItemCount());
+        assertEquals(before.unpackedItemCount() - 1, after.unpackedItemCount());
+    }
+
+    // ---------- Planned items drive the luggage advice ----------
+
+    @Test
+    void travelerAddedItemsOfAnyTypeCountTowardTheRecommendedBag() {
+        session.createTrip("UK", Season.SUMMER, TripPurpose.TOURISM, 1, "NORMAL");
+        double before = session.getCurrentTrip().getPlannedVolumeL();
+
+        PackableItem shampoo = session.addCustomItem("LIQUID", "Big Shampoo", "Liquid", 1.0, 25.0, 500, 0,
+                EnumSet.noneOf(ItemTag.class), "UNPACKED");
+
+        assertTrue(shampoo.isPlanned() && !shampoo.isRecommended());
+        assertEquals(before + 25.0, session.getCurrentTrip().getPlannedVolumeL(), 0.001);
+        assertTrue(app.luggageRecommender.getRecommendedBagType().startsWith("Checked Suitcase"));
+    }
+
+    @Test
+    void optionalCatalogItemsAreNotPlannedUntilPacked() {
+        session.createTrip("JP", Season.WINTER, TripPurpose.BUSINESS, 5, "NORMAL");
+        PackableItem swimwear = session.getCurrentTrip().getUnpackedItems().stream()
+                .filter(i -> i.getName().contains("Swimwear")).findFirst().orElseThrow();
+        double before = session.getCurrentTrip().getPlannedVolumeL();
+        assertFalse(swimwear.isPlanned());
+
+        session.moveItem(swimwear.getId(), "carryon-1");
+
+        assertEquals(before + swimwear.getVolumeL(), session.getCurrentTrip().getPlannedVolumeL(), 0.001);
+    }
+
+    // ---------- One meaning of "your packing list" everywhere ----------
+
+    @Test
+    void tipsBadgeAndAdvisorAllUseThePlannedItems() {
+        session.createTrip("JP", Season.WINTER, TripPurpose.BUSINESS, 5, "NORMAL");
+        double planned = session.getCurrentTrip().getPlannedVolumeL();
+        double everything = session.getCurrentTrip().getAllItems().stream()
+                .mapToDouble(PackableItem::getVolumeL).sum();
+        assertTrue(planned < everything, "Optional catalog suggestions are not part of the plan.");
+
+        String backpackTip = app.tipsGenerator.getTips().stream()
+                .filter(t -> t.startsWith("A 16L personal backpack")).findFirst().orElseThrow();
+        assertTrue(backpackTip.contains(String.format("%.1f L", planned)), backpackTip);
+
+        TripView view = app.controller.getState().trip();
+        assertEquals(planned, view.plannedVolumeL(), 0.001);
+        assertEquals(session.getCurrentTrip().getPlannedWeightKg(), view.plannedWeightKg(), 0.001);
+    }
+
+    @Test
+    void packingAnOptionalSuggestionAddsItToThePlan() {
+        session.createTrip("JP", Season.WINTER, TripPurpose.BUSINESS, 5, "NORMAL");
+        PackableItem optional = session.getCurrentTrip().getUnpackedItems().stream()
+                .filter(i -> !i.isPlanned()).findFirst().orElseThrow();
+        double before = session.getCurrentTrip().getPlannedWeightKg();
+
+        session.moveItem(optional.getId(), "carryon-1");
+
+        assertEquals(before + optional.getWeightKg(), session.getCurrentTrip().getPlannedWeightKg(), 0.001);
+    }
+
+    @Test
+    void optionalSuggestionsDoNotTriggerFragileOrBatteryAdvice() {
+        session.createTrip("AU", Season.SUMMER, TripPurpose.OUTDOOR, 4, "NORMAL");
+        // Remove every planned fragile or battery item; optional ones (laptop, tablet, ...) stay on the list
+        session.getCurrentTrip().getUnpackedItems().stream()
+                .filter(i -> i.isPlanned() && (i.hasTag(ItemTag.FRAGILE) || i.hasTag(ItemTag.LITHIUM_BATTERY)))
+                .map(PackableItem::getId).toList()
+                .forEach(session::removeItem);
+        assertTrue(session.getCurrentTrip().getUnpackedItems().stream().anyMatch(i -> i.hasTag(ItemTag.FRAGILE)),
+                "Optional fragile suggestions are still on the list.");
+
+        assertTrue(app.tipsGenerator.getTips().stream().noneMatch(t -> t.contains("fragile")));
+        assertTrue(app.tipsGenerator.getTips().stream().noneMatch(t -> t.startsWith("Power banks")));
+        assertFalse(app.luggageRecommender.getRecommendedFeatures().contains("Hard-Shell / Padded Protection"));
+        assertFalse(app.luggageRecommender.getRecommendedFeatures().contains("Quick-Access Cabin Tech Pocket"));
+
+        // Packing an optional fragile item makes it part of the plan, so the advice comes back
+        PackableItem laptop = session.getCurrentTrip().getUnpackedItems().stream()
+                .filter(i -> i.getName().startsWith("Laptop")).findFirst().orElseThrow();
+        session.moveItem(laptop.getId(), "carryon-1");
+        assertTrue(app.tipsGenerator.getTips().stream().anyMatch(t -> t.startsWith("You are bringing fragile items")));
+        assertTrue(app.luggageRecommender.getRecommendedFeatures().contains("Hard-Shell / Padded Protection"));
+        assertTrue(app.luggageRecommender.getRecommendedFeatures().contains("Quick-Access Cabin Tech Pocket"));
     }
 }

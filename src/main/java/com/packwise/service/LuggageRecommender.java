@@ -8,7 +8,8 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Observer that recommends a luggage type and size for the whole packing list,
+ * Observer that recommends a luggage type and size for the items the traveler plans to bring
+ * (packed, recommended or self-added; optional catalog suggestions are left out),
  * plus the bag features the trip calls for.
  */
 public class LuggageRecommender implements TripObserver, LuggageAdviceProvider {
@@ -24,20 +25,8 @@ public class LuggageRecommender implements TripObserver, LuggageAdviceProvider {
 
     @Override
     public void onTripUpdated(Trip trip) {
-        this.recommendedBagType = chooseBagType(relevantVolumeL(trip));
+        this.recommendedBagType = chooseBagType(trip.getPlannedVolumeL());
         this.recommendedFeatures = chooseFeatures(trip);
-    }
-
-    /** Sizes the recommended bag from packed items plus recommended/custom unpacked items. */
-    private double relevantVolumeL(Trip trip) {
-        double packed = trip.getLuggageContainers().stream()
-                .mapToDouble(b -> b.getUsedVolumeL())
-                .sum();
-        double relevantUnpacked = trip.getUnpackedItems().stream()
-                .filter(i -> i.hasTag(ItemTag.RECOMMENDED) || "Custom".equalsIgnoreCase(i.getCategory()))
-                .mapToDouble(i -> i.getVolumeL())
-                .sum();
-        return Math.round((packed + relevantUnpacked) * 100.0) / 100.0;
     }
 
     @Override
@@ -66,10 +55,10 @@ public class LuggageRecommender implements TripObserver, LuggageAdviceProvider {
         if (trip.needsWeatherProtection()) {
             features.add("Waterproof / Weather-Resistant Shell");
         }
-        if (trip.containsItemTagged(ItemTag.FRAGILE)) {
+        if (trip.hasPlannedItemTagged(ItemTag.FRAGILE)) {
             features.add("Hard-Shell / Padded Protection");
         }
-        if (trip.containsItemTagged(ItemTag.LITHIUM_BATTERY)) {
+        if (trip.hasPlannedItemTagged(ItemTag.LITHIUM_BATTERY)) {
             features.add("Quick-Access Cabin Tech Pocket");
         }
         trip.getPurpose().getLuggageFeature().ifPresent(features::add);

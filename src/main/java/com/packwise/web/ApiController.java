@@ -13,8 +13,6 @@ import com.packwise.web.dto.StateResponse;
 import com.packwise.web.dto.UpdateItemRequest;
 import io.javalin.Javalin;
 
-import java.util.List;
-
 /**
  * Server-side boundary object. Each public method handles one request from the PackWiseGUI
  * and maps it to one call on TripSession, then returns the fresh state.
@@ -24,10 +22,6 @@ public class ApiController {
     private final TripSession session;
     private final ResponsePresenter presenter;
     private final ReadinessChecker readinessChecker;
-
-    public ApiController(TripSession session, ResponsePresenter presenter) {
-        this(session, presenter, new ReadinessChecker(session, List.of()));
-    }
 
     public ApiController(TripSession session, ResponsePresenter presenter, ReadinessChecker readinessChecker) {
         this.session = session;
@@ -48,6 +42,7 @@ public class ApiController {
                 ctx.json(moveItem(ctx.pathParam("id"), ctx.bodyAsClass(MoveItemRequest.class))));
         app.post("/api/luggage", ctx -> ctx.json(addLuggage(ctx.bodyAsClass(AddLuggageRequest.class))));
         app.delete("/api/luggage/{id}", ctx -> ctx.json(removeLuggage(ctx.pathParam("id"))));
+        app.post("/api/undo", ctx -> ctx.json(undo()));
 
         app.exception(IllegalArgumentException.class, (e, ctx) ->
                 ctx.status(400).json(new ErrorResponse(e.getMessage())));
@@ -64,7 +59,7 @@ public class ApiController {
     }
 
     public ReadinessReport checkReadiness() {
-        return readinessChecker.evaluate();
+        return readinessChecker.evaluate(session.getCurrentTrip());
     }
 
     public StateResponse createTrip(CreateTripRequest req) {
@@ -96,6 +91,11 @@ public class ApiController {
 
     public StateResponse addLuggage(AddLuggageRequest req) {
         session.addExtraLuggage(req.category());
+        return presenter.presentState();
+    }
+
+    public StateResponse undo() {
+        session.undo();
         return presenter.presentState();
     }
 

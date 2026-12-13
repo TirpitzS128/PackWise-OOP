@@ -1,92 +1,53 @@
 package com.packwise.policy;
 
+import com.packwise.model.ItemTag;
 import com.packwise.model.Luggage;
 import com.packwise.model.PackableItem;
 import com.packwise.model.Trip;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /**
- * Enforces that a Passport is always included and packed in a cabin bag when travelling abroad.
+ * Enforces that a passport (any item tagged TRAVEL_DOCUMENT) is on the trip and packed in a cabin bag.
+ * Items are recognised by their tag, not their name, so a custom "Passport / Travel Document" item counts too.
  */
 public class TravelDocumentRule implements ComplianceRule {
-
-    public static boolean isPassportItem(PackableItem item) {
-        return item != null && item.getName() != null
-                && item.getName().toLowerCase().contains("passport");
-    }
-
-    public static boolean isPassportPackedInCabin(Trip trip) {
-        if (trip == null) {
-            return false;
-        }
-        for (Luggage bag : trip.getLuggageContainers()) {
-            if (bag.isCabinBag()) {
-                for (PackableItem item : bag.getItems()) {
-                    if (isPassportItem(item)) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
-    }
+    public static final String CATEGORY = "Travel Document (Passport)";
 
     @Override
     public List<ComplianceFinding> evaluate(Trip trip) {
-        List<ComplianceFinding> findings = new ArrayList<>();
-
-        boolean inCabin = false;
-        String checkedBagId = null;
-        String checkedPassportId = null;
-        String unpackedPassportId = null;
-
-        for (Luggage bag : trip.getLuggageContainers()) {
-            for (PackableItem item : bag.getItems()) {
-                if (isPassportItem(item)) {
-                    if (bag.isCabinBag()) {
-                        inCabin = true;
-                    } else {
-                        checkedBagId = bag.getId();
-                        checkedPassportId = item.getId();
-                    }
-                }
-            }
+        if (trip.hasCabinItemTagged(ItemTag.TRAVEL_DOCUMENT)) {
+            return List.of();
         }
 
-        for (PackableItem item : trip.getUnpackedItems()) {
-            if (isPassportItem(item)) {
-                unpackedPassportId = item.getId();
-            }
+        Optional<Luggage> holdBag = findHoldBagWithDocument(trip);
+        if (holdBag.isPresent()) {
+            String itemId = findDocument(holdBag.get().getItems()).map(PackableItem::getId).orElse(null);
+            return List.of(new ComplianceFinding(ComplianceSeverity.ERROR, CATEGORY, holdBag.get().getId(), itemId,
+                    "Do not pack your Passport in Checked Luggage — move it to your Personal Item or Carry-On."));
         }
 
-        if (checkedPassportId != null && !inCabin) {
-            findings.add(new ComplianceFinding(
-                    ComplianceSeverity.ERROR,
-                    "Travel Document (Passport)",
-                    checkedBagId,
-                    checkedPassportId,
-                    "Do not pack your Passport in Checked Luggage — move it to your Personal Item or Carry-On."
-            ));
-        } else if (!inCabin && unpackedPassportId == null) {
-            findings.add(new ComplianceFinding(
-                    ComplianceSeverity.ERROR,
-                    "Travel Document (Passport)",
-                    null,
-                    null,
-                    "Passport is required for travelling abroad — add and pack your Passport in a cabin bag."
-            ));
-        } else if (!inCabin) {
-            findings.add(new ComplianceFinding(
-                    ComplianceSeverity.WARNING,
-                    "Travel Document (Passport)",
-                    null,
-                    unpackedPassportId,
-                    "Passport is required for travelling abroad — pack it into your Personal Item or Carry-On before leaving."
-            ));
+        Optional<PackableItem> unpacked = findDocument(trip.getUnpackedItems());
+        if (unpacked.isPresent()) {
+            // Fine while packing, but the traveler cannot depart until it is in a cabin bag
+            return List.of(new ComplianceFinding(ComplianceSeverity.WARNING, CATEGORY, null, unpacked.get().getId(),
+                    "Passport is required for travelling abroad — pack it into your Personal Item or Carry-On before leaving.",
+                    true));
         }
 
-        return findings;
+        return List.of(new ComplianceFinding(ComplianceSeverity.ERROR, CATEGORY, null, null,
+                "Passport is required for travelling abroad — add and pack your Passport in a cabin bag."));
+    }
+
+    private static Optional<Luggage> findHoldBagWithDocument(Trip trip) {
+        return trip.getLuggageContainers().stream()
+                .filter(bag -> !bag.isCabinBag())
+                .filter(bag -> findDocument(bag.getItems()).isPresent())
+                .findFirst();
+    }
+
+    private static Optional<PackableItem> findDocument(List<PackableItem> items) {
+        return items.stream().filter(item -> item.hasTag(ItemTag.TRAVEL_DOCUMENT)).findFirst();
     }
 }

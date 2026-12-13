@@ -1,12 +1,13 @@
 package com.packwise.persistence;
 
 import com.packwise.model.Destination;
+import com.packwise.model.ItemFactory;
 import com.packwise.model.Luggage;
 import com.packwise.model.PackableItem;
 import com.packwise.model.Season;
 import com.packwise.model.Trip;
 import com.packwise.model.TripPurpose;
-import com.packwise.policy.AirlinePolicyFactory;
+import com.packwise.policy.AirlinePolicyProvider;
 import com.packwise.service.CatalogRepository;
 
 import java.util.ArrayList;
@@ -34,18 +35,18 @@ public record TripSnapshot(String destinationCode, Season season, TripPurpose pu
     }
 
     /** Rebuilds the Trip; throws IllegalArgumentException if the saved data no longer fits the catalog. */
-    public Trip toTrip(CatalogRepository catalog) {
+    public Trip toTrip(CatalogRepository catalog, AirlinePolicyProvider airlinePolicies, ItemFactory itemFactory) {
         Destination destination = catalog.findDestinationByCode(destinationCode)
                 .orElseThrow(() -> new IllegalArgumentException("Saved destination no longer exists: " + destinationCode));
-        Trip trip = new Trip(destination, season, purpose, durationDays, AirlinePolicyFactory.fromCode(airlineTier));
+        Trip trip = new Trip(destination, season, purpose, durationDays, airlinePolicies.fromCode(airlineTier));
         if (luggage != null) {
             for (LuggageSnapshot bag : luggage) {
-                trip.addLuggage(bag.toLuggage());
+                trip.addLuggage(bag.toLuggage(itemFactory));
             }
         }
         if (unpackedItems != null) {
             for (ItemSnapshot item : unpackedItems) {
-                trip.addUnpackedItem(item.toItem());
+                trip.addUnpackedItem(item.toItem(itemFactory));
             }
         }
         return trip;

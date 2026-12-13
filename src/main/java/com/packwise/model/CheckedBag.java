@@ -21,6 +21,11 @@ public class CheckedBag extends Luggage {
     }
 
     @Override
+    protected CheckedBag emptyCopy() {
+        return new CheckedBag(getId(), getName(), getDimensions(), getMaxCapacityL(), getEmptyWeightKg());
+    }
+
+    @Override
     public String getCategory() {
         return CATEGORY;
     }

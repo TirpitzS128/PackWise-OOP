@@ -18,9 +18,9 @@ public class OutdoorPackingStrategy extends AbstractPackingStrategy {
     @Override
     protected void addPurposeSpecificExtras(Destination destination, Season season, int durationDays,
                                             List<PackableItem> items) {
-        items.add(new PackableItem("Compact First-Aid Kit", "Outdoor", 0.4, 1.0, 0, EnumSet.of(ItemTag.ESSENTIAL)));
+        items.add(new PackableItem("Compact First-Aid Kit", "Outdoor", 0.4, 1.0, EnumSet.of(ItemTag.ESSENTIAL)));
         if (destination.isRainyIn(season)) {
-            items.add(new PackableItem("Waterproof Pack Cover", "Outdoor", 0.2, 0.4, 0, EnumSet.noneOf(ItemTag.class)));
+            items.add(new PackableItem("Waterproof Pack Cover", "Outdoor", 0.2, 0.4, EnumSet.noneOf(ItemTag.class)));
         }
     }
 }

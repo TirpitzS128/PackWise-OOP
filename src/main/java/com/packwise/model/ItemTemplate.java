@@ -100,10 +100,10 @@ public class ItemTemplate {
     }
 
     /**
-     * Creates a fresh item of the right type (liquid, battery or general, via PackableItemFactory),
+     * Creates a fresh item of the right type (liquid, battery or general) with the given ItemFactory,
      * scaling per-day items by the trip length (capped at 10 days).
      */
-    public PackableItem toPackableItem(int durationDays) {
+    public PackableItem toPackableItem(int durationDays, ItemFactory itemFactory) {
         int multiplier = scalesWithDays ? Math.min(Math.max(durationDays, 1), MAX_SCALED_DAYS) : 1;
         String displayName = scalesWithDays
                 ? name.replace("(per day)", "x" + multiplier).trim()
@@ -114,7 +114,7 @@ public class ItemTemplate {
             parsedTags.add(ItemTag.valueOf(tag));
         }
 
-        return PackableItemFactory.create(null, displayName, category, weightKg * multiplier,
+        return itemFactory.create(null, displayName, category, weightKg * multiplier,
                 volumeL * multiplier, liquidMl, batteryMah, parsedTags);
     }
 }

@@ -1,6 +1,7 @@
 package com.packwise;
 
 import com.packwise.model.CapacityStatus;
+import com.packwise.model.ItemTag;
 import com.packwise.model.PackableItem;
 import com.packwise.service.ReadinessReport;
 import com.packwise.web.ApiController;
@@ -118,12 +119,13 @@ class ApiControllerTest {
 
         // Pack the Passport into Personal Backpack -> now ready to go!
         PackableItem passport = api.getState().trip().unpackedItems().stream()
-                .filter(i -> i.getName().toLowerCase().contains("passport"))
+                .filter(i -> i.hasTag(ItemTag.TRAVEL_DOCUMENT))
                 .findFirst().orElseThrow();
         api.moveItem(passport.getId(), new MoveItemRequest("personal-1"));
 
         ReadinessReport afterPassport = api.checkReadiness();
         assertTrue(afterPassport.ready(), "Packing passport in cabin with no errors should be Ready to Go.");
+        assertEquals(5, api.getState().trip().maxLuggage(), "The GUI reads the bag limit from the server.");
         assertEquals("Ready to Go!", afterPassport.headline());
     }
 }

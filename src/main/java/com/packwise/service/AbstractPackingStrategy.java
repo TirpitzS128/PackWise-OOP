@@ -1,7 +1,7 @@
 package com.packwise.service;
 
 import com.packwise.model.Destination;
-import com.packwise.model.ItemTag;
+import com.packwise.model.ItemFactory;
 import com.packwise.model.ItemTemplate;
 import com.packwise.model.PackableItem;
 import com.packwise.model.Season;
@@ -21,15 +21,15 @@ public abstract class AbstractPackingStrategy implements PackingStrategy {
 
     @Override
     public final List<PackableItem> generateStarterList(Destination destination, Season season, int durationDays,
-                                                        List<ItemTemplate> catalog) {
+                                                        List<ItemTemplate> catalog, ItemFactory itemFactory) {
         List<PackableItem> recommended = new ArrayList<>();
         List<PackableItem> optional = new ArrayList<>();
         TripPurpose purpose = targetPurpose();
 
         for (ItemTemplate template : catalog) {
-            PackableItem item = template.toPackableItem(durationDays);
+            PackableItem item = template.toPackableItem(durationDays, itemFactory);
             if (template.matches(season, purpose)) {
-                item.addTag(ItemTag.RECOMMENDED);
+                item.markRecommended();
                 recommended.add(item);
             } else {
                 optional.add(item);
@@ -39,7 +39,7 @@ public abstract class AbstractPackingStrategy implements PackingStrategy {
         List<PackableItem> extras = new ArrayList<>();
         addPurposeSpecificExtras(destination, season, durationDays, extras);
         for (PackableItem extra : extras) {
-            extra.addTag(ItemTag.RECOMMENDED);
+            extra.markRecommended();
             recommended.add(extra);
         }
 

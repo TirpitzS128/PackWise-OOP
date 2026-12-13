@@ -4,7 +4,7 @@ import com.packwise.model.ItemTag;
 import com.packwise.model.Season;
 import com.packwise.model.Trip;
 import com.packwise.model.TripPurpose;
-import com.packwise.policy.AirlinePolicyFactory;
+import com.packwise.policy.AirlinePolicyProvider;
 import com.packwise.policy.ComplianceFinding;
 import com.packwise.service.CatalogRepository;
 import com.packwise.service.FindingProvider;
@@ -27,15 +27,17 @@ import java.util.List;
 public class ResponsePresenter {
     private final TripSession session;
     private final CatalogRepository catalog;
+    private final AirlinePolicyProvider airlinePolicies;
     private final List<FindingProvider> findingProviders;
     private final LuggageAdviceProvider luggageAdvice;
     private final TipProvider tipProvider;
 
-    public ResponsePresenter(TripSession session, CatalogRepository catalog,
+    public ResponsePresenter(TripSession session, CatalogRepository catalog, AirlinePolicyProvider airlinePolicies,
                              List<FindingProvider> findingProviders, LuggageAdviceProvider luggageAdvice,
                              TipProvider tipProvider) {
         this.session = session;
         this.catalog = catalog;
+        this.airlinePolicies = airlinePolicies;
         this.findingProviders = new ArrayList<>(findingProviders);
         this.luggageAdvice = luggageAdvice;
         this.tipProvider = tipProvider;
@@ -46,13 +48,13 @@ public class ResponsePresenter {
         if (trip == null) {
             throw new IllegalStateException("No trip has been created yet.");
         }
-        return new StateResponse(TripView.from(trip), collectFindings(), AdvisoryView.from(luggageAdvice, tipProvider));
+        return new StateResponse(TripView.from(trip, session.canUndo()), collectFindings(), AdvisoryView.from(luggageAdvice, tipProvider));
     }
 
     public CatalogResponse presentCatalog() {
         return new CatalogResponse(
                 catalog.getDestinations(),
-                AirlinePolicyFactory.getAllTiers(),
+                airlinePolicies.getAllTiers(),
                 List.of(Season.values()),
                 List.of(TripPurpose.values()),
                 List.of(ItemTag.values())

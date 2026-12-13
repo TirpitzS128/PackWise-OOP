@@ -15,11 +15,11 @@ import java.util.List;
  * Read-only snapshot of the active trip for the GUI.
  */
 public record TripView(Destination destination, Season season, TripPurpose purpose, int durationDays,
-                       AirlinePolicy airlinePolicy, boolean aboveAllowedAmount,
-                       double totalItemsVolumeL, double totalItemsWeightKg,
+                       AirlinePolicy airlinePolicy, boolean aboveAllowedAmount, int maxLuggage, boolean canUndo,
+                       double plannedVolumeL, double plannedWeightKg,
                        List<PackableItem> unpackedItems, List<LuggageView> luggageContainers) {
 
-    public static TripView from(Trip trip) {
+    public static TripView from(Trip trip, boolean canUndo) {
         List<LuggageView> bags = new ArrayList<>();
         for (Luggage bag : trip.getLuggageContainers()) {
             bags.add(LuggageView.from(bag, trip.getAirlinePolicy()));
@@ -31,8 +31,10 @@ public record TripView(Destination destination, Season season, TripPurpose purpo
                 trip.getDurationDays(),
                 trip.getAirlinePolicy(),
                 trip.exceedsBaggageAllowance(),
-                trip.getTotalItemsVolumeL(),
-                trip.getTotalItemsWeightKg(),
+                Trip.MAX_LUGGAGE,
+                canUndo,
+                trip.getPlannedVolumeL(),
+                trip.getPlannedWeightKg(),
                 trip.getUnpackedItems(),
                 bags
         );

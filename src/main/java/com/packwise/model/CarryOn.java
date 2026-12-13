@@ -21,6 +21,11 @@ public class CarryOn extends Luggage {
     }
 
     @Override
+    protected CarryOn emptyCopy() {
+        return new CarryOn(getId(), getName(), getDimensions(), getMaxCapacityL(), getEmptyWeightKg());
+    }
+
+    @Override
     public String getCategory() {
         return CATEGORY;
     }

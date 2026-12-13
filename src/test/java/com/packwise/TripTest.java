@@ -38,6 +38,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Unit tests for the model classes and the two factories.
  */
 class TripTest {
+    private final AirlinePolicyFactory policies = new AirlinePolicyFactory();
+    private final PackableItemFactory items = new PackableItemFactory();
 
     private Trip trip;
     private PackableItem shirt;
@@ -46,11 +48,11 @@ class TripTest {
     void setUp() {
         Destination destination = new Destination("XX", "Testland", List.of(Season.SPRING), List.of(),
                 List.of(ItemTag.PROHIBITED_FOOD), "No meat.", "Bring a map.");
-        trip = new Trip(destination, Season.SPRING, TripPurpose.TOURISM, 3, AirlinePolicyFactory.fromCode("PREMIUM"));
+        trip = new Trip(destination, Season.SPRING, TripPurpose.TOURISM, 3, policies.fromCode("PREMIUM"));
         trip.addLuggage(PersonalItem.createDefault(1));
         trip.addLuggage(CarryOn.createDefault(1));
         trip.addLuggage(CheckedBag.createDefault(1));
-        shirt = new PackableItem("Shirt", "Clothing", 0.25, 1.0, 0, EnumSet.noneOf(ItemTag.class));
+        shirt = new PackableItem("Shirt", "Clothing", 0.25, 1.0, EnumSet.noneOf(ItemTag.class));
         trip.addUnpackedItem(shirt);
     }
 
@@ -104,34 +106,35 @@ class TripTest {
 
     @Test
     void airlinePolicyFactorySharesOnePolicyObjectPerTier() {
-        AirlinePolicy first = AirlinePolicyFactory.fromCode("budget");
-        AirlinePolicy second = AirlinePolicyFactory.fromCode("BUDGET");
+        AirlinePolicy first = policies.fromCode("budget");
+        AirlinePolicy second = policies.fromCode("BUDGET");
 
         assertSame(first, second, "Flyweight: the same tier must return the same shared object.");
-        assertSame(AirlinePolicyFactory.fromCode(null), AirlinePolicyFactory.fromCode("NORMAL"));
-        assertSame(AirlinePolicyFactory.fromCode("NORMAL"), AirlinePolicyFactory.fromCode("STANDARD"), "Old name still works.");
-        assertEquals(4, AirlinePolicyFactory.getAllTiers().size());
+        assertSame(policies.fromCode(null), policies.fromCode("NORMAL"));
+        assertSame(policies.fromCode("NORMAL"), policies.fromCode("STANDARD"), "Old name still works.");
+        assertEquals(4, policies.getAllTiers().size());
     }
 
     @Test
     void factoriesReturnTheRightConcreteClasses() {
-        assertEquals("BUDGET", AirlinePolicyFactory.fromCode("budget").getTierCode());
-        assertThrows(IllegalArgumentException.class, () -> AirlinePolicyFactory.fromCode("FIRST"));
-        assertInstanceOf(BusinessPackingStrategy.class, PackingStrategyFactory.forPurpose(TripPurpose.BUSINESS));
-        assertInstanceOf(OutdoorPackingStrategy.class, PackingStrategyFactory.forPurpose(TripPurpose.OUTDOOR));
+        assertEquals("BUDGET", policies.fromCode("budget").getTierCode());
+        assertThrows(IllegalArgumentException.class, () -> policies.fromCode("FIRST"));
+        assertInstanceOf(BusinessPackingStrategy.class, new PackingStrategyFactory().forPurpose(TripPurpose.BUSINESS));
+        assertInstanceOf(OutdoorPackingStrategy.class, new PackingStrategyFactory().forPurpose(TripPurpose.OUTDOOR));
     }
 
     @Test
     void itemFactoryPicksTheSubclassFromTheItemType() {
-        PackableItem bank = PackableItemFactory.create("BATTERY", "Power Bank", "Tech", 0.4, 0.5, 0, 20000, Set.of());
+        PackableItem bank = items.create("BATTERY", "Power Bank", "Tech", 0.4, 0.5, 0, 20000, Set.of());
         assertInstanceOf(BatteryItem.class, bank);
         assertTrue(bank.hasTag(ItemTag.LITHIUM_BATTERY));
         assertEquals(20000, bank.getBatteryMah());
 
-        assertInstanceOf(LiquidItem.class, PackableItemFactory.create("LIQUID", "Shampoo", "Toiletries", 0.3, 0.3, 150, 0, Set.of()));
-        assertTrue(PackableItemFactory.create("FOOD", "Jerky", null, 0.2, 0.4, 0, 0, Set.of()).hasTag(ItemTag.PROHIBITED_FOOD));
-        // A plain item has no battery to resize
-        assertThrows(IllegalArgumentException.class, () -> shirt.setBatteryMah(1000));
+        assertInstanceOf(LiquidItem.class, items.create("LIQUID", "Shampoo", "Toiletries", 0.3, 0.3, 150, 0, Set.of()));
+        assertTrue(items.create("FOOD", "Jerky", null, 0.2, 0.4, 0, 0, Set.of()).hasTag(ItemTag.PROHIBITED_FOOD));
+        // A plain item has no battery or liquid: it reports none
+        assertEquals(0, shirt.getBatteryMah());
+        assertEquals(0, shirt.getLiquidMl());
     }
 
     @Test
@@ -142,7 +145,7 @@ class TripTest {
         assertTrue(socks.matches(Season.WINTER, TripPurpose.TOURISM));
         assertFalse(socks.matches(Season.WINTER, TripPurpose.BUSINESS));
 
-        PackableItem packed = socks.toPackableItem(4);
+        PackableItem packed = socks.toPackableItem(4, items);
         assertEquals("Socks x4", packed.getName());
         assertEquals(0.8, packed.getVolumeL());
     }

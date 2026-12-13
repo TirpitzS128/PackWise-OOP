@@ -21,6 +21,11 @@ public class PersonalItem extends Luggage {
     }
 
     @Override
+    protected PersonalItem emptyCopy() {
+        return new PersonalItem(getId(), getName(), getDimensions(), getMaxCapacityL(), getEmptyWeightKg());
+    }
+
+    @Override
     public String getCategory() {
         return CATEGORY;
     }

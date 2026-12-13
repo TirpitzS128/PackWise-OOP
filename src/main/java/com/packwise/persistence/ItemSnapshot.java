@@ -2,7 +2,7 @@ package com.packwise.persistence;
 
 import com.packwise.model.ItemTag;
 import com.packwise.model.PackableItem;
-import com.packwise.model.PackableItemFactory;
+import com.packwise.model.ItemFactory;
 
 import java.util.Set;
 
@@ -18,7 +18,7 @@ public record ItemSnapshot(String id, String itemType, String name, String categ
                 item.getWeightKg(), item.getVolumeL(), item.getLiquidMl(), item.getBatteryMah(), item.getTags());
     }
 
-    public PackableItem toItem() {
-        return PackableItemFactory.create(id, itemType, name, category, weightKg, volumeL, liquidMl, batteryMah, tags);
+    public PackableItem toItem(ItemFactory itemFactory) {
+        return itemFactory.create(id, itemType, name, category, weightKg, volumeL, liquidMl, batteryMah, tags);
     }
 }

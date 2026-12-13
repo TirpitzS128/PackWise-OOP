@@ -15,12 +15,15 @@ import java.util.Optional;
  * the unpacked "to pack" list, and the luggage containers.
  * All changes to where an item lives go through this class, so the item lists are never
  * edited from outside (encapsulation).
+ * Originator in the Memento pattern: it creates TripMementos of its contents and restores itself from them.
  */
 public class Trip {
     /** Container id the GUI uses for the "To pack" list. */
     public static final String UNPACKED_ID = "UNPACKED";
     public static final int MIN_DURATION_DAYS = 1;
     public static final int MAX_DURATION_DAYS = 60;
+    /** Most bags a single trip may have, allowance or not. */
+    public static final int MAX_LUGGAGE = 5;
 
     private final Destination destination;
     private final Season season;
@@ -74,8 +77,6 @@ public class Trip {
         return Collections.unmodifiableList(luggageContainers);
     }
 
-    public static final int MAX_LUGGAGE = 5;
-
     public void addLuggage(Luggage luggage) {
         if (luggage == null) {
             throw new IllegalArgumentException("Luggage cannot be null.");
@@ -87,6 +88,22 @@ public class Trip {
             throw new IllegalArgumentException("A bag with id " + luggage.getId() + " already exists.");
         }
         luggageContainers.add(luggage);
+    }
+
+    /** Memento: saves the current "To pack" list and bags (with their items). */
+    public TripMemento createMemento() {
+        return new TripMemento(unpackedItems, luggageContainers);
+    }
+
+    /** Memento: puts the "To pack" list and bags back exactly as they were when the memento was made. */
+    public void restore(TripMemento memento) {
+        if (memento == null) {
+            throw new IllegalArgumentException("Nothing to restore.");
+        }
+        unpackedItems.clear();
+        unpackedItems.addAll(memento.copyOfUnpackedItems());
+        luggageContainers.clear();
+        luggageContainers.addAll(memento.copyOfLuggage());
     }
 
     public void addUnpackedItem(PackableItem item) {
@@ -203,8 +220,57 @@ public class Trip {
     }
 
     /** True when any item, packed or not, carries the given tag. */
-    public boolean containsItemTagged(ItemTag tag) {
-        return getAllItems().stream().anyMatch(item -> item.hasTag(tag));
+    /** True when at least one item with the tag is packed in a cabin bag (personal item or carry-on). */
+    public boolean hasCabinItemTagged(ItemTag tag) {
+        return luggageContainers.stream()
+                .filter(Luggage::isCabinBag)
+                .flatMap(bag -> bag.getItems().stream())
+                .anyMatch(item -> item.hasTag(tag));
+    }
+
+    /** Number of items packed in any bag. */
+    public int getPackedItemCount() {
+        return luggageContainers.stream().mapToInt(bag -> bag.getItems().size()).sum();
+    }
+
+    /** Number of recommended items still on the "To pack" list. */
+    public int getUnpackedRecommendedCount() {
+        return (int) unpackedItems.stream().filter(PackableItem::isRecommended).count();
+    }
+
+    /** Volume the traveler actually plans to bring: everything packed plus planned items not yet packed. */
+    public double getPlannedVolumeL() {
+        return round2(getPlannedItems().stream().mapToDouble(PackableItem::getVolumeL).sum());
+    }
+
+    /** Weight the traveler actually plans to bring (same items as getPlannedVolumeL). */
+    public double getPlannedWeightKg() {
+        return round2(getPlannedItems().stream().mapToDouble(PackableItem::getWeightKg).sum());
+    }
+
+    /**
+     * What the traveler plans to bring: every packed item, plus recommended or self-added items
+     * still on the "To pack" list. Optional catalog suggestions are left out until they are packed.
+     */
+    public List<PackableItem> getPlannedItems() {
+        List<PackableItem> planned = new ArrayList<>();
+        for (Luggage bag : luggageContainers) {
+            planned.addAll(bag.getItems());
+        }
+        for (PackableItem item : unpackedItems) {
+            if (item.isPlanned()) {
+                planned.add(item);
+            }
+        }
+        return planned;
+    }
+
+    /**
+     * True when the traveler plans to bring an item with the tag (see getPlannedItems);
+     * optional catalog suggestions do not count until they are packed.
+     */
+    public boolean hasPlannedItemTagged(ItemTag tag) {
+        return getPlannedItems().stream().anyMatch(item -> item.hasTag(tag));
     }
 
     /** True when the bags will face rain at the destination or an outdoor trip. */
@@ -212,14 +278,8 @@ public class Trip {
         return destination.isRainyIn(season) || purpose.isWeatherExposed();
     }
 
-    public double getTotalItemsVolumeL() {
-        double sum = getAllItems().stream().mapToDouble(PackableItem::getVolumeL).sum();
-        return Math.round(sum * 100.0) / 100.0;
-    }
-
-    public double getTotalItemsWeightKg() {
-        double sum = getAllItems().stream().mapToDouble(PackableItem::getWeightKg).sum();
-        return Math.round(sum * 100.0) / 100.0;
+    private static double round2(double value) {
+        return Math.round(value * 100.0) / 100.0;
     }
 
     private Optional<PackableItem> removeUnpackedItemById(String itemId) {
