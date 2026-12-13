@@ -1,6 +1,7 @@
 package com.packwise;
 
 import com.packwise.model.ItemTag;
+import com.packwise.model.PackableItemFactory;
 import com.packwise.model.Luggage;
 import com.packwise.model.PackableItem;
 import com.packwise.model.Season;
@@ -169,7 +170,7 @@ class UndoTest {
             }
         };
         TripSession custom = new TripSession(new DataRepository(), alwaysPremium,
-                new PackingStrategyFactory(), new TripHistory());
+                new PackingStrategyFactory(), new PackableItemFactory(), new TripHistory());
 
         Trip trip = custom.createTrip("JP", Season.WINTER, TripPurpose.BUSINESS, 3, "BUDGET");
 

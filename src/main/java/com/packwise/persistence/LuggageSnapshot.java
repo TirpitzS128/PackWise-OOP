@@ -1,5 +1,6 @@
 package com.packwise.persistence;
 
+import com.packwise.model.ItemFactory;
 import com.packwise.model.Luggage;
 import com.packwise.model.LuggageFactory;
 import com.packwise.model.PackableItem;
@@ -20,11 +21,11 @@ public record LuggageSnapshot(String id, String category, List<ItemSnapshot> ite
         return new LuggageSnapshot(bag.getId(), bag.getCategory(), saved);
     }
 
-    public Luggage toLuggage() {
+    public Luggage toLuggage(ItemFactory itemFactory) {
         Luggage bag = LuggageFactory.restore(category, id);
         if (items != null) {
             for (ItemSnapshot item : items) {
-                bag.addItem(item.toItem());
+                bag.addItem(item.toItem(itemFactory));
             }
         }
         return bag;

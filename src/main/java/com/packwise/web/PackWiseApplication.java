@@ -1,5 +1,7 @@
 package com.packwise.web;
 
+import com.packwise.model.ItemFactory;
+import com.packwise.model.PackableItemFactory;
 import com.packwise.model.Season;
 import com.packwise.model.TripPurpose;
 import com.packwise.persistence.JsonFileTripStore;
@@ -49,8 +51,10 @@ public class PackWiseApplication {
     public ApiController build() {
         CatalogRepository catalog = new DataRepository();
         AirlinePolicyProvider airlinePolicies = new AirlinePolicyFactory();
+        ItemFactory itemFactory = new PackableItemFactory();
         TripStore tripStore = new JsonFileTripStore(dataFile);
-        TripSession session = new TripSession(catalog, airlinePolicies, new PackingStrategyFactory(), new TripHistory());
+        TripSession session = new TripSession(catalog, airlinePolicies, new PackingStrategyFactory(), itemFactory,
+                new TripHistory());
 
         CapacityObserver capacityObserver = new CapacityObserver();
         ComplianceObserver complianceObserver = new ComplianceObserver(List.of(
@@ -68,7 +72,7 @@ public class PackWiseApplication {
         session.registerObserver(tipsGenerator);
         session.registerObserver(new TripAutoSaver(tripStore));
 
-        openSavedOrDefaultTrip(session, catalog, airlinePolicies, tripStore);
+        openSavedOrDefaultTrip(session, catalog, airlinePolicies, itemFactory, tripStore);
 
         List<FindingProvider> findingProviders = List.of(capacityObserver, complianceObserver);
         ResponsePresenter presenter = new ResponsePresenter(
@@ -102,11 +106,12 @@ public class PackWiseApplication {
     }
 
     private void openSavedOrDefaultTrip(TripSession session, CatalogRepository catalog,
-                                        AirlinePolicyProvider airlinePolicies, TripStore tripStore) {
+                                        AirlinePolicyProvider airlinePolicies, ItemFactory itemFactory,
+                                        TripStore tripStore) {
         try {
             Optional<TripSnapshot> saved = tripStore.load();
             if (saved.isPresent()) {
-                session.openTrip(saved.get().toTrip(catalog, airlinePolicies));
+                session.openTrip(saved.get().toTrip(catalog, airlinePolicies, itemFactory));
                 System.out.println("PackWise: reopened your saved trip.");
                 return;
             }

@@ -103,7 +103,7 @@ class PersistenceTest {
 
         JsonFileTripStore store = new JsonFileTripStore(dataFile);
         store.save(TripSnapshot.from(original));
-        Trip restored = store.load().orElseThrow().toTrip(app.catalog, app.airlinePolicies);
+        Trip restored = store.load().orElseThrow().toTrip(app.catalog, app.airlinePolicies, app.itemFactory);
 
         assertEquals(ids(original.getUnpackedItems()), ids(restored.getUnpackedItems()));
         for (int i = 0; i < original.getLuggageContainers().size(); i++) {

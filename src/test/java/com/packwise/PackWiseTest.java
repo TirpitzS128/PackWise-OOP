@@ -11,6 +11,7 @@ import com.packwise.policy.ComplianceSeverity;
 import com.packwise.policy.TravelDocumentRule;
 import com.packwise.service.ReadinessReport;
 import com.packwise.service.TripSession;
+import com.packwise.web.dto.TripView;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -327,5 +328,36 @@ class PackWiseTest {
         session.moveItem(swimwear.getId(), "carryon-1");
 
         assertEquals(before + swimwear.getVolumeL(), session.getCurrentTrip().getPlannedVolumeL(), 0.001);
+    }
+
+    // ---------- One meaning of "your packing list" everywhere ----------
+
+    @Test
+    void tipsBadgeAndAdvisorAllUseThePlannedItems() {
+        session.createTrip("JP", Season.WINTER, TripPurpose.BUSINESS, 5, "NORMAL");
+        double planned = session.getCurrentTrip().getPlannedVolumeL();
+        double everything = session.getCurrentTrip().getAllItems().stream()
+                .mapToDouble(PackableItem::getVolumeL).sum();
+        assertTrue(planned < everything, "Optional catalog suggestions are not part of the plan.");
+
+        String backpackTip = app.tipsGenerator.getTips().stream()
+                .filter(t -> t.startsWith("A 16L personal backpack")).findFirst().orElseThrow();
+        assertTrue(backpackTip.contains(String.format("%.1f L", planned)), backpackTip);
+
+        TripView view = app.controller.getState().trip();
+        assertEquals(planned, view.plannedVolumeL(), 0.001);
+        assertEquals(session.getCurrentTrip().getPlannedWeightKg(), view.plannedWeightKg(), 0.001);
+    }
+
+    @Test
+    void packingAnOptionalSuggestionAddsItToThePlan() {
+        session.createTrip("JP", Season.WINTER, TripPurpose.BUSINESS, 5, "NORMAL");
+        PackableItem optional = session.getCurrentTrip().getUnpackedItems().stream()
+                .filter(i -> !i.isPlanned()).findFirst().orElseThrow();
+        double before = session.getCurrentTrip().getPlannedWeightKg();
+
+        session.moveItem(optional.getId(), "carryon-1");
+
+        assertEquals(before + optional.getWeightKg(), session.getCurrentTrip().getPlannedWeightKg(), 0.001);
     }
 }

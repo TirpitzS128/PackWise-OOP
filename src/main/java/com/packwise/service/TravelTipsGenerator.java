@@ -23,12 +23,13 @@ public class TravelTipsGenerator implements TripObserver, TipProvider {
     public void onTripUpdated(Trip trip) {
         List<String> newTips = new ArrayList<>();
         Destination destination = trip.getDestination();
-        double totalVolumeL = trip.getTotalItemsVolumeL();
+        // Same total the LuggageRecommender sizes its bag from, so tips and advice agree
+        double plannedVolumeL = trip.getPlannedVolumeL();
 
-        if (totalVolumeL > PERSONAL_BACKPACK_L) {
+        if (plannedVolumeL > PERSONAL_BACKPACK_L) {
             newTips.add(String.format(
                     "A 16L personal backpack won't fit your %.1f L packing list — see the recommended luggage for a bigger bag.",
-                    totalVolumeL));
+                    plannedVolumeL));
         }
         newTips.add(trip.getSeason().getPackingTip());
         if (trip.needsWeatherProtection()) {

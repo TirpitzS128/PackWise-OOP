@@ -240,12 +240,29 @@ public class Trip {
 
     /** Volume the traveler actually plans to bring: everything packed plus planned items not yet packed. */
     public double getPlannedVolumeL() {
-        double packed = luggageContainers.stream().mapToDouble(Luggage::getUsedVolumeL).sum();
-        double plannedUnpacked = unpackedItems.stream()
-                .filter(PackableItem::isPlanned)
-                .mapToDouble(PackableItem::getVolumeL)
-                .sum();
-        return Math.round((packed + plannedUnpacked) * 100.0) / 100.0;
+        return round2(getPlannedItems().stream().mapToDouble(PackableItem::getVolumeL).sum());
+    }
+
+    /** Weight the traveler actually plans to bring (same items as getPlannedVolumeL). */
+    public double getPlannedWeightKg() {
+        return round2(getPlannedItems().stream().mapToDouble(PackableItem::getWeightKg).sum());
+    }
+
+    /**
+     * What the traveler plans to bring: every packed item, plus recommended or self-added items
+     * still on the "To pack" list. Optional catalog suggestions are left out until they are packed.
+     */
+    public List<PackableItem> getPlannedItems() {
+        List<PackableItem> planned = new ArrayList<>();
+        for (Luggage bag : luggageContainers) {
+            planned.addAll(bag.getItems());
+        }
+        for (PackableItem item : unpackedItems) {
+            if (item.isPlanned()) {
+                planned.add(item);
+            }
+        }
+        return planned;
     }
 
     public boolean containsItemTagged(ItemTag tag) {
@@ -257,14 +274,8 @@ public class Trip {
         return destination.isRainyIn(season) || purpose.isWeatherExposed();
     }
 
-    public double getTotalItemsVolumeL() {
-        double sum = getAllItems().stream().mapToDouble(PackableItem::getVolumeL).sum();
-        return Math.round(sum * 100.0) / 100.0;
-    }
-
-    public double getTotalItemsWeightKg() {
-        double sum = getAllItems().stream().mapToDouble(PackableItem::getWeightKg).sum();
-        return Math.round(sum * 100.0) / 100.0;
+    private static double round2(double value) {
+        return Math.round(value * 100.0) / 100.0;
     }
 
     private Optional<PackableItem> removeUnpackedItemById(String itemId) {

@@ -39,6 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class TripTest {
     private final AirlinePolicyFactory policies = new AirlinePolicyFactory();
+    private final PackableItemFactory items = new PackableItemFactory();
 
     private Trip trip;
     private PackableItem shirt;
@@ -124,13 +125,13 @@ class TripTest {
 
     @Test
     void itemFactoryPicksTheSubclassFromTheItemType() {
-        PackableItem bank = PackableItemFactory.create("BATTERY", "Power Bank", "Tech", 0.4, 0.5, 0, 20000, Set.of());
+        PackableItem bank = items.create("BATTERY", "Power Bank", "Tech", 0.4, 0.5, 0, 20000, Set.of());
         assertInstanceOf(BatteryItem.class, bank);
         assertTrue(bank.hasTag(ItemTag.LITHIUM_BATTERY));
         assertEquals(20000, bank.getBatteryMah());
 
-        assertInstanceOf(LiquidItem.class, PackableItemFactory.create("LIQUID", "Shampoo", "Toiletries", 0.3, 0.3, 150, 0, Set.of()));
-        assertTrue(PackableItemFactory.create("FOOD", "Jerky", null, 0.2, 0.4, 0, 0, Set.of()).hasTag(ItemTag.PROHIBITED_FOOD));
+        assertInstanceOf(LiquidItem.class, items.create("LIQUID", "Shampoo", "Toiletries", 0.3, 0.3, 150, 0, Set.of()));
+        assertTrue(items.create("FOOD", "Jerky", null, 0.2, 0.4, 0, 0, Set.of()).hasTag(ItemTag.PROHIBITED_FOOD));
         // A plain item has no battery or liquid: it reports none
         assertEquals(0, shirt.getBatteryMah());
         assertEquals(0, shirt.getLiquidMl());
@@ -144,7 +145,7 @@ class TripTest {
         assertTrue(socks.matches(Season.WINTER, TripPurpose.TOURISM));
         assertFalse(socks.matches(Season.WINTER, TripPurpose.BUSINESS));
 
-        PackableItem packed = socks.toPackableItem(4);
+        PackableItem packed = socks.toPackableItem(4, items);
         assertEquals("Socks x4", packed.getName());
         assertEquals(0.8, packed.getVolumeL());
     }

@@ -3,11 +3,11 @@ package com.packwise.service;
 import com.packwise.model.CarryOn;
 import com.packwise.model.CheckedBag;
 import com.packwise.model.Destination;
+import com.packwise.model.ItemFactory;
 import com.packwise.model.ItemSize;
 import com.packwise.model.ItemTag;
 import com.packwise.model.Luggage;
 import com.packwise.model.PackableItem;
-import com.packwise.model.PackableItemFactory;
 import com.packwise.model.PersonalItem;
 import com.packwise.model.Season;
 import com.packwise.model.Trip;
@@ -35,24 +35,28 @@ import java.util.function.Supplier;
  * TripMemento and gives it to the TripHistory (Caretaker); undo() restores the last one.
  *
  * Dependency Inversion: it depends only on abstractions (CatalogRepository, AirlinePolicyProvider,
- * PackingStrategyProvider, TripObserver), all passed in by PackWiseApplication.
+ * PackingStrategyProvider, ItemFactory, TripObserver), all passed in by PackWiseApplication.
  */
 public class TripSession {
     private final CatalogRepository catalog;
     private final AirlinePolicyProvider airlinePolicies;
     private final PackingStrategyProvider packingStrategies;
+    private final ItemFactory itemFactory;
     private final TripHistory history;
     private final List<TripObserver> observers = new ArrayList<>();
     private Trip currentTrip;
 
     public TripSession(CatalogRepository catalog, AirlinePolicyProvider airlinePolicies,
-                       PackingStrategyProvider packingStrategies, TripHistory history) {
-        if (catalog == null || airlinePolicies == null || packingStrategies == null || history == null) {
-            throw new IllegalArgumentException("TripSession needs a catalog, policies, strategies and a history.");
+                       PackingStrategyProvider packingStrategies, ItemFactory itemFactory, TripHistory history) {
+        if (catalog == null || airlinePolicies == null || packingStrategies == null || itemFactory == null
+                || history == null) {
+            throw new IllegalArgumentException(
+                    "TripSession needs a catalog, policies, strategies, an item factory and a history.");
         }
         this.catalog = catalog;
         this.airlinePolicies = airlinePolicies;
         this.packingStrategies = packingStrategies;
+        this.itemFactory = itemFactory;
         this.history = history;
     }
 
@@ -84,7 +88,7 @@ public class TripSession {
 
         PackingStrategy strategy = packingStrategies.forPurpose(purpose);
         List<PackableItem> starterItems = strategy.generateStarterList(
-                destination, season, durationDays, catalog.getItemTemplates());
+                destination, season, durationDays, catalog.getItemTemplates(), itemFactory);
         for (PackableItem item : starterItems) {
             trip.addUnpackedItem(item);
         }
@@ -123,7 +127,7 @@ public class TripSession {
     /** Adds an item of the given type (GENERAL, LIQUID, BATTERY, FOOD or DOCUMENT). */
     public PackableItem addCustomItem(String itemType, String name, String category, double weightKg, double volumeL,
                                       int liquidMl, int batteryMah, Set<ItemTag> tags, String targetContainerId) {
-        PackableItem item = PackableItemFactory.create(itemType, name, category, weightKg, volumeL,
+        PackableItem item = itemFactory.create(itemType, name, category, weightKg, volumeL,
                 liquidMl, batteryMah, tags);
         item.markAddedByTraveler();
         return change(() -> {

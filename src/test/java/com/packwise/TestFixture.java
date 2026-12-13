@@ -1,5 +1,7 @@
 package com.packwise;
 
+import com.packwise.model.ItemFactory;
+import com.packwise.model.PackableItemFactory;
 import com.packwise.policy.AirlineLimitRule;
 import com.packwise.policy.AirlinePolicyFactory;
 import com.packwise.policy.ComplianceFinding;
@@ -29,7 +31,9 @@ import java.util.List;
 final class TestFixture {
     final CatalogRepository catalog = new DataRepository();
     final AirlinePolicyFactory airlinePolicies = new AirlinePolicyFactory();
-    final TripSession session = new TripSession(catalog, airlinePolicies, new PackingStrategyFactory(), new TripHistory());
+    final ItemFactory itemFactory = new PackableItemFactory();
+    final TripSession session = new TripSession(catalog, airlinePolicies, new PackingStrategyFactory(), itemFactory,
+            new TripHistory());
     final CapacityObserver capacityObserver = new CapacityObserver();
     final ComplianceObserver complianceObserver = new ComplianceObserver(List.of(
             new AirlineLimitRule(), new SecurityRule(), new CustomsProhibitionRule(), new TravelDocumentRule()));

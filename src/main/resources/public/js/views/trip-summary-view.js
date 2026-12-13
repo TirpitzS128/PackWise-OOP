@@ -2,7 +2,7 @@ import { UiFormat } from "../ui-format.js";
 
 /**
  * TripSummaryView — the summary bar (destination, season, purpose, days, airline tier),
- * the totals badge and the extra-luggage warning banner.
+ * the totals badge (what the traveler plans to bring) and the extra-luggage warning banner.
  */
 export class TripSummaryView {
   #factsBox;
@@ -18,7 +18,7 @@ export class TripSummaryView {
   render(trip) {
     const esc = UiFormat.escapeHtml;
     this.#totalsBadge.textContent =
-      `${trip.totalItemsWeightKg.toFixed(1)} kg · ${trip.totalItemsVolumeL.toFixed(1)} L`;
+      `${trip.plannedWeightKg.toFixed(1)} kg · ${trip.plannedVolumeL.toFixed(1)} L`;
 
     const policy = trip.airlinePolicy;
     this.#factsBox.innerHTML = `

@@ -16,7 +16,7 @@ import java.util.List;
  */
 public record TripView(Destination destination, Season season, TripPurpose purpose, int durationDays,
                        AirlinePolicy airlinePolicy, boolean aboveAllowedAmount, int maxLuggage, boolean canUndo,
-                       double totalItemsVolumeL, double totalItemsWeightKg,
+                       double plannedVolumeL, double plannedWeightKg,
                        List<PackableItem> unpackedItems, List<LuggageView> luggageContainers) {
 
     public static TripView from(Trip trip, boolean canUndo) {
@@ -33,8 +33,8 @@ public record TripView(Destination destination, Season season, TripPurpose purpo
                 trip.exceedsBaggageAllowance(),
                 Trip.MAX_LUGGAGE,
                 canUndo,
-                trip.getTotalItemsVolumeL(),
-                trip.getTotalItemsWeightKg(),
+                trip.getPlannedVolumeL(),
+                trip.getPlannedWeightKg(),
                 trip.getUnpackedItems(),
                 bags
         );

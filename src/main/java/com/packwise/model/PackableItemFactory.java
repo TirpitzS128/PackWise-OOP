@@ -6,23 +6,15 @@ import java.util.Set;
 /**
  * Factory that creates the right PackableItem subtype (general, LiquidItem, BatteryItem, food or travel document)
  * so callers and the GUI only supply the attributes that matter for that type.
+ * One factory object is created by PackWiseApplication and passed to the classes that need it.
  */
-public final class PackableItemFactory {
+public class PackableItemFactory implements ItemFactory {
     public static final String TYPE_FOOD = "FOOD";
     public static final String TYPE_DOCUMENT = "DOCUMENT";
 
-    private PackableItemFactory() {
-    }
-
-    /** Creates a new item with a fresh id. */
-    public static PackableItem create(String itemType, String name, String category, double weightKg, double volumeL,
-                                      int liquidMl, int batteryMah, Set<ItemTag> tags) {
-        return create(null, itemType, name, category, weightKg, volumeL, liquidMl, batteryMah, tags);
-    }
-
-    /** Creates an item with a known id (blank id = new random id). A blank type is inferred from the data. */
-    public static PackableItem create(String id, String itemType, String name, String category, double weightKg,
-                                      double volumeL, int liquidMl, int batteryMah, Set<ItemTag> tags) {
+    @Override
+    public PackableItem create(String id, String itemType, String name, String category, double weightKg,
+                               double volumeL, int liquidMl, int batteryMah, Set<ItemTag> tags) {
         String type = (itemType == null || itemType.isBlank()) ? PackableItem.TYPE : itemType.trim().toUpperCase();
         Set<ItemTag> tagSet = (tags == null || tags.isEmpty()) ? EnumSet.noneOf(ItemTag.class) : EnumSet.copyOf(tags);
 
