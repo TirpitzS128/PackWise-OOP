@@ -16,17 +16,11 @@
 | CD-11 | gui | The page object, server access and helpers |
 | CD-12 | gui | The view objects that make up the page |
 
-Grey dashed boxes are classes shown in full in another view.
+Boxes with empty compartments are classes shown in full in another view.
 
 ## CD-0 Overview (packages and key classes)
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
-  layout: elk
----
 classDiagram
   direction LR
   namespace gui {
@@ -94,12 +88,6 @@ classDiagram
 ## CD-1 Model: trip and luggage
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
-  layout: elk
----
 classDiagram
   direction TB
   namespace TripAndSnapshot {
@@ -322,12 +310,6 @@ classDiagram
 ## CD-2 Model: items and item factory
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
-  layout: elk
----
 classDiagram
   direction TB
   namespace Items {
@@ -465,12 +447,6 @@ classDiagram
 ## CD-3 Policy: airline tiers
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
-  layout: elk
----
 classDiagram
   direction TB
   namespace Factory {
@@ -576,12 +552,6 @@ classDiagram
 ## CD-4 Policy: compliance rules
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
-  layout: elk
----
 classDiagram
   direction TB
   namespace Rules {
@@ -653,12 +623,6 @@ classDiagram
 ## CD-5 Service: session, undo and readiness
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
-  layout: elk
----
 classDiagram
   direction TB
   namespace Session {
@@ -756,12 +720,6 @@ classDiagram
 ## CD-6 Service: observers
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
-  layout: elk
----
 classDiagram
   direction TB
   namespace Interfaces {
@@ -838,12 +796,6 @@ classDiagram
 ## CD-7 Service: packing strategies and catalog
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
-  layout: elk
----
 classDiagram
   direction TB
   namespace Strategies {
@@ -920,12 +872,6 @@ classDiagram
 ## CD-8 Persistence
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
-  layout: elk
----
 classDiagram
   direction TB
   namespace Saving {
@@ -1037,12 +983,6 @@ classDiagram
 ## CD-9 Web: server classes
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
-  layout: elk
----
 classDiagram
   direction TB
   namespace Server {
@@ -1133,12 +1073,6 @@ classDiagram
 ## CD-10 Web: request and response objects
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
-  layout: elk
----
 classDiagram
   direction TB
   namespace Requests {
@@ -1352,15 +1286,6 @@ classDiagram
 ## CD-11 GUI: page object, server access and helpers
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
-  layout: elk
-  htmlLabels: false
-  class:
-    htmlLabels: false
----
 classDiagram
   direction TB
   namespace Page {
@@ -1467,15 +1392,6 @@ classDiagram
 ## CD-12 GUI: view objects
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
-  layout: elk
-  htmlLabels: false
-  class:
-    htmlLabels: false
----
 classDiagram
   direction TB
   namespace Forms {

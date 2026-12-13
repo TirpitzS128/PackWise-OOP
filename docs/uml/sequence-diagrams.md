@@ -22,11 +22,6 @@ Calls from `api:ApiClient` (in the browser) to `controller:ApiController` (on th
 ## SD-01 Configure Trip (UC-01)
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
----
 sequenceDiagram
   actor Traveler
   participant form as tripForm:TripForm
@@ -89,11 +84,6 @@ sequenceDiagram
 ## SD-02 Add Item (UC-02)
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
----
 sequenceDiagram
   actor Traveler
   participant form as addItemForm:AddItemForm
@@ -157,11 +147,6 @@ sequenceDiagram
 ## SD-03 Edit Item Size (UC-03)
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
----
 sequenceDiagram
   actor Traveler
   participant card as itemCards:ItemCardView
@@ -228,11 +213,6 @@ sequenceDiagram
 ## SD-04 Remove Item (UC-04)
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
----
 sequenceDiagram
   actor Traveler
   participant menu as itemMenu:ItemMenu
@@ -293,11 +273,6 @@ sequenceDiagram
 ## SD-05 Move Item (UC-05)
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
----
 sequenceDiagram
   actor Traveler
   participant dd as dragDrop:DragDropController
@@ -364,11 +339,6 @@ sequenceDiagram
 ## SD-06 View Compliance & Tips (UC-06)
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
----
 sequenceDiagram
   actor Traveler
   participant comp as compliance:CompliancePanel
@@ -438,11 +408,6 @@ sequenceDiagram
 ## SD-07 Add Extra Luggage (UC-07)
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
----
 sequenceDiagram
   actor Traveler
   participant gui as gui:PackWiseGUI
@@ -508,11 +473,6 @@ sequenceDiagram
 ## SD-08 Remove Luggage (UC-08)
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
----
 sequenceDiagram
   actor Traveler
   participant cols as bagColumns:BagColumnView
@@ -560,11 +520,6 @@ sequenceDiagram
 ## SD-09 Check Departure Readiness (UC-09)
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
----
 sequenceDiagram
   actor Traveler
   participant gui as gui:PackWiseGUI
@@ -619,11 +574,6 @@ sequenceDiagram
 ## SD-10 Undo Last Change (UC-10)
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
----
 sequenceDiagram
   actor Traveler
   participant gui as gui:PackWiseGUI
@@ -677,11 +627,6 @@ sequenceDiagram
 ## SD-11 Resume Saved Trip (UC-11)
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
----
 sequenceDiagram
   actor Traveler
   participant main as Main
@@ -736,11 +681,6 @@ sequenceDiagram
 ## SD-12 Re-evaluate Trip (UC-12, Observer)
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
----
 sequenceDiagram
   participant ses as session:TripSession
   participant trip as trip:Trip
@@ -793,11 +733,6 @@ sequenceDiagram
 ## SD-13 Generate Starter List (UC-13, Strategy)
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
----
 sequenceDiagram
   participant ses as session:TripSession
   participant psf as packingStrategies:PackingStrategyFactory
@@ -839,11 +774,6 @@ sequenceDiagram
 ## SD-14 Search To-Pack List (UC-14)
 
 ```mermaid
----
-config:
-  theme: neutral
-  look: classic
----
 sequenceDiagram
   actor Traveler
   participant list as unpackedList:UnpackedListView
