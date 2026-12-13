@@ -5,12 +5,12 @@ import com.packwise.model.TripPurpose;
 /**
  * Factory that picks the PackingStrategy for a trip purpose.
  * Keeps the PackingStrategy interface free of references to its own implementations.
+ * One factory object is created by PackWiseApplication and injected into TripSession.
  */
-public final class PackingStrategyFactory {
-    private PackingStrategyFactory() {
-    }
+public class PackingStrategyFactory implements PackingStrategyProvider {
 
-    public static PackingStrategy forPurpose(TripPurpose purpose) {
+    @Override
+    public PackingStrategy forPurpose(TripPurpose purpose) {
         if (purpose == null) {
             throw new IllegalArgumentException("Trip purpose is required.");
         }

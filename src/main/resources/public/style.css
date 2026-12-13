@@ -196,6 +196,14 @@ button {
   border-color: var(--accent);
   color: var(--accent-ink);
 }
+.btn-outline:disabled,
+.btn-outline:disabled:hover {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
 
 .btn-readiness {
   height: 32px;

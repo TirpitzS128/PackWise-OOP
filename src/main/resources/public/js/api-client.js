@@ -11,6 +11,10 @@ export class ApiClient {
     return this.#request("/api/state");
   }
 
+  undo() {
+    return this.#request("/api/undo", "POST");
+  }
+
   checkReadiness() {
     return this.#request("/api/readiness");
   }

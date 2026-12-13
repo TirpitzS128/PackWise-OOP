@@ -18,6 +18,6 @@ public class BusinessPackingStrategy extends AbstractPackingStrategy {
     @Override
     protected void addPurposeSpecificExtras(Destination destination, Season season, int durationDays,
                                             List<PackableItem> items) {
-        items.add(new PackableItem("Work Notebook & Pen", "Business", 0.35, 0.6, 0, EnumSet.noneOf(ItemTag.class)));
+        items.add(new PackableItem("Work Notebook & Pen", "Business", 0.35, 0.6, EnumSet.noneOf(ItemTag.class)));
     }
 }

@@ -6,43 +6,42 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Represents an individual item that can be packed into a Luggage container.
- * Supports manual customization of weight and volume by the user.
+ * An item that can be packed into a Luggage container: clothing, shoes, gear, documents, food.
+ * Subclasses add their own data: LiquidItem (millilitres) and BatteryItem (mAh).
+ *
+ * Every item can be resized and copied, so any PackableItem can stand in for another (Liskov):
+ * resize() is a Template Method that always updates weight and volume, then lets the subclass
+ * update its own extra measurement; copy() is a Prototype each subclass implements.
  */
 public class PackableItem {
     /** Item type reported by plain items; subclasses report their own. */
     public static final String TYPE = "GENERAL";
 
     private final String id;
-    private String name;
-    private String category;
+    private final String name;
+    private final String category;
     private double weightKg;
     private double volumeL;
-    private int liquidMl;
     private final Set<ItemTag> tags;
 
-    public PackableItem(String name, String category, double weightKg, double volumeL, int liquidMl, Set<ItemTag> tags) {
-        this(null, name, category, weightKg, volumeL, liquidMl, tags);
+    public PackableItem(String name, String category, double weightKg, double volumeL, Set<ItemTag> tags) {
+        this(null, name, category, weightKg, volumeL, tags);
     }
 
     /** Creates an item with a known id (e.g. when reloading a saved trip); a blank id gets a new random one. */
-    public PackableItem(String id, String name, String category, double weightKg, double volumeL, int liquidMl, Set<ItemTag> tags) {
+    public PackableItem(String id, String name, String category, double weightKg, double volumeL, Set<ItemTag> tags) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Item name cannot be blank.");
         }
-        if (weightKg < 0 || volumeL < 0 || liquidMl < 0) {
-            throw new IllegalArgumentException("Weight, volume, and liquid amount cannot be negative.");
+        if (weightKg < 0 || volumeL < 0) {
+            throw new IllegalArgumentException("Weight and volume cannot be negative.");
         }
         this.id = (id == null || id.isBlank()) ? UUID.randomUUID().toString().substring(0, 8) : id;
         this.name = name.trim();
         this.category = (category == null || category.isBlank()) ? "Custom" : category.trim();
         this.weightKg = round2(weightKg);
         this.volumeL = round2(volumeL);
-        this.liquidMl = liquidMl;
         this.tags = (tags == null || tags.isEmpty()) ? EnumSet.noneOf(ItemTag.class) : EnumSet.copyOf(tags);
-        if (liquidMl > 0) {
-            this.tags.add(ItemTag.LIQUID);
-        }
     }
 
     public String getId() {
@@ -51,12 +50,6 @@ public class PackableItem {
 
     public String getName() {
         return name;
-    }
-
-    public void setName(String name) {
-        if (name != null && !name.isBlank()) {
-            this.name = name.trim();
-        }
     }
 
     public String getCategory() {
@@ -68,50 +61,41 @@ public class PackableItem {
         return TYPE;
     }
 
-    /** Battery capacity in mAh. Items without a battery have none, so 0. */
-    public int getBatteryMah() {
-        return 0;
-    }
-
-    /** Only items with a battery can change their capacity; BatteryItem overrides this. */
-    public void setBatteryMah(int batteryMah) {
-        throw new IllegalArgumentException("\"" + name + "\" has no battery to resize.");
-    }
-
     public double getWeightKg() {
         return weightKg;
-    }
-
-    public void setWeightKg(double weightKg) {
-        if (weightKg < 0) {
-            throw new IllegalArgumentException("Weight cannot be negative.");
-        }
-        this.weightKg = round2(weightKg);
     }
 
     public double getVolumeL() {
         return volumeL;
     }
 
-    public void setVolumeL(double volumeL) {
-        if (volumeL < 0) {
-            throw new IllegalArgumentException("Volume cannot be negative.");
-        }
-        this.volumeL = round2(volumeL);
-    }
-
+    /** Millilitres of liquid in the item; plain items contain none. */
     public int getLiquidMl() {
-        return liquidMl;
+        return 0;
     }
 
-    public void setLiquidMl(int liquidMl) {
-        if (liquidMl < 0) {
-            throw new IllegalArgumentException("Liquid ml cannot be negative.");
-        }
-        this.liquidMl = liquidMl;
-        if (liquidMl > 0) {
-            this.tags.add(ItemTag.LIQUID);
-        }
+    /** Battery capacity in mAh; plain items have no battery. */
+    public int getBatteryMah() {
+        return 0;
+    }
+
+    /**
+     * Template Method: applies new measurements. Weight and volume always change;
+     * resizeContents() lets a subclass apply its own extra measurement.
+     */
+    public final void resize(ItemSize size) {
+        this.weightKg = round2(size.weightKg());
+        this.volumeL = round2(size.volumeL());
+        resizeContents(size);
+    }
+
+    /** Hook for subclasses with an extra measurement; plain items have nothing more to change. */
+    protected void resizeContents(ItemSize size) {
+    }
+
+    /** Prototype: an independent copy with the same id and state (used by Trip mementos). */
+    public PackableItem copy() {
+        return new PackableItem(id, name, category, weightKg, volumeL, tags);
     }
 
     public Set<ItemTag> getTags() {
@@ -146,6 +130,13 @@ public class PackableItem {
         Set<ItemTag> copy = (tags == null || tags.isEmpty()) ? EnumSet.noneOf(ItemTag.class) : EnumSet.copyOf(tags);
         copy.add(required);
         return copy;
+    }
+
+    protected static int requireNonNegative(int value, String what) {
+        if (value < 0) {
+            throw new IllegalArgumentException(what + " cannot be negative.");
+        }
+        return value;
     }
 
     private static double round2(double value) {

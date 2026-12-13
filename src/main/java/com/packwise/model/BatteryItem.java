@@ -17,8 +17,8 @@ public class BatteryItem extends PackableItem {
 
     public BatteryItem(String id, String name, String category, double weightKg, double volumeL, int batteryMah,
                        Set<ItemTag> tags) {
-        super(id, name, category, weightKg, volumeL, 0, withTag(tags, ItemTag.LITHIUM_BATTERY));
-        this.batteryMah = requireNonNegative(batteryMah);
+        super(id, name, category, weightKg, volumeL, withTag(tags, ItemTag.LITHIUM_BATTERY));
+        this.batteryMah = requireNonNegative(batteryMah, "Battery capacity (mAh)");
     }
 
     @Override
@@ -27,15 +27,15 @@ public class BatteryItem extends PackableItem {
     }
 
     @Override
-    public void setBatteryMah(int batteryMah) {
-        this.batteryMah = requireNonNegative(batteryMah);
+    protected void resizeContents(ItemSize size) {
+        if (size.batteryMah() != null) {
+            this.batteryMah = size.batteryMah();
+        }
     }
 
-    private static int requireNonNegative(int batteryMah) {
-        if (batteryMah < 0) {
-            throw new IllegalArgumentException("Battery capacity (mAh) cannot be negative.");
-        }
-        return batteryMah;
+    @Override
+    public BatteryItem copy() {
+        return new BatteryItem(getId(), getName(), getCategory(), getWeightKg(), getVolumeL(), batteryMah, getTags());
     }
 
     @Override

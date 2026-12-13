@@ -19,7 +19,7 @@ public class TourismPackingStrategy extends AbstractPackingStrategy {
     protected void addPurposeSpecificExtras(Destination destination, Season season, int durationDays,
                                             List<PackableItem> items) {
         if (destination.isRainyIn(season)) {
-            items.add(new PackableItem("Compact Umbrella", "Accessories", 0.35, 0.8, 0, EnumSet.noneOf(ItemTag.class)));
+            items.add(new PackableItem("Compact Umbrella", "Accessories", 0.35, 0.8, EnumSet.noneOf(ItemTag.class)));
         }
     }
 }

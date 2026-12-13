@@ -1,6 +1,7 @@
 package com.packwise;
 
 import com.packwise.policy.AirlineLimitRule;
+import com.packwise.policy.AirlinePolicyFactory;
 import com.packwise.policy.ComplianceFinding;
 import com.packwise.policy.CustomsProhibitionRule;
 import com.packwise.policy.SecurityRule;
@@ -11,8 +12,10 @@ import com.packwise.service.ComplianceObserver;
 import com.packwise.service.DataRepository;
 import com.packwise.service.FindingProvider;
 import com.packwise.service.LuggageRecommender;
+import com.packwise.service.PackingStrategyFactory;
 import com.packwise.service.ReadinessChecker;
 import com.packwise.service.TravelTipsGenerator;
+import com.packwise.service.TripHistory;
 import com.packwise.service.TripSession;
 import com.packwise.web.ApiController;
 import com.packwise.web.ResponsePresenter;
@@ -25,7 +28,8 @@ import java.util.List;
  */
 final class TestFixture {
     final CatalogRepository catalog = new DataRepository();
-    final TripSession session = new TripSession(catalog);
+    final AirlinePolicyFactory airlinePolicies = new AirlinePolicyFactory();
+    final TripSession session = new TripSession(catalog, airlinePolicies, new PackingStrategyFactory(), new TripHistory());
     final CapacityObserver capacityObserver = new CapacityObserver();
     final ComplianceObserver complianceObserver = new ComplianceObserver(List.of(
             new AirlineLimitRule(), new SecurityRule(), new CustomsProhibitionRule(), new TravelDocumentRule()));
@@ -41,7 +45,7 @@ final class TestFixture {
         session.registerObserver(tipsGenerator);
         List<FindingProvider> providers = List.of(capacityObserver, complianceObserver);
         ResponsePresenter presenter = new ResponsePresenter(
-                session, catalog, providers, luggageRecommender, tipsGenerator);
+                session, catalog, airlinePolicies, providers, luggageRecommender, tipsGenerator);
         readinessChecker = new ReadinessChecker(providers);
         controller = new ApiController(session, presenter, readinessChecker);
     }

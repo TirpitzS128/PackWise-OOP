@@ -15,6 +15,7 @@ import java.util.Optional;
  * the unpacked "to pack" list, and the luggage containers.
  * All changes to where an item lives go through this class, so the item lists are never
  * edited from outside (encapsulation).
+ * Originator in the Memento pattern: it creates TripMementos of its contents and restores itself from them.
  */
 public class Trip {
     /** Container id the GUI uses for the "To pack" list. */
@@ -87,6 +88,22 @@ public class Trip {
             throw new IllegalArgumentException("A bag with id " + luggage.getId() + " already exists.");
         }
         luggageContainers.add(luggage);
+    }
+
+    /** Memento: saves the current "To pack" list and bags (with their items). */
+    public TripMemento createMemento() {
+        return new TripMemento(unpackedItems, luggageContainers);
+    }
+
+    /** Memento: puts the "To pack" list and bags back exactly as they were when the memento was made. */
+    public void restore(TripMemento memento) {
+        if (memento == null) {
+            throw new IllegalArgumentException("Nothing to restore.");
+        }
+        unpackedItems.clear();
+        unpackedItems.addAll(memento.copyOfUnpackedItems());
+        luggageContainers.clear();
+        luggageContainers.addAll(memento.copyOfLuggage());
     }
 
     public void addUnpackedItem(PackableItem item) {

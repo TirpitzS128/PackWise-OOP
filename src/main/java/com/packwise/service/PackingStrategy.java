@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * Strategy interface for generating a starter packing list based on trip context.
- * Concrete strategies are chosen at runtime by PackingStrategyFactory.
+ * Concrete strategies are chosen at runtime by a PackingStrategyProvider (PackingStrategyFactory).
  */
 public interface PackingStrategy {
     List<PackableItem> generateStarterList(Destination destination, Season season, int durationDays,

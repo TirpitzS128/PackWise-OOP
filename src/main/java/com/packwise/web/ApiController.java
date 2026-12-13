@@ -42,6 +42,7 @@ public class ApiController {
                 ctx.json(moveItem(ctx.pathParam("id"), ctx.bodyAsClass(MoveItemRequest.class))));
         app.post("/api/luggage", ctx -> ctx.json(addLuggage(ctx.bodyAsClass(AddLuggageRequest.class))));
         app.delete("/api/luggage/{id}", ctx -> ctx.json(removeLuggage(ctx.pathParam("id"))));
+        app.post("/api/undo", ctx -> ctx.json(undo()));
 
         app.exception(IllegalArgumentException.class, (e, ctx) ->
                 ctx.status(400).json(new ErrorResponse(e.getMessage())));
@@ -90,6 +91,11 @@ public class ApiController {
 
     public StateResponse addLuggage(AddLuggageRequest req) {
         session.addExtraLuggage(req.category());
+        return presenter.presentState();
+    }
+
+    public StateResponse undo() {
+        session.undo();
         return presenter.presentState();
     }
 

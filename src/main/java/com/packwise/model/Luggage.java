@@ -46,6 +46,18 @@ public abstract class Luggage {
     /** Returns the part of the airline policy that applies to this kind of bag. */
     public abstract BaggageAllowance getAllowance(AirlinePolicy policy);
 
+    /** A new, empty bag of the same kind with the same id, name and size (each subclass makes its own). */
+    protected abstract Luggage emptyCopy();
+
+    /** Prototype: an independent copy of this bag holding copies of its items (used by Trip mementos). */
+    public final Luggage copy() {
+        Luggage copy = emptyCopy();
+        for (PackableItem item : items) {
+            copy.addItem(item.copy());
+        }
+        return copy;
+    }
+
     public String getId() {
         return id;
     }
