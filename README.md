@@ -48,15 +48,15 @@ PackWise saves your trip automatically after every change and reopens it the nex
 ```text
 src/main/java/com/packwise/
 ├── model/      # Trip, Destination, Dimensions, PackableItem (LiquidItem, BatteryItem), ItemTemplate, CapacityStatus, abstract Luggage (PersonalItem, CarryOn, CheckedBag)
-├── policy/     # Abstract AirlinePolicy (Budget, Normal, Premium, Transpacific) + BaggageAllowance, AirlinePolicyFactory, ComplianceRule (AirlineLimitRule, SecurityRule, CustomsProhibitionRule)
+├── policy/     # Abstract AirlinePolicy (Budget, Normal, Premium, Transpacific) + BaggageAllowance, AirlinePolicyFactory, ComplianceRule (AirlineLimitRule, SecurityRule, CustomsProhibitionRule, TravelDocumentRule), ComplianceFinding + ComplianceSeverity
 ├── persistence/# TripStore + JsonFileTripStore, TripSnapshot (+ LuggageSnapshot, ItemSnapshot), TripAutoSaver
-├── service/    # TripSession, TripObserver (CapacityObserver, ComplianceObserver, LuggageRecommender, TravelTipsGenerator), FindingProvider / LuggageAdviceProvider / TipProvider, CatalogRepository/DataRepository, PackingStrategy + PackingStrategyFactory
-└── web/        # Main (composition root), ApiController, ResponsePresenter, dto/ request & response records
+├── service/    # TripSession, TripObserver (CapacityObserver, ComplianceObserver, LuggageRecommender, TravelTipsGenerator), FindingProvider / LuggageAdviceProvider / TipProvider, CatalogRepository/DataRepository, PackingStrategy + PackingStrategyFactory, ReadinessChecker + ReadinessReport
+└── web/        # Main (entry point), PackWiseApplication (composition root + server lifecycle), ApiController, ResponsePresenter, dto/ request & response records
 src/main/resources/public/js/
                 # PackWiseGUI (the webpage object), ApiClient, ItemMenu, UiFormat, main.js
 ```
 
-* **GUI as an object:** the webpage is one `PackWiseGUI` object (`js/packwise-gui.js`). Its private fields are the page components; each public method is one use case (`configureTrip`, `addItem`, `editItemSize`, `removeItem`, `moveItem`, `viewComplianceAndTips`). It talks to the server only through an `ApiClient` object.
+* **GUI as an object:** the webpage is one `PackWiseGUI` object (`js/packwise-gui.js`). Its private fields are the page components; each public method is one use case (`configureTrip`, `addItem`, `editItemSize`, `removeItem`, `moveItem`, `viewComplianceAndTips`, `addExtraLuggage`, `removeLuggage`, `checkReadiness`). It talks to the server only through an `ApiClient` object.
 * **Inheritance & Polymorphism:** `Luggage` hierarchy (`PersonalItem`, `CarryOn`, `CheckedBag`); each bag picks its own `BaggageAllowance` from the `AirlinePolicy` hierarchy (`BudgetAirlinePolicy`, `StandardAirlinePolicy`, `PremiumAirlinePolicy`, `TranspacificAirlinePolicy`), so no class switches on bag type.
 * **Composition & Aggregation:** `Trip` is composed of its `Luggage`; `Luggage` is composed of `Dimensions` and aggregates the `PackableItem`s packed in it.
 * **Strategy + Template Method:** `PackingStrategy` implementations (`BusinessPackingStrategy`, `TourismPackingStrategy`, `OutdoorPackingStrategy`) share the `AbstractPackingStrategy` skeleton; `PackingStrategyFactory` chooses one per trip purpose.
@@ -64,9 +64,10 @@ src/main/resources/public/js/
 * **Flyweight (structural):** `AirlinePolicyFactory` keeps a pool with one shared, immutable `AirlinePolicy` per tier and returns it to every trip instead of creating new objects.
 * **Facade (structural):** `TripSession` gives callers one simple method per action (`createTrip`, `addCustomItem`, `moveItem`, ...) and hides the catalog, factories, strategy, `Trip`, bags and observers behind it.
 * **Observer Pattern:** `TripSession` notifies every registered `TripObserver` (`CapacityObserver`, `ComplianceObserver`, `LuggageRecommender`, `TravelTipsGenerator`, `TripAutoSaver`) whenever items are added, resized, moved or removed.
-* **Persistence:** `TripAutoSaver` (an observer) saves a `TripSnapshot` through the `TripStore` interface after every change; `JsonFileTripStore` writes it atomically to a local JSON file, and `Main` reopens it on startup.
-* **SOLID:** small single-purpose classes (SRP); new rules, bags or tiers are added as new classes (OCP); subclasses are fully substitutable (LSP); purpose-specific advice lives in `TripPurpose`, so adding a purpose needs no if-chain edits (OCP); small interfaces `TripObserver`, `FindingProvider`, `LuggageAdviceProvider`, `TipProvider`, `ComplianceRule`, `CatalogRepository` (ISP); `TripSession` and `ResponsePresenter` depend only on those abstractions, wired in `Main` (DIP).
-* **Project Specification:** See [docs/SPECS.md](docs/SPECS.md) for full feature scope, package map, and API contract.
+* **Information Expert & encapsulation:** `Trip` answers questions about itself (`hasCabinItemTagged`, `getPackedItemCount`, `getUnpackedRecommendedCount`, `getPlannedVolumeL`, `MAX_LUGGAGE`, which the GUI also reads from the server). Items expose intent-revealing methods (`markRecommended`, `markAddedByTraveler`, `isPlanned`) instead of a public tag setter, so a plain item can never be tagged as a liquid or battery behind the subclasses' backs.
+* **Departure readiness:** each `ComplianceRule` decides whether its findings block departure (`ComplianceSeverity.blocksDeparture()`, or an explicit flag such as the unpacked-passport warning). `ReadinessChecker` only aggregates findings and the `Trip`'s counts, so adding a rule needs no change to it (OCP). The passport is any item tagged `TRAVEL_DOCUMENT` (catalog passport or a "Passport / Travel Document" item the traveler adds), never matched by name.
+* **Persistence:** `TripAutoSaver` (an observer) saves a `TripSnapshot` through the `TripStore` interface after every change; `JsonFileTripStore` writes it atomically to a local JSON file, and `PackWiseApplication` reopens it on startup.
+* **SOLID:** small single-purpose classes (SRP); new rules, bags or tiers are added as new classes (OCP); subclasses are fully substitutable (LSP); purpose-specific advice lives in `TripPurpose`, so adding a purpose needs no if-chain edits (OCP); small interfaces `TripObserver`, `FindingProvider`, `LuggageAdviceProvider`, `TipProvider`, `ComplianceRule`, `CatalogRepository` (ISP); `TripSession` and `ResponsePresenter` depend only on those abstractions, wired in `PackWiseApplication` with constructor injection only (DIP).
 * **UML Documentation & Images:**
   * [Use Cases & Descriptions](docs/uml/use-cases.md) ([PNG](docs/uml/images/use-case-diagram.png) · [SVG](docs/uml/images/use-case-diagram.svg))
   * [Class Diagram](docs/uml/class-diagram.md) ([PNG](docs/uml/images/class-diagram.png) · [SVG](docs/uml/images/class-diagram.svg))

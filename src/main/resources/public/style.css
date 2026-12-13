@@ -731,6 +731,8 @@ body.is-dragging .item-card:not(.dragging) { pointer-events: none; }
 .tag.LITHIUM_BATTERY { background: #fdf0d8; color: #8a4b04; }
 .tag.PROHIBITED_FOOD { background: #fde6e6; color: #b01f22; }
 .tag.FRAGILE { background: #f1e9fd; color: #6236b0; }
+.tag.TRAVEL_DOCUMENT { background: #e6f4f1; color: #0f6b5c; }
+.tag.CUSTOM { background: #eef0f4; color: #4a5263; }
 
 .issue-mark {
   display: grid;

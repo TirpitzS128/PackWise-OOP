@@ -6,7 +6,7 @@
     "weightKg": 0.2,
     "volumeL": 0.4,
     "liquidMl": 0,
-    "tags": ["ESSENTIAL"],
+    "tags": ["ESSENTIAL", "TRAVEL_DOCUMENT"],
     "seasons": ["ALL"],
     "purposes": ["ALL"],
     "scalesWithDays": false

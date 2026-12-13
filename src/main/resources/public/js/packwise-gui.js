@@ -119,7 +119,7 @@ export class PackWiseGUI {
     }));
   }
 
-  /** UC-02 Add Item (itemType: GENERAL, LIQUID, BATTERY or FOOD) */
+  /** UC-02 Add Item (itemType: GENERAL, LIQUID, BATTERY, FOOD or DOCUMENT) */
   addItem(itemType, name, weightKg, volumeL, liquidMl, batteryMah, tags) {
     return this.#applyServerState(this.#api.addItem({
       itemType,
@@ -262,7 +262,8 @@ export class PackWiseGUI {
       GENERAL: "e.g. Winter Coat, Sneakers",
       LIQUID: "e.g. Cologne 150ml, Shampoo",
       BATTERY: "e.g. Power Bank, Spare Battery",
-      FOOD: "e.g. Beef Jerky, Fresh Fruit"
+      FOOD: "e.g. Beef Jerky, Fresh Fruit",
+      DOCUMENT: "e.g. Passport, Visa"
     };
     this.#itemNameInput.placeholder = placeholders[type] || "Item name";
   }
@@ -472,10 +473,10 @@ export class PackWiseGUI {
     document.body.classList.remove("is-dragging");
     document.body.dataset.season = trip.season;
 
-    const atBagLimit = trip.luggageContainers.length >= 5;
+    const atBagLimit = trip.luggageContainers.length >= trip.maxLuggage;
     this.#addBagButtons.forEach(btn => {
       btn.disabled = atBagLimit;
-      btn.title = atBagLimit ? "Maximum of 5 bags per trip reached" : "";
+      btn.title = atBagLimit ? `Maximum of ${trip.maxLuggage} bags per trip reached` : "";
     });
 
     // Index findings by the item / bag they refer to.
@@ -516,7 +517,7 @@ export class PackWiseGUI {
   }
 
   #renderUnpacked(trip) {
-    const recommendedLeft = trip.unpackedItems.filter(i => (i.tags || []).includes("RECOMMENDED")).length;
+    const recommendedLeft = trip.unpackedItems.filter(i => i.recommended).length;
     this.#unpackedCount.textContent = recommendedLeft === 0
       ? "All recommended items packed"
       : `${recommendedLeft} recommended item${recommendedLeft === 1 ? "" : "s"} left`;

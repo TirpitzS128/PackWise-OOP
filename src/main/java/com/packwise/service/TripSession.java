@@ -115,6 +115,7 @@ public class TripSession {
         Trip trip = requireTrip();
         PackableItem item = PackableItemFactory.create(itemType, name, category, weightKg, volumeL,
                 liquidMl, batteryMah, tags);
+        item.markAddedByTraveler();
         trip.addItem(item, targetContainerId);
         notifyObservers();
         return item;

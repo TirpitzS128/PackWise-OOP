@@ -13,8 +13,6 @@ import com.packwise.web.dto.StateResponse;
 import com.packwise.web.dto.UpdateItemRequest;
 import io.javalin.Javalin;
 
-import java.util.List;
-
 /**
  * Server-side boundary object. Each public method handles one request from the PackWiseGUI
  * and maps it to one call on TripSession, then returns the fresh state.
@@ -24,10 +22,6 @@ public class ApiController {
     private final TripSession session;
     private final ResponsePresenter presenter;
     private final ReadinessChecker readinessChecker;
-
-    public ApiController(TripSession session, ResponsePresenter presenter) {
-        this(session, presenter, new ReadinessChecker(session, List.of()));
-    }
 
     public ApiController(TripSession session, ResponsePresenter presenter, ReadinessChecker readinessChecker) {
         this.session = session;
@@ -64,7 +58,7 @@ public class ApiController {
     }
 
     public ReadinessReport checkReadiness() {
-        return readinessChecker.evaluate();
+        return readinessChecker.evaluate(session.getCurrentTrip());
     }
 
     public StateResponse createTrip(CreateTripRequest req) {

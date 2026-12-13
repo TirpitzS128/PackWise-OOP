@@ -122,10 +122,23 @@ public class PackableItem {
         return tags.contains(tag);
     }
 
-    public void addTag(ItemTag tag) {
-        if (tag != null) {
-            tags.add(tag);
-        }
+    /** Marks the item as suggested by the packing strategy for this trip. */
+    public void markRecommended() {
+        tags.add(ItemTag.RECOMMENDED);
+    }
+
+    public boolean isRecommended() {
+        return tags.contains(ItemTag.RECOMMENDED);
+    }
+
+    /** Marks the item as added by the traveler rather than taken from the catalog. */
+    public void markAddedByTraveler() {
+        tags.add(ItemTag.CUSTOM);
+    }
+
+    /** True when the traveler plans to bring the item: it was recommended or they added it themselves. */
+    public boolean isPlanned() {
+        return isRecommended() || tags.contains(ItemTag.CUSTOM);
     }
 
     /** Copy of the tags with one required tag added; used by item subclasses. */

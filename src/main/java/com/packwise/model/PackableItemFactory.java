@@ -4,11 +4,12 @@ import java.util.EnumSet;
 import java.util.Set;
 
 /**
- * Factory that creates the right PackableItem subtype (general, LiquidItem, BatteryItem, or food)
+ * Factory that creates the right PackableItem subtype (general, LiquidItem, BatteryItem, food or travel document)
  * so callers and the GUI only supply the attributes that matter for that type.
  */
 public final class PackableItemFactory {
     public static final String TYPE_FOOD = "FOOD";
+    public static final String TYPE_DOCUMENT = "DOCUMENT";
 
     private PackableItemFactory() {
     }
@@ -32,6 +33,12 @@ public final class PackableItemFactory {
                 tagSet.add(ItemTag.PROHIBITED_FOOD);
                 String foodCategory = (category == null || category.isBlank()) ? "Food" : category;
                 yield new PackableItem(id, name, foodCategory, weightKg, volumeL, 0, tagSet);
+            }
+            case TYPE_DOCUMENT -> {
+                tagSet.add(ItemTag.TRAVEL_DOCUMENT);
+                tagSet.add(ItemTag.ESSENTIAL);
+                String docCategory = (category == null || category.isBlank()) ? "Documents" : category;
+                yield new PackableItem(id, name, docCategory, weightKg, volumeL, 0, tagSet);
             }
             default -> {
                 if (liquidMl > 0 || tagSet.contains(ItemTag.LIQUID)) {

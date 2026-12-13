@@ -42,7 +42,7 @@ final class TestFixture {
         List<FindingProvider> providers = List.of(capacityObserver, complianceObserver);
         ResponsePresenter presenter = new ResponsePresenter(
                 session, catalog, providers, luggageRecommender, tipsGenerator);
-        readinessChecker = new ReadinessChecker(session, providers);
+        readinessChecker = new ReadinessChecker(providers);
         controller = new ApiController(session, presenter, readinessChecker);
     }
 

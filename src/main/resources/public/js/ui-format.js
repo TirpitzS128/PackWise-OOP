@@ -5,6 +5,8 @@
 export class UiFormat {
   static TAG_LABELS = {
     RECOMMENDED: "Recommended",
+    CUSTOM: "My item",
+    TRAVEL_DOCUMENT: "Travel doc",
     LIQUID: "Liquid",
     LITHIUM_BATTERY: "Li-ion",
     PROHIBITED_FOOD: "Meat / produce",

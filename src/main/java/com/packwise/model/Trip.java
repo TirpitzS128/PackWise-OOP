@@ -21,6 +21,8 @@ public class Trip {
     public static final String UNPACKED_ID = "UNPACKED";
     public static final int MIN_DURATION_DAYS = 1;
     public static final int MAX_DURATION_DAYS = 60;
+    /** Most bags a single trip may have, allowance or not. */
+    public static final int MAX_LUGGAGE = 5;
 
     private final Destination destination;
     private final Season season;
@@ -73,8 +75,6 @@ public class Trip {
     public List<Luggage> getLuggageContainers() {
         return Collections.unmodifiableList(luggageContainers);
     }
-
-    public static final int MAX_LUGGAGE = 5;
 
     public void addLuggage(Luggage luggage) {
         if (luggage == null) {
@@ -203,6 +203,34 @@ public class Trip {
     }
 
     /** True when any item, packed or not, carries the given tag. */
+    /** True when at least one item with the tag is packed in a cabin bag (personal item or carry-on). */
+    public boolean hasCabinItemTagged(ItemTag tag) {
+        return luggageContainers.stream()
+                .filter(Luggage::isCabinBag)
+                .flatMap(bag -> bag.getItems().stream())
+                .anyMatch(item -> item.hasTag(tag));
+    }
+
+    /** Number of items packed in any bag. */
+    public int getPackedItemCount() {
+        return luggageContainers.stream().mapToInt(bag -> bag.getItems().size()).sum();
+    }
+
+    /** Number of recommended items still on the "To pack" list. */
+    public int getUnpackedRecommendedCount() {
+        return (int) unpackedItems.stream().filter(PackableItem::isRecommended).count();
+    }
+
+    /** Volume the traveler actually plans to bring: everything packed plus planned items not yet packed. */
+    public double getPlannedVolumeL() {
+        double packed = luggageContainers.stream().mapToDouble(Luggage::getUsedVolumeL).sum();
+        double plannedUnpacked = unpackedItems.stream()
+                .filter(PackableItem::isPlanned)
+                .mapToDouble(PackableItem::getVolumeL)
+                .sum();
+        return Math.round((packed + plannedUnpacked) * 100.0) / 100.0;
+    }
+
     public boolean containsItemTagged(ItemTag tag) {
         return getAllItems().stream().anyMatch(item -> item.hasTag(tag));
     }

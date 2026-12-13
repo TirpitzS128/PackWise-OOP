@@ -68,7 +68,7 @@ public class PackWiseApplication {
         List<FindingProvider> findingProviders = List.of(capacityObserver, complianceObserver);
         ResponsePresenter presenter = new ResponsePresenter(
                 session, catalog, findingProviders, luggageRecommender, tipsGenerator);
-        ReadinessChecker readinessChecker = new ReadinessChecker(session, findingProviders);
+        ReadinessChecker readinessChecker = new ReadinessChecker(findingProviders);
 
         this.controller = new ApiController(session, presenter, readinessChecker);
         return this.controller;

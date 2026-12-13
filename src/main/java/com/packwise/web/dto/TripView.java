@@ -15,7 +15,7 @@ import java.util.List;
  * Read-only snapshot of the active trip for the GUI.
  */
 public record TripView(Destination destination, Season season, TripPurpose purpose, int durationDays,
-                       AirlinePolicy airlinePolicy, boolean aboveAllowedAmount,
+                       AirlinePolicy airlinePolicy, boolean aboveAllowedAmount, int maxLuggage,
                        double totalItemsVolumeL, double totalItemsWeightKg,
                        List<PackableItem> unpackedItems, List<LuggageView> luggageContainers) {
 
@@ -31,6 +31,7 @@ public record TripView(Destination destination, Season season, TripPurpose purpo
                 trip.getDurationDays(),
                 trip.getAirlinePolicy(),
                 trip.exceedsBaggageAllowance(),
+                Trip.MAX_LUGGAGE,
                 trip.getTotalItemsVolumeL(),
                 trip.getTotalItemsWeightKg(),
                 trip.getUnpackedItems(),
