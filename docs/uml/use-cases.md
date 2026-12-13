@@ -1,66 +1,183 @@
-# PackWise — Use Case Diagram & Formal Descriptions
+# PackWise — Use Case Diagram
 
-![PackWise Use Case Diagram](images/use-case-diagram.svg)
-
+```mermaid
 ---
-
-## Primary Actor
-* **Traveler:** End user planning a trip, organizing belongings into luggage containers, and checking compliance before flying.
-
+config:
+  theme: neutral
+  look: classic
+  layout: elk
 ---
+flowchart LR
+  Traveler["«actor»<br/>👤 Traveler"]
+
+  subgraph PackWise["PackWise System"]
+    direction TB
+    UC01(["UC-01 Configure Trip"])
+    UC02(["UC-02 Add Item"])
+    UC03(["UC-03 Edit Item Size"])
+    UC04(["UC-04 Remove Item"])
+    UC05(["UC-05 Move Item"])
+    UC06(["UC-06 View Compliance & Tips"])
+    UC07(["UC-07 Add Extra Luggage"])
+    UC08(["UC-08 Remove Luggage"])
+    UC09(["UC-09 Check Departure Readiness"])
+    UC10(["UC-10 Undo Last Change"])
+    UC11(["UC-11 Resume Saved Trip"])
+    UC12(["UC-12 Re-evaluate Trip"])
+    UC13(["UC-13 Generate Starter List"])
+    UC14(["UC-14 Search To-Pack List"])
+  end
+
+  Traveler --- UC01
+  Traveler --- UC02
+  Traveler --- UC03
+  Traveler --- UC04
+  Traveler --- UC05
+  Traveler --- UC06
+  Traveler --- UC07
+  Traveler --- UC08
+  Traveler --- UC09
+  Traveler --- UC10
+  Traveler --- UC11
+  Traveler --- UC14
+
+  UC01 -.->|"«include»"| UC13
+  UC01 -.->|"«include»"| UC12
+  UC02 -.->|"«include»"| UC12
+  UC03 -.->|"«include»"| UC12
+  UC04 -.->|"«include»"| UC12
+  UC05 -.->|"«include»"| UC12
+  UC07 -.->|"«include»"| UC12
+  UC08 -.->|"«include»"| UC12
+  UC10 -.->|"«include»"| UC12
+  UC11 -.->|"«include»"| UC12
+  UC14 -.->|"«extend»"| UC05
+```
 
 ## Use Case Descriptions
 
-### UC1: Configure Trip & Generate Starter Packing List
-* **Actor:** Traveler
-* **Preconditions:** The PackWise application is running locally and JSON catalogs (`destinations.json`, `items.json`) are loaded.
-* **Main Flow:**
-  1. Traveler selects a destination (`JP`, `AU`, `UK`, or `US`), season, trip purpose (`BUSINESS`, `LEISURE`, or `OUTDOOR`), duration in days (`1–60`), and airline tier (`BUDGET`, `STANDARD`, or `PREMIUM`).
-  2. Traveler submits the trip configuration.
-  3. System instantiates the corresponding `AirlinePolicy` via `AirlinePolicyFactory` and initializes three preset `Luggage` containers (`PersonalItem`, `CarryOn`, `CheckedBag`).
-  4. System selects the matching `PackingStrategy` and generates a starter list of `PackableItem` objects scaled by trip duration.
-  5. System notifies all `TripObserver` instances (`CapacityObserver`, `ComplianceObserver`, `TipsEngine`) and renders the starter list, luggage containers, and initial tips.
-* **Alternate / Exception Flow:**
-  * *Invalid duration or unknown destination/tier:* System returns HTTP 400 and displays an error toast without corrupting current state.
-* **Postconditions:** A new `Trip` is active with a populated unpacked starter list and fresh advisory tips.
+### UC-01 Configure Trip
 
----
+| Field | Description |
+|---|---|
+| **UC Reference Name/Number** | UC-01 Configure Trip |
+| **Overview** | The Traveler chooses a destination, season, trip purpose, number of days and airline tier, and asks for a starter pack. The system creates a new trip, adds exactly the bags the airline tier includes, builds the starter packing list and re-checks the trip. |
+| **Related use cases** | Includes UC-13 Generate Starter List and UC-12 Re-evaluate Trip. |
+| **Actors** | Traveler |
 
-### UC2: Customize Packing List & Item Sizing
-* **Actor:** Traveler
-* **Preconditions:** An active `Trip` exists.
-* **Main Flow (Add Item):**
-  1. Traveler enters item name, weight (kg), volume (L), optional liquid volume (ml), and regulatory tags (`LIQUID`, `LITHIUM_BATTERY`, `PROHIBITED_FOOD`, `FRAGILE`).
-  2. System creates a new `PackableItem`, adds it to the unpacked list, notifies observers, and refreshes the UI.
-* **Main Flow (Edit Item Size):**
-  1. Traveler clicks **Edit Size** on an item and enters updated weight (kg), volume (L), and optional liquid volume (ml).
-  2. System updates the `PackableItem`, notifies observers, and recalculates bag fill percentages, weights, and compliance rules.
-* **Main Flow (Remove Item):**
-  1. Traveler clicks **✕** on an item; system removes it from its current container and refreshes all observers.
-* **Alternate / Exception Flow:**
-  * *Negative weight/volume or blank name:* `PackableItem` rejects the input (`IllegalArgumentException`) and the UI shows an error notification.
-* **Postconditions:** Packing list and all dependent capacity/compliance metrics reflect the updated items.
+### UC-02 Add Item
 
----
+| Field | Description |
+|---|---|
+| **UC Reference Name/Number** | UC-02 Add Item |
+| **Overview** | The Traveler adds their own item to the "To pack" list, choosing its type (general, liquid, battery, food or passport / travel document), name, weight and volume, plus millilitres for a liquid or mAh for a battery. The system creates an item of the matching kind and re-checks the trip. |
+| **Related use cases** | Includes UC-12 Re-evaluate Trip. |
+| **Actors** | Traveler |
 
-### UC3: Pack & Move Items Across Luggage Containers
-* **Actor:** Traveler
-* **Preconditions:** An active `Trip` exists with at least one `PackableItem`.
-* **Main Flow:**
-  1. Traveler drags an item into a target luggage graphic (`PersonalItem`, `CarryOn`, `CheckedBag`, or back to `UNPACKED`) or clicks a quick-move button.
-  2. `TripSession.moveItem()` removes the item from its source container and appends it to the target container.
-  3. `CapacityObserver` recalculates fill percentage (`SAFE < 85%`, `TIGHT 85–100%`, `OVERFLOW > 100%`).
-  4. `ComplianceObserver` and `TipsEngine` re-evaluate all rules.
-  5. UI updates the rising interior fill level, turning red with a **"Risk of Overflow!"** alert if capacity exceeds 100%.
-* **Postconditions:** Item resides in the target container and all visual fill bars and alerts are synchronized.
+### UC-03 Edit Item Size
 
----
+| Field | Description |
+|---|---|
+| **UC Reference Name/Number** | UC-03 Edit Item Size |
+| **Overview** | The Traveler changes an item's weight and volume, and its millilitres (liquids) or mAh (batteries). The system resizes the item and re-checks the trip, so overflow, weight and security findings update. |
+| **Related use cases** | Includes UC-12 Re-evaluate Trip. |
+| **Actors** | Traveler |
 
-### UC4: Review Compliance Findings & Luggage Advisory
-* **Actor:** Traveler
-* **Preconditions:** An active `Trip` exists (automatically triggered after UC1, UC2, or UC3).
-* **Main Flow:**
-  1. `ComplianceObserver` runs `AirlineLimitRule`, `SecurityRule`, and `CustomsProhibitionRule`.
-  2. `TipsEngine` calculates the recommended luggage category (`PersonalItem`, `CarryOn`, or `CheckedBag`), minimum volume, recommended features (e.g., *Waterproof*, *Hard-Shell*), and destination tips.
-  3. UI displays color-coded findings (`PROHIBITED`, `ERROR`, `WARNING`, `TIP`) alongside the dynamic Tips list.
-* **Postconditions:** Traveler has actionable feedback to resolve overflow, weight, security, or customs violations before travel.
+### UC-04 Remove Item
+
+| Field | Description |
+|---|---|
+| **UC Reference Name/Number** | UC-04 Remove Item |
+| **Overview** | The Traveler removes an item from the "To pack" list or from a bag. If the item no longer exists, the system shows an error and changes nothing. |
+| **Related use cases** | Includes UC-12 Re-evaluate Trip. |
+| **Actors** | Traveler |
+
+### UC-05 Move Item
+
+| Field | Description |
+|---|---|
+| **UC Reference Name/Number** | UC-05 Move Item |
+| **Overview** | The Traveler packs an item into a bag, moves it between bags, or returns it to "To pack", by drag and drop (with a fit preview) or from the item menu. The system checks the target bag exists before moving the item, then re-checks the trip. |
+| **Related use cases** | Includes UC-12 Re-evaluate Trip. Extended by UC-14 Search To-Pack List. |
+| **Actors** | Traveler |
+
+### UC-06 View Compliance & Tips
+
+| Field | Description |
+|---|---|
+| **UC Reference Name/Number** | UC-06 View Compliance & Tips |
+| **Overview** | The Traveler views the current state of the trip: each bag's volume and weight meters, compliance findings (airline, security, customs, passport), the recommended luggage and travel tips. This also runs when the page opens. |
+| **Related use cases** | None. |
+| **Actors** | Traveler |
+
+### UC-07 Add Extra Luggage
+
+| Field | Description |
+|---|---|
+| **UC Reference Name/Number** | UC-07 Add Extra Luggage |
+| **Overview** | The Traveler adds another personal item, carry-on or checked bag (up to 5 bags in total). If the trip now has more bags than the airline tier includes, the system shows an extra-luggage warning. |
+| **Related use cases** | Includes UC-12 Re-evaluate Trip. |
+| **Actors** | Traveler |
+
+### UC-08 Remove Luggage
+
+| Field | Description |
+|---|---|
+| **UC Reference Name/Number** | UC-08 Remove Luggage |
+| **Overview** | The Traveler removes a bag. Every item packed in it goes back to the "To pack" list. |
+| **Related use cases** | Includes UC-12 Re-evaluate Trip. |
+| **Actors** | Traveler |
+
+### UC-09 Check Departure Readiness
+
+| Field | Description |
+|---|---|
+| **UC Reference Name/Number** | UC-09 Check Departure Readiness |
+| **Overview** | The Traveler asks whether the trip is ready. The system reports "Ready to Go!" or "Not Ready Yet", listing what must be fixed (prohibited items, errors, a passport not packed in a cabin bag, nothing packed) and heads-ups (warnings, recommended items still to pack). |
+| **Related use cases** | None. |
+| **Actors** | Traveler |
+
+### UC-10 Undo Last Change
+
+| Field | Description |
+|---|---|
+| **UC Reference Name/Number** | UC-10 Undo Last Change |
+| **Overview** | The Traveler undoes the most recent change to items or bags (button or Ctrl+Z). The system restores the trip's contents from the last saved snapshot and re-checks the trip. If there is nothing to undo, it says so. |
+| **Related use cases** | Includes UC-12 Re-evaluate Trip. |
+| **Actors** | Traveler |
+
+### UC-11 Resume Saved Trip
+
+| Field | Description |
+|---|---|
+| **UC Reference Name/Number** | UC-11 Resume Saved Trip |
+| **Overview** | When the Traveler starts PackWise and opens the page, the system reopens the trip saved on this computer, with the same items in the same bags. If no saved trip exists or the file cannot be read, it opens an example trip instead. |
+| **Related use cases** | Includes UC-12 Re-evaluate Trip. |
+| **Actors** | Traveler |
+
+### UC-12 Re-evaluate Trip
+
+| Field | Description |
+|---|---|
+| **UC Reference Name/Number** | UC-12 Re-evaluate Trip |
+| **Overview** | After any change, the system recalculates bag capacity alerts, runs the airline, security, customs and passport rules, updates the luggage recommendation and travel tips, and saves the trip to the local file. |
+| **Related use cases** | Included by UC-01, UC-02, UC-03, UC-04, UC-05, UC-07, UC-08, UC-10 and UC-11. |
+| **Actors** | None (started by the system) |
+
+### UC-13 Generate Starter List
+
+| Field | Description |
+|---|---|
+| **UC Reference Name/Number** | UC-13 Generate Starter List |
+| **Overview** | The system builds the starter packing list for the trip's purpose: catalog items that match the season and purpose are marked recommended and listed first, purpose-specific extras are added, and the other catalog items follow as optional suggestions. |
+| **Related use cases** | Included by UC-01 Configure Trip. |
+| **Actors** | None (started by the system) |
+
+### UC-14 Search To-Pack List
+
+| Field | Description |
+|---|---|
+| **UC Reference Name/Number** | UC-14 Search To-Pack List |
+| **Overview** | The Traveler types in the search box to filter the "To pack" list by item name, category or tag (for example "charger" or "recommended"), to find an item to pack. |
+| **Related use cases** | Extends UC-05 Move Item. |
+| **Actors** | Traveler |
