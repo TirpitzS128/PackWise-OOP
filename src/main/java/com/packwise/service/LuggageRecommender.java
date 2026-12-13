@@ -55,10 +55,10 @@ public class LuggageRecommender implements TripObserver, LuggageAdviceProvider {
         if (trip.needsWeatherProtection()) {
             features.add("Waterproof / Weather-Resistant Shell");
         }
-        if (trip.containsItemTagged(ItemTag.FRAGILE)) {
+        if (trip.hasPlannedItemTagged(ItemTag.FRAGILE)) {
             features.add("Hard-Shell / Padded Protection");
         }
-        if (trip.containsItemTagged(ItemTag.LITHIUM_BATTERY)) {
+        if (trip.hasPlannedItemTagged(ItemTag.LITHIUM_BATTERY)) {
             features.add("Quick-Access Cabin Tech Pocket");
         }
         trip.getPurpose().getLuggageFeature().ifPresent(features::add);

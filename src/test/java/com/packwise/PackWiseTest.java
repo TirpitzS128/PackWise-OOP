@@ -360,4 +360,29 @@ class PackWiseTest {
 
         assertEquals(before + optional.getWeightKg(), session.getCurrentTrip().getPlannedWeightKg(), 0.001);
     }
+
+    @Test
+    void optionalSuggestionsDoNotTriggerFragileOrBatteryAdvice() {
+        session.createTrip("AU", Season.SUMMER, TripPurpose.OUTDOOR, 4, "NORMAL");
+        // Remove every planned fragile or battery item; optional ones (laptop, tablet, ...) stay on the list
+        session.getCurrentTrip().getUnpackedItems().stream()
+                .filter(i -> i.isPlanned() && (i.hasTag(ItemTag.FRAGILE) || i.hasTag(ItemTag.LITHIUM_BATTERY)))
+                .map(PackableItem::getId).toList()
+                .forEach(session::removeItem);
+        assertTrue(session.getCurrentTrip().getUnpackedItems().stream().anyMatch(i -> i.hasTag(ItemTag.FRAGILE)),
+                "Optional fragile suggestions are still on the list.");
+
+        assertTrue(app.tipsGenerator.getTips().stream().noneMatch(t -> t.contains("fragile")));
+        assertTrue(app.tipsGenerator.getTips().stream().noneMatch(t -> t.startsWith("Power banks")));
+        assertFalse(app.luggageRecommender.getRecommendedFeatures().contains("Hard-Shell / Padded Protection"));
+        assertFalse(app.luggageRecommender.getRecommendedFeatures().contains("Quick-Access Cabin Tech Pocket"));
+
+        // Packing an optional fragile item makes it part of the plan, so the advice comes back
+        PackableItem laptop = session.getCurrentTrip().getUnpackedItems().stream()
+                .filter(i -> i.getName().startsWith("Laptop")).findFirst().orElseThrow();
+        session.moveItem(laptop.getId(), "carryon-1");
+        assertTrue(app.tipsGenerator.getTips().stream().anyMatch(t -> t.startsWith("You are bringing fragile items")));
+        assertTrue(app.luggageRecommender.getRecommendedFeatures().contains("Hard-Shell / Padded Protection"));
+        assertTrue(app.luggageRecommender.getRecommendedFeatures().contains("Quick-Access Cabin Tech Pocket"));
+    }
 }

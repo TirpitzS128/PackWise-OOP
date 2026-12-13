@@ -12,6 +12,7 @@ import java.util.List;
 /**
  * Observer that writes short travel tips for the current trip:
  * packing volume, season, weather, fragile items, batteries, and destination / customs advice.
+ * Like LuggageRecommender, it looks only at what the traveler plans to bring (Trip.getPlannedItems()).
  */
 public class TravelTipsGenerator implements TripObserver, TipProvider {
     /** Volume of the default personal backpack, used for the "won't fit" tip. */
@@ -36,10 +37,10 @@ public class TravelTipsGenerator implements TripObserver, TipProvider {
             newTips.add("Look for a waterproof or weather-resistant bag for " + destination.getName()
                     + " in " + trip.getSeason() + ".");
         }
-        if (trip.containsItemTagged(ItemTag.FRAGILE)) {
-            newTips.add("You have fragile items packed — a hard-shell suitcase or padded tech sleeve is recommended.");
+        if (trip.hasPlannedItemTagged(ItemTag.FRAGILE)) {
+            newTips.add("You are bringing fragile items — a hard-shell suitcase or padded tech sleeve is recommended.");
         }
-        if (trip.containsItemTagged(ItemTag.LITHIUM_BATTERY)) {
+        if (trip.hasPlannedItemTagged(ItemTag.LITHIUM_BATTERY)) {
             newTips.add(String.format("Power banks must be under %,d mAh (100 Wh) and packed in your carry-on or personal item.",
                     SecurityRule.MAX_BATTERY_MAH));
         }

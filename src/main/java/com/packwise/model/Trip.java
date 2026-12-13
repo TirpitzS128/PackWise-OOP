@@ -265,8 +265,12 @@ public class Trip {
         return planned;
     }
 
-    public boolean containsItemTagged(ItemTag tag) {
-        return getAllItems().stream().anyMatch(item -> item.hasTag(tag));
+    /**
+     * True when the traveler plans to bring an item with the tag (see getPlannedItems);
+     * optional catalog suggestions do not count until they are packed.
+     */
+    public boolean hasPlannedItemTagged(ItemTag tag) {
+        return getPlannedItems().stream().anyMatch(item -> item.hasTag(tag));
     }
 
     /** True when the bags will face rain at the destination or an outdoor trip. */
