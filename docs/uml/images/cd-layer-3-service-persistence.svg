@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 880" font-family="Segoe UI, -apple-system, Arial, sans-serif">
+  <defs>
+    <marker id="inherit" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 13 7 L 1 13 Z" fill="#ffffff" stroke="#334155" stroke-width="1.7"/>
+    </marker>
+    <marker id="compose" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="11" markerHeight="7" orient="auto">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#334155"/>
+    </marker>
+    <marker id="aggregate" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="11" markerHeight="7" orient="auto">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+    </marker>
+    <marker id="assoc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#334155" stroke-width="1.6"/>
+    </marker>
+    <style>
+      .title { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 13px; fill: #64748b; }
+      .pkg { font-size: 13px; font-weight: 700; fill: #1e293b; }
+      .cls-name { font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .cls-abs { font-size: 13px; font-weight: 700; font-style: italic; fill: #0f172a; text-anchor: middle; }
+      .stereo { font-size: 10.5px; font-style: italic; fill: #475569; text-anchor: middle; }
+      .m { font-size: 9.8px; fill: #1e293b; font-family: Consolas, Menlo, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1480" height="880" fill="#ffffff" rx="10"/>
+  <text x="740" y="32" text-anchor="middle" class="title">Class Diagram 3 — Application Service, Observers, Strategy &amp; Persistence Layer</text>
+  <text x="740" y="51" text-anchor="middle" class="sub">TripSession Facade, Memento Caretaker, Segregated Observer Providers, Template-Method Strategies, and Atomic JSON Store</text>
+
+  <!-- Package Frames -->
+  <rect x="20" y="66" width="985" height="794" rx="10" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="36" y="88" class="pkg">package com.packwise.service</text>
+
+  <rect x="1024" y="66" width="436" height="794" rx="10" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.6"/>
+  <text x="1040" y="88" class="pkg">package com.packwise.persistence</text>
+
+  <!-- TripSession -->
+  <g transform="translate(38,106)">
+    <rect width="380" height="248" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+    <line x1="0" y1="34" x2="380" y2="34" stroke="#0284c7"/>
+    <line x1="0" y1="130" x2="380" y2="130" stroke="#0284c7"/>
+    <text x="190" y="14" class="stereo">&#171;Control / Facade &amp; Subject&#187;</text>
+    <text x="190" y="28" class="cls-name">TripSession</text>
+    <text x="10" y="50" class="m">-catalog: CatalogRepository</text>
+    <text x="10" y="64" class="m">-airlinePolicies: AirlinePolicyProvider</text>
+    <text x="10" y="78" class="m">-packingStrategies: PackingStrategyProvider</text>
+    <text x="10" y="92" class="m">-itemFactory: ItemFactory</text>
+    <text x="10" y="106" class="m">-history: TripHistory  |  -currentTrip: Trip</text>
+    <text x="10" y="120" class="m">-observers: List&lt;TripObserver&gt;</text>
+    <text x="10" y="146" class="m">+registerObserver(TripObserver) / +removeObserver()</text>
+    <text x="10" y="160" class="m">+createTrip(dest, season, purpose, days, tier): Trip</text>
+    <text x="10" y="174" class="m">+openTrip(Trip) / +getCurrentTrip(): Trip</text>
+    <text x="10" y="188" class="m">+addCustomItem(...) / +updateItemSizing(...)</text>
+    <text x="10" y="202" class="m">+moveItem(itemId, containerId) / +removeItem(itemId)</text>
+    <text x="10" y="216" class="m">+addExtraLuggage(category) / +removeLuggage(bagId)</text>
+    <text x="10" y="230" class="m">+canUndo(): boolean  |  +undo(): void</text>
+  </g>
+
+  <!-- TripHistory -->
+  <g transform="translate(446,106)">
+    <rect width="250" height="114" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <line x1="0" y1="34" x2="250" y2="34" stroke="#0284c7"/>
+    <line x1="0" y1="64" x2="250" y2="64" stroke="#0284c7"/>
+    <text x="125" y="14" class="stereo">&#171;Memento Caretaker&#187;</text>
+    <text x="125" y="28" class="cls-name">TripHistory</text>
+    <text x="10" y="48" class="m"><tspan text-decoration="underline">+DEFAULT_LIMIT: int = 30</tspan> | -limit: int</text>
+    <text x="10" y="60" class="m">-mementos: Deque&lt;TripMemento&gt;</text>
+    <text x="10" y="80" class="m">+save(TripMemento) / +clear()</text>
+    <text x="10" y="94" class="m">+undo(): Optional&lt;TripMemento&gt;</text>
+    <text x="10" y="108" class="m">+canUndo(): boolean</text>
+  </g>
+
+  <!-- ReadinessChecker & Report -->
+  <g transform="translate(446,236)">
+    <rect width="250" height="118" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <line x1="0" y1="26" x2="250" y2="26" stroke="#0284c7"/>
+    <line x1="0" y1="66" x2="250" y2="66" stroke="#0284c7"/>
+    <text x="125" y="18" class="cls-name">ReadinessChecker</text>
+    <text x="10" y="42" class="m" text-decoration="underline">+READY_HEADLINE / +NOT_READY_HEADLINE</text>
+    <text x="10" y="56" class="m">-findingProviders: List&lt;FindingProvider&gt;</text>
+    <text x="10" y="82" class="m">+evaluate(trip: Trip): ReadinessReport</text>
+    <text x="10" y="98" class="m">(ReadinessReport record: ready,</text>
+    <text x="10" y="110" class="m"> headline, counts, blockers, warns)</text>
+  </g>
+
+  <!-- CatalogRepository / DataRepository -->
+  <g transform="translate(722,106)">
+    <rect width="264" height="248" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <line x1="0" y1="34" x2="264" y2="34" stroke="#0284c7"/>
+    <line x1="0" y1="104" x2="264" y2="104" stroke="#0284c7"/>
+    <text x="132" y="14" class="stereo">&#171;Repository Interface &amp; Impl&#187;</text>
+    <text x="132" y="28" class="cls-name">CatalogRepository / DataRepository</text>
+    <text x="10" y="52" class="m">+getDestinations(): List&lt;Destination&gt;</text>
+    <text x="10" y="68" class="m">+findDestinationByCode(code): Optional</text>
+    <text x="10" y="84" class="m">+getItemTemplates(): List&lt;ItemTemplate&gt;</text>
+    <text x="10" y="122" class="m">DataRepository loads local classpath:</text>
+    <text x="10" y="140" class="m"> - /data/destinations.json (4 countries)</text>
+    <text x="10" y="156" class="m"> - /data/items.json (57 item templates)</text>
+    <text x="10" y="180" class="m">Zero external network or DB calls.</text>
+  </g>
+
+  <!-- Observer & Segregated Provider Interfaces -->
+  <g transform="translate(38,392)">
+    <rect width="214" height="68" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.7"/>
+    <line x1="0" y1="34" x2="214" y2="34" stroke="#0284c7"/>
+    <text x="107" y="14" class="stereo">&#171;interface&#187;</text>
+    <text x="107" y="28" class="cls-name">TripObserver</text>
+    <text x="10" y="54" class="m">+onTripUpdated(trip: Trip)</text>
+  </g>
+
+  <g transform="translate(278,392)">
+    <rect width="708" height="68" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="354" y="16" class="stereo">&#171;Interface Segregation (ISP) — Read-Only Query Interfaces Injected into ResponsePresenter &amp; ReadinessChecker&#187;</text>
+    <text x="16" y="38" class="m">FindingProvider: +getLatestFindings(): List&lt;ComplianceFinding&gt;   |   TipProvider: +getTips(): List&lt;String&gt;</text>
+    <text x="16" y="54" class="m">LuggageAdviceProvider: +getRecommendedBagType(): String, +getRecommendedFeatures(): List&lt;String&gt;</text>
+  </g>
+
+  <!-- 4 Concrete Service Observers -->
+  <g transform="translate(38,496)">
+    <rect width="224" height="106" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <line x1="0" y1="24" x2="224" y2="24" stroke="#0284c7"/>
+    <text x="112" y="17" class="cls-name">CapacityObserver</text>
+    <text x="8" y="42" class="m">impl TripObserver, FindingProvider</text>
+    <text x="8" y="60" class="m">+onTripUpdated(Trip)</text>
+    <text x="8" y="76" class="m">Emits "Risk of Overflow!" ERROR</text>
+    <text x="8" y="90" class="m">&amp; "Tight Fit" WARNING per bag</text>
+  </g>
+
+  <g transform="translate(276,496)">
+    <rect width="228" height="106" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <line x1="0" y1="24" x2="228" y2="24" stroke="#0284c7"/>
+    <text x="114" y="17" class="cls-name">ComplianceObserver</text>
+    <text x="8" y="42" class="m">impl TripObserver, FindingProvider</text>
+    <text x="8" y="60" class="m">-rules: List&lt;ComplianceRule&gt;</text>
+    <text x="8" y="76" class="m">Evaluates Airline, Security,</text>
+    <text x="8" y="90" class="m">Customs &amp; TravelDocument rules</text>
+  </g>
+
+  <g transform="translate(518,496)">
+    <rect width="228" height="106" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <line x1="0" y1="24" x2="228" y2="24" stroke="#0284c7"/>
+    <text x="114" y="17" class="cls-name">LuggageRecommender</text>
+    <text x="8" y="42" class="m">impl TripObserver, AdviceProvider</text>
+    <text x="8" y="60" class="m">Sizes bag from plannedVolumeL</text>
+    <text x="8" y="76" class="m">&amp; recommends Waterproof /</text>
+    <text x="8" y="90" class="m">Hard-Shell / Tech-Pocket traits</text>
+  </g>
+
+  <g transform="translate(760,496)">
+    <rect width="226" height="106" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <line x1="0" y1="24" x2="226" y2="24" stroke="#0284c7"/>
+    <text x="113" y="17" class="cls-name">TravelTipsGenerator</text>
+    <text x="8" y="42" class="m">impl TripObserver, TipProvider</text>
+    <text x="8" y="60" class="m">Seasonal reminders, &lt;27,000 mAh</text>
+    <text x="8" y="76" class="m">battery rule, meat declaration</text>
+    <text x="8" y="90" class="m">&amp; destination outlet advisories</text>
+  </g>
+
+  <!-- PackingStrategy + Template Method Hierarchy -->
+  <g transform="translate(38,638)">
+    <rect width="286" height="92" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.7"/>
+    <line x1="0" y1="34" x2="286" y2="34" stroke="#0284c7"/>
+    <text x="143" y="14" class="stereo">&#171;Strategy Interface &amp; Factory&#187;</text>
+    <text x="143" y="28" class="cls-name">PackingStrategy &amp; StrategyFactory</text>
+    <text x="10" y="52" class="m">+generateStarterList(dest, season,</text>
+    <text x="10" y="66" class="m">  days, catalog, itemFactory): List</text>
+    <text x="10" y="82" class="m">PackingStrategyProvider.forPurpose()</text>
+  </g>
+
+  <g transform="translate(350,638)">
+    <rect width="636" height="92" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.7"/>
+    <line x1="0" y1="34" x2="636" y2="34" stroke="#0284c7"/>
+    <text x="318" y="14" class="stereo">&#171;abstract / Template Method&#187;</text>
+    <text x="318" y="28" class="cls-abs">AbstractPackingStrategy</text>
+    <text x="12" y="52" class="m">+generateStarterList(...): final  --&gt; marks matching items RECOMMENDED first, appends rest of catalog</text>
+    <text x="12" y="68" class="m"><tspan font-style="italic">#targetPurpose(): TripPurpose</tspan>   |   #addPurposeSpecificExtras(dest, season, days, items, itemFactory)</text>
+  </g>
+
+  <g transform="translate(350,762)">
+    <rect width="202" height="76" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+    <text x="101" y="20" class="cls-name">BusinessPackingStrategy</text>
+    <text x="10" y="42" class="m">target = BUSINESS</text>
+    <text x="10" y="58" class="m">+ Work Notebook &amp; Pen</text>
+  </g>
+  <g transform="translate(566,762)">
+    <rect width="204" height="76" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+    <text x="102" y="20" class="cls-name">TourismPackingStrategy</text>
+    <text x="10" y="42" class="m">target = TOURISM</text>
+    <text x="10" y="58" class="m">+ Rainy Compact Umbrella</text>
+  </g>
+  <g transform="translate(784,762)">
+    <rect width="202" height="76" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+    <text x="101" y="20" class="cls-name">OutdoorPackingStrategy</text>
+    <text x="10" y="42" class="m">target = OUTDOOR</text>
+    <text x="10" y="58" class="m">+ First-Aid &amp; Pack Cover</text>
+  </g>
+
+  <!-- ================= PERSISTENCE PACKAGE ================= -->
+  <g transform="translate(1044,106)">
+    <rect width="396" height="114" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.7"/>
+    <line x1="0" y1="34" x2="396" y2="34" stroke="#15803d"/>
+    <text x="198" y="14" class="stereo">&#171;TripObserver&#187;</text>
+    <text x="198" y="28" class="cls-name">TripAutoSaver</text>
+    <text x="12" y="54" class="m">-store: TripStore</text>
+    <text x="12" y="72" class="m">+onTripUpdated(trip: Trip): void</text>
+    <text x="12" y="92" class="m">Converts Trip -&gt; TripSnapshot.from(trip) &amp; calls store.save()</text>
+  </g>
+
+  <g transform="translate(1044,256)">
+    <rect width="396" height="96" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.7"/>
+    <line x1="0" y1="34" x2="396" y2="34" stroke="#15803d"/>
+    <text x="198" y="14" class="stereo">&#171;interface&#187;</text>
+    <text x="198" y="28" class="cls-name">TripStore</text>
+    <text x="12" y="56" class="m">+save(snapshot: TripSnapshot): void</text>
+    <text x="12" y="74" class="m">+load(): Optional&lt;TripSnapshot&gt;</text>
+  </g>
+
+  <g transform="translate(1044,388)">
+    <rect width="396" height="132" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.6"/>
+    <line x1="0" y1="28" x2="396" y2="28" stroke="#15803d"/>
+    <text x="198" y="19" class="cls-name">JsonFileTripStore</text>
+    <text x="12" y="48" class="m">-filePath: Path  |  -mapper: ObjectMapper</text>
+    <text x="12" y="68" class="m">+save(TripSnapshot): writes temp file then atomic move</text>
+    <text x="12" y="86" class="m">+load(): reads ~/.packwise/trip.json if present</text>
+    <text x="12" y="106" class="m">Corrupt files throw RuntimeException caught gracefully</text>
+    <text x="12" y="120" class="m">by PackWiseApplication to fall back to default trip.</text>
+  </g>
+
+  <g transform="translate(1044,556)">
+    <rect width="396" height="282" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+    <line x1="0" y1="28" x2="396" y2="28" stroke="#15803d"/>
+    <text x="198" y="19" class="cls-name">Snapshot Records (JSON Serialization DTOs)</text>
+    <text x="12" y="50" class="m">TripSnapshot (record):</text>
+    <text x="12" y="66" class="m">  destinationCode, season, purpose, durationDays,</text>
+    <text x="12" y="80" class="m">  airlineTier, unpackedItems, luggage</text>
+    <text x="12" y="96" class="m">  <tspan text-decoration="underline">+from(Trip)</tspan> / +toTrip(catalog, policies, items): Trip</text>
+    <text x="12" y="124" class="m">LuggageSnapshot (record):</text>
+    <text x="12" y="140" class="m">  id, category, items: List&lt;ItemSnapshot&gt;</text>
+    <text x="12" y="156" class="m">  <tspan text-decoration="underline">+from(Luggage)</tspan> / +toLuggage(ItemFactory): Luggage</text>
+    <text x="12" y="184" class="m">ItemSnapshot (record):</text>
+    <text x="12" y="200" class="m">  id, itemType, name, category, weightKg, volumeL,</text>
+    <text x="12" y="214" class="m">  liquidMl, batteryMah, addedByTraveler, tags</text>
+    <text x="12" y="230" class="m">  <tspan text-decoration="underline">+from(PackableItem)</tspan> / +toItem(ItemFactory)</text>
+  </g>
+
+  <!-- Connectors -->
+  <g stroke="#334155" stroke-width="1.6" fill="none">
+    <line x1="418" y1="160" x2="446" y2="160" marker-end="url(#assoc)"/>
+    <line x1="571" y1="354" x2="571" y2="392" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 418 124 L 432 124 L 432 94 L 854 94 L 854 106" marker-end="url(#assoc)"/>
+    <line x1="145" y1="354" x2="145" y2="392" marker-start="url(#aggregate)"/>
+
+    <!-- Observers implement TripObserver -->
+    <path d="M 150 496 L 150 476 L 145 476 L 145 460" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 390 496 L 390 476 L 150 476" stroke-dasharray="5,3"/>
+    <path d="M 632 496 L 632 476 L 390 476" stroke-dasharray="5,3"/>
+    <path d="M 873 496 L 873 476 L 632 476" stroke-dasharray="5,3"/>
+    <path d="M 1044 162 L 1012 162 L 1012 476 L 873 476" stroke-dasharray="5,3"/>
+
+    <!-- Strategy hierarchy -->
+    <line x1="350" y1="684" x2="324" y2="684" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 451 762 L 451 746 L 668 746 L 668 730" marker-end="url(#inherit)"/>
+    <path d="M 668 762 L 668 746"/>
+    <path d="M 885 762 L 885 746 L 668 746"/>
+
+    <!-- Persistence -->
+    <line x1="1242" y1="220" x2="1242" y2="256" marker-end="url(#assoc)"/>
+    <line x1="1242" y1="388" x2="1242" y2="352" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <line x1="1242" y1="520" x2="1242" y2="556" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+  </g>
+</svg>

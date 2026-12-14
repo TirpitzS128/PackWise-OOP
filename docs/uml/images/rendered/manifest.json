@@ -1,0 +1,58 @@
+{
+  "sdItems": [
+    {
+      "id": "sd-01",
+      "heading": "SD-01 Configure Trip (UC-01)"
+    },
+    {
+      "id": "sd-02",
+      "heading": "SD-02 Add Custom Item (UC-02)"
+    },
+    {
+      "id": "sd-03",
+      "heading": "SD-03 Edit Item Size (UC-03)"
+    },
+    {
+      "id": "sd-04",
+      "heading": "SD-04 Remove Item (UC-04)"
+    },
+    {
+      "id": "sd-05",
+      "heading": "SD-05 Move / Pack Item (UC-05)"
+    },
+    {
+      "id": "sd-06",
+      "heading": "SD-06 Add Extra Luggage (UC-06)"
+    },
+    {
+      "id": "sd-07",
+      "heading": "SD-07 Remove Luggage (UC-07)"
+    },
+    {
+      "id": "sd-08",
+      "heading": "SD-08 Check Departure Readiness (UC-08)"
+    }
+  ],
+  "cdLayers": [
+    {
+      "id": "class-diagram",
+      "heading": "CD-1 — Unified Architectural Class Diagram Overview (All 6 Packages)",
+      "caption": "Figure 2: Unified Architectural Class Diagram showing package boundaries, SOLID interfaces, and core cross-layer relationships."
+    },
+    {
+      "id": "cd-layer-2-domain-policy",
+      "heading": "CD-2 — Domain Entities & Compliance Policy Layer (model + policy)",
+      "caption": "Figure 3: Complete Domain & Compliance Policy Class Diagram — Trip, TripMemento, Luggage & PackableItem hierarchies, Flyweight AirlinePolicy tiers, and ComplianceRule implementations."
+    },
+    {
+      "id": "cd-layer-3-service-persistence",
+      "heading": "CD-3 — Application Service, Observers, Strategy & Persistence Layer (service + persistence)",
+      "caption": "Figure 4: Complete Service & Persistence Class Diagram — TripSession Facade, TripHistory Caretaker, segregated Observer interfaces, Template-Method PackingStrategies, and atomic JSON persistence."
+    },
+    {
+      "id": "cd-layer-4-boundary-web",
+      "heading": "CD-4 — Browser GUI Boundary & Web Controller Layer (gui + web)",
+      "caption": "Figure 5: Complete Frontend & Web Boundary Class Diagram — PackWiseGUI, its 11 composed view classes, ApiClient, Javalin ApiController, ResponsePresenter, and immutable record DTOs."
+    }
+  ]
+}

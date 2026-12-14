@@ -1,0 +1,339 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 900" font-family="Segoe UI, -apple-system, Arial, sans-serif">
+  <defs>
+    <marker id="inherit" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 13 7 L 1 13 Z" fill="#ffffff" stroke="#334155" stroke-width="1.7"/>
+    </marker>
+    <marker id="compose" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="11" markerHeight="7" orient="auto">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#334155"/>
+    </marker>
+    <marker id="aggregate" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="11" markerHeight="7" orient="auto">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+    </marker>
+    <marker id="assoc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#334155" stroke-width="1.6"/>
+    </marker>
+    <style>
+      .title { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 13px; fill: #64748b; }
+      .pkg { font-size: 13px; font-weight: 700; fill: #1e293b; }
+      .cls-name { font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .cls-abs { font-size: 13px; font-weight: 700; font-style: italic; fill: #0f172a; text-anchor: middle; }
+      .stereo { font-size: 10.5px; font-style: italic; fill: #475569; text-anchor: middle; }
+      .m { font-size: 9.8px; fill: #1e293b; font-family: Consolas, Menlo, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1480" height="900" fill="#ffffff" rx="10"/>
+  <text x="740" y="32" text-anchor="middle" class="title">Class Diagram 2 — Domain Entities &amp; Compliance Policy Layer (model + policy)</text>
+  <text x="740" y="51" text-anchor="middle" class="sub">Trip, Memento, Luggage &amp; PackableItem Hierarchies, Flyweight Airline Tiers, and Polymorphic Compliance Rules</text>
+
+  <!-- Package Frames -->
+  <rect x="20" y="66" width="880" height="814" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>
+  <text x="36" y="88" class="pkg">package com.packwise.model</text>
+
+  <rect x="918" y="66" width="542" height="814" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="1.6"/>
+  <text x="934" y="88" class="pkg">package com.packwise.policy</text>
+
+  <!-- Trip -->
+  <g transform="translate(36,104)">
+    <rect width="330" height="236" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8"/>
+    <line x1="0" y1="28" x2="330" y2="28" stroke="#1e3a8a"/>
+    <line x1="0" y1="126" x2="330" y2="126" stroke="#1e3a8a"/>
+    <text x="165" y="19" class="cls-name">Trip (Entity Root &amp; Originator)</text>
+    <text x="10" y="44" class="m"><tspan text-decoration="underline">+MAX_LUGGAGE: int = 5</tspan>  |  <tspan text-decoration="underline">+UNPACKED_ID: String</tspan></text>
+    <text x="10" y="58" class="m">-destination: Destination</text>
+    <text x="10" y="72" class="m">-season: Season  |  -purpose: TripPurpose</text>
+    <text x="10" y="86" class="m">-durationDays: int (1..60)</text>
+    <text x="10" y="100" class="m">-airlinePolicy: AirlinePolicy</text>
+    <text x="10" y="114" class="m">-unpackedItems: List&lt;PackableItem&gt;</text>
+    <text x="10" y="123" class="m" font-size="9.5">-luggageContainers: List&lt;Luggage&gt;</text>
+    <text x="10" y="142" class="m">+createMemento(): TripMemento</text>
+    <text x="10" y="156" class="m">+restore(memento: TripMemento): void</text>
+    <text x="10" y="170" class="m">+addNewLuggage(cat: String): Luggage</text>
+    <text x="10" y="184" class="m">+removeLuggage(id): Optional&lt;Luggage&gt;</text>
+    <text x="10" y="198" class="m">+addItem(item, containerId) / +moveItem(id, bag)</text>
+    <text x="10" y="212" class="m">+exceedsBaggageAllowance(): boolean</text>
+    <text x="10" y="226" class="m">+getPlannedVolumeL() / +hasCabinItemTagged(tag)</text>
+  </g>
+
+  <!-- TripMemento -->
+  <g transform="translate(394,104)">
+    <rect width="234" height="106" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    <line x1="0" y1="34" x2="234" y2="34" stroke="#334155"/>
+    <line x1="0" y1="68" x2="234" y2="68" stroke="#334155"/>
+    <text x="117" y="14" class="stereo">&#171;Memento&#187;</text>
+    <text x="117" y="28" class="cls-name">TripMemento</text>
+    <text x="8" y="49" class="m">-unpackedItems: List&lt;PackableItem&gt;</text>
+    <text x="8" y="62" class="m">-luggage: List&lt;Luggage&gt;</text>
+    <text x="8" y="83" class="m">~copyOfUnpackedItems(): List</text>
+    <text x="8" y="97" class="m">~copyOfLuggage(): List</text>
+  </g>
+
+  <!-- Destination -->
+  <g transform="translate(394,224)">
+    <rect width="234" height="116" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    <line x1="0" y1="26" x2="234" y2="26" stroke="#334155"/>
+    <line x1="0" y1="76" x2="234" y2="76" stroke="#334155"/>
+    <text x="117" y="18" class="cls-name">Destination</text>
+    <text x="8" y="42" class="m">-code, name: String</text>
+    <text x="8" y="55" class="m">-rainySeasons, coldSeasons: Season[]</text>
+    <text x="8" y="68" class="m">-prohibitedTags: ItemTag[]</text>
+    <text x="8" y="92" class="m">+isRainyIn(Season): boolean</text>
+    <text x="8" y="106" class="m">+prohibits(ItemTag): boolean</text>
+  </g>
+
+  <!-- Dimensions & LuggageFactory -->
+  <g transform="translate(650,104)">
+    <rect width="234" height="106" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    <line x1="0" y1="26" x2="234" y2="26" stroke="#334155"/>
+    <line x1="0" y1="66" x2="234" y2="66" stroke="#334155"/>
+    <text x="117" y="18" class="cls-name">Dimensions</text>
+    <text x="8" y="42" class="m">-heightCm, widthCm, depthCm: double</text>
+    <text x="8" y="56" class="m">+getLinearCm(): double</text>
+    <text x="8" y="82" class="m">+fitsWithin(Dimensions): boolean</text>
+    <text x="8" y="96" class="m">+formatted(): String</text>
+  </g>
+
+  <g transform="translate(650,224)">
+    <rect width="234" height="116" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    <line x1="0" y1="32" x2="234" y2="32" stroke="#334155"/>
+    <text x="117" y="13" class="stereo">&#171;Simple Factory&#187;</text>
+    <text x="117" y="26" class="cls-name">LuggageFactory</text>
+    <text x="8" y="50" class="m" text-decoration="underline">+create(category, number): Luggage</text>
+    <text x="8" y="66" class="m" text-decoration="underline">+idFor(category, number): String</text>
+    <text x="8" y="82" class="m" text-decoration="underline">+restore(category, id): Luggage</text>
+  </g>
+
+  <!-- Luggage Hierarchy -->
+  <g transform="translate(36,376)">
+    <rect width="380" height="190" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8"/>
+    <line x1="0" y1="34" x2="380" y2="34" stroke="#1e3a8a"/>
+    <line x1="0" y1="100" x2="380" y2="100" stroke="#1e3a8a"/>
+    <text x="190" y="13" class="stereo">&#171;abstract / Prototype&#187;</text>
+    <text x="190" y="28" class="cls-abs">Luggage</text>
+    <text x="10" y="50" class="m">-id, name: String  |  -dimensions: Dimensions</text>
+    <text x="10" y="64" class="m">-maxCapacityL, emptyWeightKg: double</text>
+    <text x="10" y="78" class="m">-items: List&lt;PackableItem&gt;</text>
+    <text x="10" y="92" class="m" text-decoration="underline">+TIGHT_THRESHOLD_PERCENT: double = 85.0</text>
+    <text x="10" y="116" class="m" font-style="italic">+getCategory(): String  /  +isCabinBag(): boolean</text>
+    <text x="10" y="130" class="m" font-style="italic">+getAllowance(AirlinePolicy): BaggageAllowance</text>
+    <text x="10" y="144" class="m">+addItem(PackableItem) / +removeItemById(id)</text>
+    <text x="10" y="158" class="m">+getUsedVolumeL() / +getTotalWeightKg()</text>
+    <text x="10" y="172" class="m">+isOverflowing() / +getCapacityStatus() / +copy()</text>
+  </g>
+
+  <g transform="translate(36,602)">
+    <rect width="120" height="76" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    <line x1="0" y1="24" x2="120" y2="24" stroke="#334155"/>
+    <text x="60" y="17" class="cls-name">PersonalItem</text>
+    <text x="6" y="42" class="m">16L · 0.7 kg</text>
+    <text x="6" y="56" class="m">cabin = true</text>
+    <text x="6" y="70" class="m" text-decoration="underline">+createDefault()</text>
+  </g>
+  <g transform="translate(166,602)">
+    <rect width="120" height="76" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    <line x1="0" y1="24" x2="120" y2="24" stroke="#334155"/>
+    <text x="60" y="17" class="cls-name">CarryOn</text>
+    <text x="6" y="42" class="m">38L · 2.8 kg</text>
+    <text x="6" y="56" class="m">cabin = true</text>
+    <text x="6" y="70" class="m" text-decoration="underline">+createDefault()</text>
+  </g>
+  <g transform="translate(296,602)">
+    <rect width="120" height="76" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    <line x1="0" y1="24" x2="120" y2="24" stroke="#334155"/>
+    <text x="60" y="17" class="cls-name">CheckedBag</text>
+    <text x="6" y="42" class="m">72L · 4.2 kg</text>
+    <text x="6" y="56" class="m">cabin = false</text>
+    <text x="6" y="70" class="m" text-decoration="underline">+createDefault()</text>
+  </g>
+
+  <!-- PackableItem Hierarchy -->
+  <g transform="translate(454,376)">
+    <rect width="430" height="190" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8"/>
+    <line x1="0" y1="34" x2="430" y2="34" stroke="#1e3a8a"/>
+    <line x1="0" y1="100" x2="430" y2="100" stroke="#1e3a8a"/>
+    <text x="215" y="13" class="stereo">&#171;Prototype &amp; Template Method&#187;</text>
+    <text x="215" y="28" class="cls-name">PackableItem</text>
+    <text x="10" y="50" class="m">-id, name, category: String</text>
+    <text x="10" y="64" class="m">-weightKg, volumeL: double</text>
+    <text x="10" y="78" class="m">-tags: Set&lt;ItemTag&gt;  |  -addedByTraveler: boolean</text>
+    <text x="10" y="92" class="m">(ItemSize record encapsulates weight, volume, ml, mAh)</text>
+    <text x="10" y="116" class="m">+resize(size: ItemSize): final  --&gt; calls #resizeContents(size)</text>
+    <text x="10" y="130" class="m">+markRecommended() / +markAddedByTraveler() / +isPlanned()</text>
+    <text x="10" y="144" class="m">+getItemType(): String ("GENERAL" | "LIQUID" | "BATTERY")</text>
+    <text x="10" y="158" class="m">+hasTag(ItemTag): boolean  |  +copy(): PackableItem</text>
+    <text x="10" y="172" class="m">Created via ItemFactory &lt;|.. PackableItemFactory &amp; ItemTemplate</text>
+  </g>
+
+  <g transform="translate(454,602)">
+    <rect width="206" height="76" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    <line x1="0" y1="24" x2="206" y2="24" stroke="#334155"/>
+    <text x="103" y="17" class="cls-name">LiquidItem</text>
+    <text x="8" y="42" class="m">-liquidMl: int (tags LIQUID)</text>
+    <text x="8" y="56" class="m">#resizeContents(ItemSize)</text>
+    <text x="8" y="70" class="m">+getLiquidMl() / +copy()</text>
+  </g>
+  <g transform="translate(674,602)">
+    <rect width="210" height="76" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    <line x1="0" y1="24" x2="210" y2="24" stroke="#334155"/>
+    <text x="105" y="17" class="cls-name">BatteryItem</text>
+    <text x="8" y="42" class="m">-batteryMah: int (LITHIUM)</text>
+    <text x="8" y="56" class="m">#resizeContents(ItemSize)</text>
+    <text x="8" y="70" class="m">+getBatteryMah() / +copy()</text>
+  </g>
+
+  <!-- Enums & Value Objects -->
+  <g transform="translate(36,704)">
+    <rect width="848" height="158" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6,3"/>
+    <text x="424" y="20" class="stereo">&#171;Model Enums, Factories &amp; Value Records&#187;</text>
+    <text x="16" y="42" class="m">ItemFactory (interface) &lt;|.. PackableItemFactory: +create(itemType, name, category, weightKg, volumeL, liquidMl, batteryMah, tags)</text>
+    <text x="16" y="60" class="m">ItemSize (record): weightKg, volumeL, liquidMl, batteryMah   |   ItemTemplate: JSON catalog entry -&gt; +toPackableItem(days, ItemFactory)</text>
+    <text x="16" y="80" class="m">Season (enum): SPRING, SUMMER, FALL, WINTER (each provides seasonalReminder())</text>
+    <text x="16" y="98" class="m">TripPurpose (enum): BUSINESS, TOURISM, OUTDOOR (each provides getLuggageFeature() &amp; needsWeatherProtection())</text>
+    <text x="16" y="116" class="m">CapacityStatus (enum): SAFE (&lt;85%), TIGHT (85..100%), OVERFLOW (&gt;100%)</text>
+    <text x="16" y="134" class="m">ItemTag (enum): RECOMMENDED, LIQUID, LITHIUM_BATTERY, PROHIBITED_FOOD, TRAVEL_DOCUMENT, FRAGILE, ESSENTIAL</text>
+  </g>
+
+  <!-- ================= POLICY PACKAGE ================= -->
+  <g transform="translate(936,104)">
+    <rect width="290" height="148" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+    <line x1="0" y1="34" x2="290" y2="34" stroke="#b45309"/>
+    <text x="145" y="13" class="stereo">&#171;abstract / Flyweight&#187;</text>
+    <text x="145" y="28" class="cls-abs">AirlinePolicy</text>
+    <text x="10" y="52" class="m" font-style="italic">+getTierCode() / +getTierName(): String</text>
+    <text x="10" y="66" class="m" font-style="italic">+getDescription(): String</text>
+    <text x="10" y="80" class="m" font-style="italic">+getPersonalItemAllowance(): BaggageAllowance</text>
+    <text x="10" y="94" class="m" font-style="italic">+getCarryOnAllowance(): BaggageAllowance</text>
+    <text x="10" y="108" class="m" font-style="italic">+getCheckedBagAllowance(): BaggageAllowance</text>
+    <text x="10" y="124" class="m">+getAllowances(): List&lt;BaggageAllowance&gt;</text>
+  </g>
+
+  <g transform="translate(1240,104)">
+    <rect width="204" height="148" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <line x1="0" y1="34" x2="204" y2="34" stroke="#b45309"/>
+    <text x="102" y="13" class="stereo">&#171;Flyweight Pool&#187;</text>
+    <text x="102" y="28" class="cls-name">AirlinePolicyFactory</text>
+    <text x="8" y="50" class="m">impl AirlinePolicyProvider</text>
+    <text x="8" y="66" class="m">-pool: Map&lt;String, Policy&gt;</text>
+    <text x="8" y="82" class="m">+fromCode(code): Policy</text>
+    <text x="8" y="98" class="m">+getAllTiers(): List</text>
+    <text x="8" y="120" class="m">BaggageAllowance:</text>
+    <text x="8" y="134" class="m">maxCount, maxKg, maxDim</text>
+  </g>
+
+  <!-- 4 Tier Subclasses -->
+  <g transform="translate(936,288)">
+    <rect width="120" height="66" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+    <text x="60" y="20" class="cls-name">BudgetPolicy</text>
+    <text x="8" y="38" class="m">1 Personal (7kg)</text>
+    <text x="8" y="52" class="m">0 Carry / 0 Chk</text>
+  </g>
+  <g transform="translate(1064,288)">
+    <rect width="124" height="66" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+    <text x="62" y="20" class="cls-name">StandardPolicy</text>
+    <text x="8" y="38" class="m">1 Pers + 1 CO</text>
+    <text x="8" y="52" class="m">(10kg) / 0 Chk</text>
+  </g>
+  <g transform="translate(1196,288)">
+    <rect width="120" height="66" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+    <text x="60" y="20" class="cls-name">PremiumPolicy</text>
+    <text x="8" y="38" class="m">1 Pers + 1 CO</text>
+    <text x="8" y="52" class="m">+ 1 Chk (23kg)</text>
+  </g>
+  <g transform="translate(1324,288)">
+    <rect width="120" height="66" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+    <text x="60" y="20" class="cls-name">Transpacific</text>
+    <text x="8" y="38" class="m">1 Pers + 1 CO</text>
+    <text x="8" y="52" class="m">+ 2 Chk (23kg)</text>
+  </g>
+
+  <!-- ComplianceRule -->
+  <g transform="translate(976,396)">
+    <rect width="428" height="72" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+    <line x1="0" y1="34" x2="428" y2="34" stroke="#b45309"/>
+    <text x="214" y="13" class="stereo">&#171;interface&#187;</text>
+    <text x="214" y="28" class="cls-name">ComplianceRule</text>
+    <text x="14" y="55" class="m">+evaluate(trip: Trip): List&lt;ComplianceFinding&gt;</text>
+  </g>
+
+  <g transform="translate(936,508)">
+    <rect width="120" height="76" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+    <text x="60" y="20" class="cls-name">AirlineLimitRule</text>
+    <text x="6" y="40" class="m">Bag allowance,</text>
+    <text x="6" y="54" class="m">dimensions &amp;</text>
+    <text x="6" y="68" class="m">max weight kg</text>
+  </g>
+  <g transform="translate(1064,508)">
+    <rect width="124" height="76" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+    <text x="62" y="20" class="cls-name">SecurityRule</text>
+    <text x="6" y="40" class="m">&lt;=100ml cabin,</text>
+    <text x="6" y="54" class="m">cabin Li-ion &amp;</text>
+    <text x="6" y="68" class="m">&lt;=27,000 mAh</text>
+  </g>
+  <g transform="translate(1196,508)">
+    <rect width="120" height="76" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+    <text x="60" y="20" class="cls-name">CustomsRule</text>
+    <text x="6" y="40" class="m">Destination</text>
+    <text x="6" y="54" class="m">prohibited tags</text>
+    <text x="6" y="68" class="m">(meat/produce)</text>
+  </g>
+  <g transform="translate(1324,508)">
+    <rect width="120" height="76" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+    <text x="60" y="20" class="cls-name">TravelDocRule</text>
+    <text x="6" y="40" class="m">Requires cabin</text>
+    <text x="6" y="54" class="m">TRAVEL_DOCUMENT</text>
+    <text x="6" y="68" class="m">(Passport)</text>
+  </g>
+
+  <!-- ComplianceFinding -->
+  <g transform="translate(936,626)">
+    <rect width="508" height="236" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+    <line x1="0" y1="28" x2="508" y2="28" stroke="#b45309"/>
+    <line x1="0" y1="128" x2="508" y2="128" stroke="#b45309"/>
+    <text x="254" y="19" class="cls-name">ComplianceFinding &amp; ComplianceSeverity</text>
+    <text x="12" y="48" class="m">-severity: ComplianceSeverity (PROHIBITED, ERROR, WARNING, TIP)</text>
+    <text x="12" y="64" class="m">-category: String</text>
+    <text x="12" y="80" class="m">-bagId: String (nullable)  |  -itemId: String (nullable)</text>
+    <text x="12" y="96" class="m">-message: String</text>
+    <text x="12" y="112" class="m">-departureBlocker: boolean</text>
+    <text x="12" y="148" class="m">+isDepartureBlocker(): boolean  (PROHIBITED &amp; ERROR block by default;</text>
+    <text x="12" y="164" class="m">  TravelDocumentRule also marks unpacked Passport WARNING as blocking)</text>
+    <text x="12" y="186" class="m">+getSeverity() / +getCategory() / +getBagId() / +getItemId() / +getMessage()</text>
+    <text x="12" y="210" class="m">Open-Closed Principle (OCP): ReadinessChecker asks finding.isDepartureBlocker()</text>
+    <text x="12" y="224" class="m">without hard-coding rule names.</text>
+  </g>
+
+  <!-- Connectors -->
+  <g stroke="#334155" stroke-width="1.6" fill="none">
+    <!-- Trip relationships -->
+    <line x1="366" y1="150" x2="394" y2="150" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <line x1="366" y1="270" x2="394" y2="270" marker-end="url(#assoc)"/>
+    <line x1="200" y1="340" x2="200" y2="376" marker-start="url(#compose)"/>
+    <path d="M 330 340 L 330 362 L 660 362 L 660 376" marker-start="url(#aggregate)"/>
+    <path d="M 366 116 L 380 116 L 380 94 L 926 94 L 926 150 L 936 150" marker-end="url(#assoc)"/>
+
+    <!-- Luggage relationships -->
+    <path d="M 400 376 L 400 349 L 639 349 L 639 156 L 650 156" marker-start="url(#compose)"/>
+    <line x1="416" y1="470" x2="454" y2="470" marker-start="url(#aggregate)"/>
+    <path d="M 96 602 L 96 584 L 226 584 L 226 566" marker-end="url(#inherit)"/>
+    <path d="M 226 602 L 226 584"/>
+    <path d="M 356 602 L 356 584 L 226 584"/>
+
+    <!-- PackableItem subclasses -->
+    <path d="M 557 602 L 557 584 L 669 584 L 669 566" marker-end="url(#inherit)"/>
+    <path d="M 779 602 L 779 584 L 669 584"/>
+
+    <!-- Policy relationships -->
+    <line x1="1240" y1="176" x2="1226" y2="176" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 996 288 L 996 270 L 1081 270 L 1081 252" marker-end="url(#inherit)"/>
+    <path d="M 1126 288 L 1126 270 L 1081 270"/>
+    <path d="M 1256 288 L 1256 270 L 1081 270"/>
+    <path d="M 1384 288 L 1384 270 L 1081 270"/>
+
+    <path d="M 996 508 L 996 488 L 1190 488 L 1190 468" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 1126 508 L 1126 488" stroke-dasharray="5,3"/>
+    <path d="M 1256 508 L 1256 488" stroke-dasharray="5,3"/>
+    <path d="M 1384 508 L 1384 488 L 1190 488" stroke-dasharray="5,3"/>
+    <line x1="1190" y1="584" x2="1190" y2="626" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+  </g>
+</svg>
