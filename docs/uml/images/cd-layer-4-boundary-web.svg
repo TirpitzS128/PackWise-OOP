@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 860" font-family="Segoe UI, -apple-system, Arial, sans-serif">
+  <defs>
+    <marker id="compose" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="11" markerHeight="7" orient="auto">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#334155"/>
+    </marker>
+    <marker id="assoc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#334155" stroke-width="1.6"/>
+    </marker>
+    <style>
+      .title { font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 13px; fill: #64748b; }
+      .pkg { font-size: 13px; font-weight: 700; fill: #1e293b; }
+      .cls-name { font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .stereo { font-size: 10.5px; font-style: italic; fill: #475569; text-anchor: middle; }
+      .m { font-size: 9.6px; fill: #1e293b; font-family: Consolas, Menlo, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1480" height="860" fill="#ffffff" rx="10"/>
+  <text x="740" y="32" text-anchor="middle" class="title">Class Diagram 4 — Browser GUI Boundary &amp; Web Controller Layer (gui + web)</text>
+  <text x="740" y="51" text-anchor="middle" class="sub">Object-Oriented Browser Boundary (PackWiseGUI + 11 View Classes) Communicating Over HTTP/JSON With Javalin ApiController</text>
+
+  <!-- Package Frames -->
+  <rect x="20" y="66" width="820" height="774" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.6"/>
+  <text x="36" y="88" class="pkg">Browser Frontend Objects (src/main/resources/public/js/)</text>
+
+  <rect x="860" y="66" width="600" height="774" rx="10" fill="#fdf4ff" stroke="#e879f9" stroke-width="1.6"/>
+  <text x="876" y="88" class="pkg">package com.packwise.web &amp; com.packwise.web.dto</text>
+
+  <!-- PackWiseGUI -->
+  <g transform="translate(38,106)">
+    <rect width="380" height="290" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.8"/>
+    <line x1="0" y1="34" x2="380" y2="34" stroke="#6d28d9"/>
+    <line x1="0" y1="138" x2="380" y2="138" stroke="#6d28d9"/>
+    <text x="190" y="14" class="stereo">&#171;Boundary Object&#187;</text>
+    <text x="190" y="28" class="cls-name">PackWiseGUI (packwise-gui.js)</text>
+    <text x="10" y="50" class="m">-api: ApiClient  |  -itemMenu: ItemMenu  |  -toast: Toast</text>
+    <text x="10" y="64" class="m">-tripForm: TripForm  |  -addItemForm: AddItemForm</text>
+    <text x="10" y="78" class="m">-summary: TripSummaryView  |  -unpackedList: UnpackedListView</text>
+    <text x="10" y="92" class="m">-bagColumns: BagColumnView  |  -dragDrop: DragDropController</text>
+    <text x="10" y="106" class="m">-compliance: CompliancePanel  |  -advice: AdvicePanel</text>
+    <text x="10" y="120" class="m">-readiness: ReadinessPanel  |  -addBagBtns, undoBtn, checkBtn</text>
+    <text x="10" y="156" class="m">+start(): Promise  (bootstrapped by main.js)</text>
+    <text x="10" y="170" class="m">+configureTrip(dest, season, purpose, days, tier)  [UC-01]</text>
+    <text x="10" y="184" class="m">+addItem(type, name, wt, vol, ml, mAh, tags)       [UC-02]</text>
+    <text x="10" y="198" class="m">+editItemSize(id, wt, vol, ml, mAh)                [UC-03]</text>
+    <text x="10" y="212" class="m">+removeItem(id) [UC-04]  |  +moveItem(id, bagId)   [UC-05]</text>
+    <text x="10" y="226" class="m">+addExtraLuggage(cat) / +removeLuggage(id)  [UC-06, UC-07]</text>
+    <text x="10" y="240" class="m">+checkReadiness(): Promise                         [UC-08]</text>
+    <text x="10" y="254" class="m">+undo() / +viewComplianceAndTips()</text>
+    <text x="10" y="272" class="m">-applyServerState(Promise) / -render()</text>
+  </g>
+
+  <!-- ApiClient -->
+  <g transform="translate(448,106)">
+    <rect width="372" height="196" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.6"/>
+    <line x1="0" y1="34" x2="372" y2="34" stroke="#6d28d9"/>
+    <text x="186" y="14" class="stereo">&#171;HTTP Client Gateway&#187;</text>
+    <text x="186" y="28" class="cls-name">ApiClient (api-client.js)</text>
+    <text x="10" y="52" class="m">+getCatalog()      -&gt; GET    /api/catalog</text>
+    <text x="10" y="66" class="m">+getState()        -&gt; GET    /api/state</text>
+    <text x="10" y="80" class="m">+checkReadiness()  -&gt; GET    /api/readiness</text>
+    <text x="10" y="94" class="m">+undo()            -&gt; POST   /api/undo</text>
+    <text x="10" y="108" class="m">+createTrip(req)   -&gt; POST   /api/trip</text>
+    <text x="10" y="122" class="m">+addItem(req)      -&gt; POST   /api/items</text>
+    <text x="10" y="136" class="m">+updateItem(id,r)  -&gt; PUT    /api/items/{id}</text>
+    <text x="10" y="150" class="m">+deleteItem(id)    -&gt; DELETE /api/items/{id}</text>
+    <text x="10" y="164" class="m">+moveItem(id,req)  -&gt; POST   /api/items/{id}/move</text>
+    <text x="10" y="178" class="m">+addLuggage(req) / +deleteLuggage(id) -&gt; /api/luggage</text>
+  </g>
+
+  <g transform="translate(448,318)">
+    <rect width="372" height="78" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.4"/>
+    <line x1="0" y1="24" x2="372" y2="24" stroke="#6d28d9"/>
+    <text x="186" y="17" class="cls-name">ItemMenu &amp; UiFormat Helpers</text>
+    <text x="10" y="43" class="m">ItemMenu: -menuEl, -anchor | +toggle(), +close()</text>
+    <text x="10" y="60" class="m">UiFormat: <tspan text-decoration="underline">+allowanceSummary()</tspan>, <tspan text-decoration="underline">+itemIcon()</tspan>, <tspan text-decoration="underline">+bagSvg()</tspan></text>
+  </g>
+
+  <!-- 11 Composed GUI View Classes (Matching Professor's MainGUI Component Mapping) -->
+  <g transform="translate(38,430)">
+    <rect width="782" height="390" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.6"/>
+    <line x1="0" y1="32" x2="782" y2="32" stroke="#6d28d9"/>
+    <text x="391" y="21" class="cls-name">Composed GUI View Classes (public/js/views/*.js — Owned 1-to-1 by PackWiseGUI)</text>
+
+    <!-- 2-column grid of crisp sub-cards inside -->
+    <rect x="16" y="46" width="366" height="96" rx="4" fill="#faf5ff" stroke="#c4b5fd"/>
+    <text x="199" y="64" class="cls-name">TripForm &amp; AddItemForm</text>
+    <text x="24" y="82" class="m">TripForm: -destinationSelect, -seasonSelect,</text>
+    <text x="24" y="96" class="m">  -purposeSelect, -durationInput, -airlineSelect</text>
+    <text x="24" y="112" class="m">AddItemForm: -typeSelect, -nameInput, -weightInput,</text>
+    <text x="24" y="126" class="m">  -volumeInput, -liquidField, -batteryField (dynamic)</text>
+
+    <rect x="400" y="46" width="366" height="96" rx="4" fill="#faf5ff" stroke="#c4b5fd"/>
+    <text x="583" y="64" class="cls-name">UnpackedListView &amp; BagColumnView</text>
+    <text x="408" y="82" class="m">UnpackedListView: -countLabel, -searchInput,</text></text>
+    <text x="408" y="96" class="m">  -dropZone, -itemCards | +render(trip, findings)</text>
+    <text x="408" y="112" class="m">BagColumnView: +create(bag, findings) -&gt; volume/wt</text>
+    <text x="408" y="126" class="m">  meters, SVG bag fill, "Risk of Overflow!" badge</text>
+
+    <rect x="16" y="156" width="366" height="96" rx="4" fill="#faf5ff" stroke="#c4b5fd"/>
+    <text x="199" y="174" class="cls-name">ItemCardView &amp; DragDropController</text>
+    <text x="24" y="192" class="m">ItemCardView: +create(item, containerId, findings)</text>
+    <text x="24" y="206" class="m">  renders tags (RECOMMENDED, LIQUID, Li-ion, etc.)</text>
+    <text x="24" y="222" class="m">DragDropController: +makeDraggable(), +makeDropZone(),</text>
+    <text x="24" y="236" class="m">  -showPreview() live drop-forecast before drop</text>
+
+    <rect x="400" y="156" width="366" height="96" rx="4" fill="#faf5ff" stroke="#c4b5fd"/>
+    <text x="583" y="174" class="cls-name">TripSummaryView &amp; Toast</text>
+    <text x="408" y="192" class="m">TripSummaryView: -factsBox, -totalsBadge,</text>
+    <text x="408" y="206" class="m">  -overAllowanceBanner (always-on extra bag warning)</text>
+    <text x="408" y="224" class="m">Toast: -element, -timer | +show(errorMessage)</text>
+
+    <rect x="16" y="266" width="750" height="106" rx="4" fill="#faf5ff" stroke="#c4b5fd"/>
+    <text x="391" y="284" class="cls-name">CompliancePanel, AdvicePanel &amp; ReadinessPanel</text>
+    <text x="24" y="304" class="m">CompliancePanel: -summaryPills, -findingsList  |  renders active violations &amp; warnings sorted by severity</text>
+    <text x="24" y="322" class="m">AdvicePanel:     -advisoryBox, -tipsList       |  renders recommended bag type/traits &amp; seasonal/travel tips</text>
+    <text x="24" y="340" class="m">ReadinessPanel:  -panel                        |  +show(ReadinessReport) -&gt; "Ready to Go!" vs "Not Ready Yet"</text>
+    <text x="24" y="358" class="m">All view objects emit user gestures up to PackWiseGUI via callbacks; only PackWiseGUI invokes ApiClient.</text>
+  </g>
+
+  <!-- ================= WEB SERVER PACKAGE ================= -->
+  <g transform="translate(880,106)">
+    <rect width="260" height="92" rx="6" fill="#ffffff" stroke="#a21caf" stroke-width="1.6"/>
+    <line x1="0" y1="26" x2="260" y2="26" stroke="#a21caf"/>
+    <text x="130" y="18" class="cls-name">Main (Entry Point)</text>
+    <text x="10" y="44" class="m" text-decoration="underline">+PORT: int = 8080</text>
+    <text x="10" y="60" class="m"><tspan text-decoration="underline">+main(args: String[])</tspan>: creates</text>
+    <text x="10" y="74" class="m">  new PackWiseApplication(...)</text>
+  </g>
+
+  <g transform="translate(1160,106)">
+    <rect width="280" height="128" rx="6" fill="#ffffff" stroke="#a21caf" stroke-width="1.8"/>
+    <line x1="0" y1="32" x2="280" y2="32" stroke="#a21caf"/>
+    <text x="140" y="13" class="stereo">&#171;Composition Root Object&#187;</text>
+    <text x="140" y="27" class="cls-name">PackWiseApplication</text>
+    <text x="10" y="50" class="m">-port: int  |  -dataFile: Path</text>
+    <text x="10" y="64" class="m">-controller: ApiController  |  -server: Javalin</text>
+    <text x="10" y="84" class="m">+build(): ApiController (constructor DI)</text>
+    <text x="10" y="98" class="m">+start() / +stop() / +getController()</text>
+    <text x="10" y="114" class="m">-openSavedOrDefaultTrip(...)</text>
+  </g>
+
+  <g transform="translate(880,264)">
+    <rect width="560" height="174" rx="6" fill="#ffffff" stroke="#a21caf" stroke-width="1.8"/>
+    <line x1="0" y1="34" x2="560" y2="34" stroke="#a21caf"/>
+    <line x1="0" y1="84" x2="560" y2="84" stroke="#a21caf"/>
+    <text x="280" y="14" class="stereo">&#171;Control / HTTP Controller&#187;</text>
+    <text x="280" y="28" class="cls-name">ApiController</text>
+    <text x="12" y="52" class="m">-session: TripSession  |  -presenter: ResponsePresenter  |  -readinessChecker: ReadinessChecker</text>
+    <text x="12" y="68" class="m">+registerRoutes(app: Javalin): maps REST JSON endpoints &amp; 400/409 exception handlers</text>
+    <text x="12" y="102" class="m">+getCatalog(): CatalogResponse           |  +getState(): StateResponse</text>
+    <text x="12" y="118" class="m">+checkReadiness(): ReadinessReport       |  +undo(): StateResponse</text>
+    <text x="12" y="134" class="m">+createTrip(CreateTripRequest)           |  +addItem(AddItemRequest)</text>
+    <text x="12" y="150" class="m">+updateItem(id, UpdateItemRequest)       |  +deleteItem(id) / +moveItem(id, MoveItemRequest)</text>
+    <text x="12" y="166" class="m">+addLuggage(AddLuggageRequest)           |  +removeLuggage(luggageId)</text>
+  </g>
+
+  <g transform="translate(880,466)">
+    <rect width="560" height="118" rx="6" fill="#ffffff" stroke="#a21caf" stroke-width="1.6"/>
+    <line x1="0" y1="32" x2="560" y2="32" stroke="#a21caf"/>
+    <text x="280" y="13" class="stereo">&#171;Single-Responsibility Read-Model Assembler&#187;</text>
+    <text x="280" y="27" class="cls-name">ResponsePresenter</text>
+    <text x="12" y="50" class="m">-session: TripSession  |  -catalog: CatalogRepository  |  -findingProviders: List&lt;FindingProvider&gt;</text>
+    <text x="12" y="64" class="m">-luggageAdvice: LuggageAdviceProvider  |  -tipProvider: TipProvider</text>
+    <text x="12" y="86" class="m">+presentState(): StateResponse   |   +presentCatalog(): CatalogResponse</text>
+    <text x="12" y="102" class="m">Depends strictly on narrow provider interfaces (DIP &amp; ISP), never concrete observers.</text>
+  </g>
+
+  <g transform="translate(880,612)">
+    <rect width="560" height="208" rx="6" fill="#ffffff" stroke="#a21caf" stroke-width="1.5" stroke-dasharray="6,3"/>
+    <text x="280" y="20" class="stereo">&#171;package com.packwise.web.dto — Immutable Java Record Request &amp; Response DTOs&#187;</text>
+    <text x="14" y="46" class="m">Requests:  CreateTripRequest, AddItemRequest, UpdateItemRequest, MoveItemRequest &amp; AddLuggage</text>
+    <text x="14" y="64" class="m">           EnumParser: validates &amp; parses Season, TripPurpose, and ItemTag strings cleanly</text>
+    <text x="14" y="92" class="m">Responses: StateResponse(TripView, List&lt;ComplianceFinding&gt;, AdvisoryView)</text>
+    <text x="14" y="110" class="m">           TripView(destination, season, purpose, days, airlinePolicy, aboveAllowedAmount,</text>
+    <text x="14" y="126" class="m">                    maxLuggage, canUndo, plannedVolumeL, plannedWeightKg, unpackedItems, bags)</text>
+    <text x="14" y="144" class="m">           LuggageView, AdvisoryView, CatalogResponse, ErrorResponse(error)</text>
+    <text x="14" y="174" class="m">Clean Boundary Separation: Domain entities (Trip, Luggage) are projected into immutable</text>
+    <text x="14" y="190" class="m">read-only Views before JSON serialization.</text>
+  </g>
+
+  <!-- Connectors -->
+  <g stroke="#334155" stroke-width="1.6" fill="none">
+    <line x1="418" y1="204" x2="448" y2="204" marker-end="url(#assoc)"/>
+    <line x1="418" y1="350" x2="448" y2="350" marker-start="url(#compose)"/>
+    <line x1="228" y1="396" x2="228" y2="430" marker-start="url(#compose)"/>
+    <path d="M 820 204 L 850 204 L 850 320 L 880 320" stroke-dasharray="6,4" marker-end="url(#assoc)"/>
+    <line x1="1140" y1="152" x2="1160" y2="152" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <line x1="1300" y1="234" x2="1300" y2="264" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <line x1="1160" y1="438" x2="1160" y2="466" marker-end="url(#assoc)"/>
+    <line x1="1160" y1="584" x2="1160" y2="612" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+  </g>
+</svg>

@@ -1,6 +1,19 @@
 # PackWise — Class Diagrams
 
-![PackWise Architectural Class Diagram|616](images/class-diagram.svg)
+## Cohesive Layer Class Diagrams (Full-Bleed Landscape Views)
+
+1. **Class Diagram 1 — Unified Architectural Overview (`all` packages)**
+   ![Class Diagram 1 — Architectural Overview](images/class-diagram.svg)
+2. **Class Diagram 2 — Domain Entities & Compliance Policy Layer (`model` + `policy`)**
+   ![Class Diagram 2 — Domain & Policy Layer](images/cd-layer-2-domain-policy.svg)
+3. **Class Diagram 3 — Application Service, Observers, Strategy & Persistence Layer (`service` + `persistence`)**
+   ![Class Diagram 3 — Service & Persistence Layer](images/cd-layer-3-service-persistence.svg)
+4. **Class Diagram 4 — Browser GUI Boundary & Web Controller Layer (`gui` + `web`)**
+   ![Class Diagram 4 — Browser GUI & Web Layer](images/cd-layer-4-boundary-web.svg)
+
+---
+
+## Detailed Mermaid Package Reference (`CD-0` through `CD-12`)
 
 | View  | Package     | Contents                                                                |
 | ----- | ----------- | ----------------------------------------------------------------------- |

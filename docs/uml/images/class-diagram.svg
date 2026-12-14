@@ -25,8 +25,8 @@
   </defs>
 
   <rect width="1540" height="1020" fill="#ffffff" rx="10"/>
-  <text x="770" y="32" text-anchor="middle" class="title">PackWise — Full Architectural UML Class Diagram (CD-0 + Core Hierarchies)</text>
-  <text x="770" y="50" text-anchor="middle" class="sub">Covers all 6 packages: gui, web, service, model, policy, and persistence (see class-diagram.md CD-1..CD-12 for full signatures)</text>
+  <text x="770" y="32" text-anchor="middle" class="title">Class Diagram 1 — Unified Architectural Overview (Boundary, Control &amp; Entity Layers)</text>
+  <text x="770" y="50" text-anchor="middle" class="sub">Covers all 6 packages: gui &amp; persistence (Boundary), web &amp; service (Control), and model &amp; policy (Entity)</text>
 
   <!-- ================= PACKAGE CONTAINERS ================= -->
   <!-- 1. GUI + WEB (Left Column Top) -->
@@ -96,7 +96,7 @@
     <rect width="188" height="46" rx="5" fill="#ffffff" stroke="#5b21b6" stroke-width="1.3"/>
     <line x1="0" y1="22" x2="188" y2="22" stroke="#5b21b6"/>
     <text x="94" y="15" class="cls-name">Main</text>
-    <text x="8" y="37" class="member">+main(args)$ -&gt; new App().start()</text>
+    <text x="8" y="37" class="member" text-decoration="underline">+main(args) -&gt; new App().start()</text>
   </g>
 
   <g transform="translate(244,276)">
@@ -143,15 +143,15 @@
     <text x="85" y="13" class="stereo">&#171;Caretaker&#187;</text>
     <text x="85" y="26" class="cls-name">TripHistory</text>
     <text x="8" y="47" class="member">+save(TripMemento)</text>
-    <text x="8" y="59" class="member">+popLast(): Optional</text>
+    <text x="8" y="59" class="member">+undo(): Optional</text>
   </g>
 
   <g transform="translate(274,628)">
     <rect width="170" height="68" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
     <line x1="0" y1="24" x2="170" y2="24" stroke="#0284c7"/>
     <text x="85" y="16" class="cls-name">ReadinessChecker</text>
-    <text x="8" y="40" class="member">-providers: FindingProvider[]</text>
-    <text x="8" y="54" class="member">+evaluate(): ReadinessReport</text>
+    <text x="8" y="40" class="member">-findingProviders: List</text>
+    <text x="8" y="54" class="member">+evaluate(Trip): Report</text>
   </g>
 
   <g transform="translate(36,722)">
@@ -203,7 +203,7 @@
     <line x1="0" y1="26" x2="270" y2="26" stroke="#334155"/>
     <line x1="0" y1="106" x2="270" y2="106" stroke="#334155"/>
     <text x="135" y="17" class="cls-name">Trip (Aggregate Root &amp; Originator)</text>
-    <text x="8" y="40" class="member">+MAX_LUGGAGE: int = 5</text>
+    <text x="8" y="40" class="member" text-decoration="underline">+MAX_LUGGAGE: int = 5</text>
     <text x="8" y="52" class="member">-destination: Destination</text>
     <text x="8" y="64" class="member">-season: Season / -purpose: TripPurpose</text>
     <text x="8" y="76" class="member">-durationDays: int</text>
@@ -245,8 +245,8 @@
     <text x="8" y="60" class="member">-dimensions: Dimensions</text>
     <text x="8" y="72" class="member">-maxCapacityL, emptyWeightKg: double</text>
     <text x="8" y="84" class="member">-items: List&lt;PackableItem&gt;</text>
-    <text x="8" y="110" class="member">+getCategory()* / +isCabinBag()*</text>
-    <text x="8" y="122" class="member">+getAllowance(AirlinePolicy)*</text>
+    <text x="8" y="110" class="member" font-style="italic">+getCategory() / +isCabinBag()</text>
+    <text x="8" y="122" class="member" font-style="italic">+getAllowance(AirlinePolicy)</text>
     <text x="8" y="134" class="member">+isOverflowing() / +getCapacityStatus()</text>
     <text x="8" y="146" class="member">+copy(): Luggage</text>
   </g>
@@ -263,8 +263,8 @@
     <rect width="202" height="72" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
     <line x1="0" y1="24" x2="202" y2="24" stroke="#334155"/>
     <text x="101" y="16" class="cls-name">LuggageFactory</text>
-    <text x="8" y="39" class="member">+create(category, number)$</text>
-    <text x="8" y="55" class="member">+restore(category, id)$</text>
+    <text x="8" y="39" class="member" text-decoration="underline">+create(category, number)</text>
+    <text x="8" y="55" class="member" text-decoration="underline">+restore(category, id)</text>
   </g>
 
   <g transform="translate(500,524)">
@@ -349,10 +349,10 @@
     <line x1="0" y1="34" x2="248" y2="34" stroke="#b45309"/>
     <text x="124" y="13" class="stereo">&#171;abstract / Flyweight&#187;</text>
     <text x="124" y="27" class="cls-abs">AirlinePolicy</text>
-    <text x="8" y="50" class="member">+getTierCode()* / +getTierName()*</text>
-    <text x="8" y="64" class="member">+getPersonalItemAllowance()*</text>
-    <text x="8" y="78" class="member">+getCarryOnAllowance()*</text>
-    <text x="8" y="92" class="member">+getCheckedBagAllowance()*</text>
+    <text x="8" y="50" class="member" font-style="italic">+getTierCode() / +getTierName()</text>
+    <text x="8" y="64" class="member" font-style="italic">+getPersonalItemAllowance()</text>
+    <text x="8" y="78" class="member" font-style="italic">+getCarryOnAllowance()</text>
+    <text x="8" y="92" class="member" font-style="italic">+getCheckedBagAllowance()</text>
     <text x="8" y="106" class="member">+getAllowances(): BaggageAllowance[]</text>
   </g>
 
@@ -428,8 +428,8 @@
     <text x="12" y="58" class="member">-category: String</text>
     <text x="12" y="72" class="member">-bagId, itemId: String</text>
     <text x="12" y="86" class="member">-message: String</text>
-    <text x="12" y="100" class="member">-blocksDeparture: boolean</text>
-    <text x="12" y="122" class="member">+blocksDeparture(): boolean (used by ReadinessChecker via OCP)</text>
+    <text x="12" y="100" class="member">-departureBlocker: boolean</text>
+    <text x="12" y="122" class="member">+isDepartureBlocker(): boolean (used by ReadinessChecker via OCP)</text>
   </g>
 
   <!-- ================= 5. PERSISTENCE CLASSES ================= -->
@@ -456,7 +456,7 @@
     <line x1="0" y1="24" x2="452" y2="24" stroke="#15803d"/>
     <text x="226" y="16" class="cls-name">Persistence Snapshots (JSON DTOs)</text>
     <text x="12" y="42" class="member">TripSnapshot *-- LuggageSnapshot *-- ItemSnapshot</text>
-    <text x="12" y="58" class="member">+from(Trip): TripSnapshot | +toTrip(CatalogRepository, ...): Trip</text>
+    <text x="12" y="58" class="member"><tspan text-decoration="underline">+from(Trip): TripSnapshot</tspan> | +toTrip(CatalogRepository, ...): Trip</text>
   </g>
 
   <!-- ================= KEY CONNECTORS ================= -->

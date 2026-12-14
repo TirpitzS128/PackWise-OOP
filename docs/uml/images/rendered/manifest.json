@@ -6,7 +6,7 @@
     },
     {
       "id": "sd-02",
-      "heading": "SD-02 Add Item (UC-02)"
+      "heading": "SD-02 Add Custom Item (UC-02)"
     },
     {
       "id": "sd-03",
@@ -18,97 +18,41 @@
     },
     {
       "id": "sd-05",
-      "heading": "SD-05 Move Item (UC-05)"
+      "heading": "SD-05 Move / Pack Item (UC-05)"
     },
     {
       "id": "sd-06",
-      "heading": "SD-06 View Compliance & Tips (UC-06)"
+      "heading": "SD-06 Add Extra Luggage (UC-06)"
     },
     {
       "id": "sd-07",
-      "heading": "SD-07 Add Extra Luggage (UC-07)"
+      "heading": "SD-07 Remove Luggage (UC-07)"
     },
     {
       "id": "sd-08",
-      "heading": "SD-08 Remove Luggage (UC-08)"
-    },
-    {
-      "id": "sd-09",
-      "heading": "SD-09 Check Departure Readiness (UC-09)"
-    },
-    {
-      "id": "sd-10",
-      "heading": "SD-10 Undo Last Change (UC-10)"
-    },
-    {
-      "id": "sd-11",
-      "heading": "SD-11 Resume Saved Trip (UC-11)"
-    },
-    {
-      "id": "sd-12",
-      "heading": "SD-12 Re-evaluate Trip (UC-12, Observer)"
-    },
-    {
-      "id": "sd-13",
-      "heading": "SD-13 Generate Starter List (UC-13, Strategy)"
-    },
-    {
-      "id": "sd-14",
-      "heading": "SD-14 Search To-Pack List (UC-14)"
+      "heading": "SD-08 Check Departure Readiness (UC-08)"
     }
   ],
-  "cdItems": [
+  "cdLayers": [
     {
-      "id": "cd-00",
-      "heading": "CD-0 Overview (packages and key classes)"
+      "id": "class-diagram",
+      "heading": "CD-1 — Unified Architectural Class Diagram Overview (All 6 Packages)",
+      "caption": "Figure 2: Unified Architectural Class Diagram showing package boundaries, SOLID interfaces, and core cross-layer relationships."
     },
     {
-      "id": "cd-01",
-      "heading": "CD-1 Model: trip and luggage"
+      "id": "cd-layer-2-domain-policy",
+      "heading": "CD-2 — Domain Entities & Compliance Policy Layer (model + policy)",
+      "caption": "Figure 3: Complete Domain & Compliance Policy Class Diagram — Trip, TripMemento, Luggage & PackableItem hierarchies, Flyweight AirlinePolicy tiers, and ComplianceRule implementations."
     },
     {
-      "id": "cd-02",
-      "heading": "CD-2 Model: items and item factory"
+      "id": "cd-layer-3-service-persistence",
+      "heading": "CD-3 — Application Service, Observers, Strategy & Persistence Layer (service + persistence)",
+      "caption": "Figure 4: Complete Service & Persistence Class Diagram — TripSession Facade, TripHistory Caretaker, segregated Observer interfaces, Template-Method PackingStrategies, and atomic JSON persistence."
     },
     {
-      "id": "cd-03",
-      "heading": "CD-3 Policy: airline tiers"
-    },
-    {
-      "id": "cd-04",
-      "heading": "CD-4 Policy: compliance rules"
-    },
-    {
-      "id": "cd-05",
-      "heading": "CD-5 Service: session, undo and readiness"
-    },
-    {
-      "id": "cd-06",
-      "heading": "CD-6 Service: observers"
-    },
-    {
-      "id": "cd-07",
-      "heading": "CD-7 Service: packing strategies and catalog"
-    },
-    {
-      "id": "cd-08",
-      "heading": "CD-8 Persistence"
-    },
-    {
-      "id": "cd-09",
-      "heading": "CD-9 Web: server classes"
-    },
-    {
-      "id": "cd-10",
-      "heading": "CD-10 Web: request and response objects"
-    },
-    {
-      "id": "cd-11",
-      "heading": "CD-11 GUI: page object, server access and helpers"
-    },
-    {
-      "id": "cd-12",
-      "heading": "CD-12 GUI: view objects"
+      "id": "cd-layer-4-boundary-web",
+      "heading": "CD-4 — Browser GUI Boundary & Web Controller Layer (gui + web)",
+      "caption": "Figure 5: Complete Frontend & Web Boundary Class Diagram — PackWiseGUI, its 11 composed view classes, ApiClient, Javalin ApiController, ResponsePresenter, and immutable record DTOs."
     }
   ]
 }
