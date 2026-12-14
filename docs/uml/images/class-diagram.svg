@@ -1,382 +1,788 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 940" font-family="Segoe UI, -apple-system, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2527 812" font-family="Segoe UI, -apple-system, Arial, sans-serif">
   <defs>
-    <marker id="inherit" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="10" markerHeight="10" orient="auto">
-      <path d="M 1 1 L 13 7 L 1 13 Z" fill="#ffffff" stroke="#334155" stroke-width="1.7"/>
+    <marker id="inherit" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="9.5" markerHeight="9.5" orient="auto">
+      <path d="M 1 1 L 13 7 L 1 13 Z" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
     </marker>
-    <marker id="compose" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="11" markerHeight="7" orient="auto">
-      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#334155"/>
+    <marker id="compose" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="10.5" markerHeight="6.8" orient="auto">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#0f172a"/>
     </marker>
-    <marker id="aggregate" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="11" markerHeight="7" orient="auto">
-      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+    <marker id="aggregate" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="10.5" markerHeight="6.8" orient="auto">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
     </marker>
-    <marker id="assoc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#334155" stroke-width="1.6"/>
+    <marker id="assoc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.5"/>
     </marker>
     <style>
-      .title { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .sub { font-size: 13px; fill: #64748b; }
-      .pkg { font-size: 13px; font-weight: 700; fill: #1e293b; }
-      .cls { font-size: 12.2px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
-      .abs { font-size: 12.2px; font-weight: 700; font-style: italic; fill: #0f172a; text-anchor: middle; }
-      .st { font-size: 10px; font-style: italic; fill: #475569; text-anchor: middle; }
-      .mult { font-size: 10px; fill: #334155; font-family: Consolas, Menlo, monospace; }
+      .title { font-size: 25px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 14px; fill: #64748b; }
+      .pkg { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .cls-name { font-size: 11.2px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .cls-abs { font-size: 11.2px; font-weight: 700; font-style: italic; fill: #0f172a; text-anchor: middle; }
+      .stereo { font-size: 9.5px; font-style: italic; fill: #475569; text-anchor: middle; }
     </style>
   </defs>
 
-  <rect width="1560" height="940" fill="#ffffff" rx="10"/>
-  <text x="780" y="32" text-anchor="middle" class="title">PackWise — Architectural UML Class Diagram Overview (All 6 Packages)</text>
-  <text x="780" y="51" text-anchor="middle" class="sub">Boundary (gui, persistence), Control (web, service), and Entity / Policy (model, policy) Relationships — Full Member Signatures Follow in Layer &amp; CD-1..CD-12 Diagrams</text>
+  <rect width="2527" height="812" fill="#ffffff" rx="10"/>
+  <text x="1263.5" y="34" text-anchor="middle" class="title">PackWise — Unified Architectural UML Class Diagram Overview (All 6 Packages)</text>
+  <text x="1263.5" y="55" text-anchor="middle" class="sub">Every Class, Interface, Record &amp; Enumeration Across Boundary (gui, persistence), Control (web, service) &amp; Entity (model, policy) Layers With Standard UML Relationships</text>
 
-  <!-- 1. GUI -->
-  <rect x="20" y="68" width="450" height="230" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.6"/>
-  <text x="36" y="90" class="pkg">gui (Browser Boundary Objects)</text>
-
-  <g transform="translate(36,108)">
-    <rect width="180" height="52" rx="5" fill="#ffffff" stroke="#6d28d9" stroke-width="1.7"/>
-    <line x1="0" y1="30" x2="180" y2="30" stroke="#6d28d9"/><line x1="0" y1="41" x2="180" y2="41" stroke="#6d28d9"/>
-    <text x="90" y="21" class="cls">PackWiseGUI</text>
+  <rect x="24" y="88" width="391" height="700" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.8"/>
+  <text x="40" y="106" class="pkg">gui (Browser Boundary)</text>
+  <rect x="441" y="88" width="407" height="700" rx="10" fill="#fdf4ff" stroke="#e879f9" stroke-width="1.8"/>
+  <text x="457" y="106" class="pkg">com.packwise.web &amp; web.dto</text>
+  <rect x="874" y="88" width="482" height="700" rx="10" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="890" y="106" class="pkg">com.packwise.service</text>
+  <rect x="1382" y="88" width="384" height="700" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="1398" y="106" class="pkg">com.packwise.model</text>
+  <rect x="1792" y="88" width="476" height="700" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="1.8"/>
+  <text x="1808" y="106" class="pkg">com.packwise.policy</text>
+  <rect x="2294" y="88" width="209" height="700" rx="10" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.8"/>
+  <text x="2310" y="106" class="pkg">com.packwise.persistence</text>
+  <g fill="none" stroke-width="1.45">
+    <path d="M 1540.0 142.5 L 1545.4 142.5 L 1545.4 197.1 L 1570.0 197.1" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 1540.0 143.5 L 1548.6 143.5 L 1548.6 474.5 L 1540.0 474.5" stroke="#0f172a" marker-start="url(#aggregate)"/>
+    <path d="M 1540.0 144.5 L 1551.8 144.5 L 1551.8 197.5 L 1540.0 197.5" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 1540.0 145.5 L 1555.0 145.5 L 1555.0 111.0 L 2049.0 111.0 L 2049.0 197.1 L 2064.0 197.1" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 1540.0 146.5 L 1558.2 146.5 L 1558.2 143.5 L 1570.0 143.5" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 1738.0 146.5 L 1759.4 146.5 L 1759.4 199.3 L 1738.0 199.3" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 1570.0 149.5 L 1564.6 149.5 L 1564.6 475.6 L 1540.0 475.6" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 1540.0 147.5 L 1545.4 147.5 L 1545.4 313.2 L 1570.0 313.2" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 1540.0 253.0 L 1548.6 253.0 L 1548.6 201.6 L 1570.0 201.6" stroke="#1e3a8a" marker-end="url(#inherit)"/>
+    <path d="M 1738.0 261.0 L 1749.8 261.0 L 1749.8 203.8 L 1738.0 203.8" stroke="#1e3a8a" marker-end="url(#inherit)"/>
+    <path d="M 1540.0 307.0 L 1555.0 307.0 L 1555.0 206.0 L 1570.0 206.0" stroke="#1e3a8a" marker-end="url(#inherit)"/>
+    <path d="M 1570.0 208.2 L 1558.2 208.2 L 1558.2 361.0 L 1540.0 361.0" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 1570.0 210.4 L 1561.4 210.4 L 1561.4 476.7 L 1540.0 476.7" stroke="#0f172a" marker-start="url(#aggregate)"/>
+    <path d="M 1570.0 315.6 L 1564.6 315.6 L 1564.6 259.0 L 1540.0 259.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 1738.0 318.0 L 1743.4 318.0 L 1743.4 267.0 L 1738.0 267.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 1570.0 320.4 L 1548.6 320.4 L 1548.6 313.0 L 1540.0 313.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 1570.0 493.0 L 1551.8 493.0 L 1551.8 477.8 L 1540.0 477.8" stroke="#1e3a8a" marker-end="url(#inherit)"/>
+    <path d="M 1540.0 531.0 L 1555.0 531.0 L 1555.0 478.9 L 1540.0 478.9" stroke="#1e3a8a" marker-end="url(#inherit)"/>
+    <path d="M 1540.0 480.0 L 1558.2 480.0 L 1558.2 554.0 L 1570.0 554.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 1570.0 607.5 L 1561.4 607.5 L 1561.4 584.0 L 1540.0 584.0" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 1570.0 610.5 L 1564.6 610.5 L 1564.6 481.1 L 1540.0 481.1" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 1738.0 613.5 L 1743.4 613.5 L 1743.4 499.0 L 1738.0 499.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 1570.0 616.5 L 1548.6 616.5 L 1548.6 537.0 L 1540.0 537.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 1540.0 646.0 L 1551.8 646.0 L 1551.8 588.0 L 1540.0 588.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 2064.0 145.0 L 2049.0 145.0 L 2049.0 144.5 L 2034.0 144.5" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 2240.0 151.0 L 2258.2 151.0 L 2258.2 199.3 L 2240.0 199.3" stroke="#0f172a" marker-start="url(#aggregate)"/>
+    <path d="M 2034.0 207.0 L 2055.4 207.0 L 2055.4 201.6 L 2064.0 201.6" stroke="#1e3a8a" marker-end="url(#inherit)"/>
+    <path d="M 2034.0 261.0 L 2058.6 261.0 L 2058.6 203.8 L 2064.0 203.8" stroke="#1e3a8a" marker-end="url(#inherit)"/>
+    <path d="M 2240.0 261.0 L 2245.4 261.0 L 2245.4 206.0 L 2240.0 206.0" stroke="#1e3a8a" marker-end="url(#inherit)"/>
+    <path d="M 2034.0 315.0 L 2042.6 315.0 L 2042.6 208.2 L 2064.0 208.2" stroke="#1e3a8a" marker-end="url(#inherit)"/>
+    <path d="M 2240.0 210.4 L 2251.8 210.4 L 2251.8 313.0 L 2240.0 313.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 2034.0 213.0 L 2049.0 213.0 L 2049.0 315.0 L 2064.0 315.0" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 2034.0 267.0 L 2052.2 267.0 L 2052.2 317.0 L 2064.0 317.0" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 2240.0 267.0 L 2261.4 267.0 L 2261.4 319.0 L 2240.0 319.0" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 2034.0 321.0 L 2058.6 321.0 L 2058.6 321.0 L 2064.0 321.0" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 2064.0 323.0 L 2039.4 323.0 L 2039.4 126.0 L 1545.4 126.0 L 1545.4 367.0 L 1540.0 367.0" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 2064.0 372.0 L 2042.6 372.0 L 2042.6 367.4 L 2034.0 367.4" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 2064.0 426.0 L 2045.8 426.0 L 2045.8 370.3 L 2034.0 370.3" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 2034.0 434.0 L 2049.0 434.0 L 2049.0 373.1 L 2034.0 373.1" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 2064.0 480.0 L 2052.2 480.0 L 2052.2 376.0 L 2034.0 376.0" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 1820.0 378.9 L 1811.4 378.9 L 1811.4 114.0 L 1561.4 114.0 L 1561.4 148.5 L 1540.0 148.5" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 2034.0 381.7 L 2058.6 381.7 L 2058.6 483.2 L 2034.0 483.2" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 2034.0 485.6 L 2039.4 485.6 L 2039.4 538.0 L 2064.0 538.0" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 1100.0 142.6 L 1108.6 142.6 L 1108.6 662.5 L 1130.0 662.5" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 1100.0 143.8 L 1111.8 143.8 L 1111.8 126.0 L 1801.8 126.0 L 1801.8 149.5 L 1820.0 149.5" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 1100.0 145.0 L 1115.0 145.0 L 1115.0 487.0 L 1100.0 487.0" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 1100.0 146.2 L 1118.2 146.2 L 1118.2 105.0 L 1398.2 105.0 L 1398.2 592.0 L 1410.0 592.0" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 1100.0 147.4 L 1121.4 147.4 L 1121.4 145.0 L 1130.0 145.0" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 1100.0 148.6 L 1124.6 148.6 L 1124.6 251.4 L 1100.0 251.4" stroke="#0f172a" marker-start="url(#aggregate)"/>
+    <path d="M 1100.0 149.8 L 1105.4 149.8 L 1105.4 114.0 L 1385.4 114.0 L 1385.4 149.5 L 1410.0 149.5" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 1328.0 151.0 L 1336.6 151.0 L 1336.6 117.0 L 1548.6 117.0 L 1548.6 152.5 L 1570.0 152.5" stroke="#0f172a" marker-start="url(#aggregate)"/>
+    <path d="M 1100.0 197.2 L 1111.8 197.2 L 1111.8 260.5 L 1130.0 260.5" stroke="#0f172a" marker-start="url(#aggregate)"/>
+    <path d="M 1100.0 199.6 L 1115.0 199.6 L 1115.0 123.0 L 1395.0 123.0 L 1395.0 150.5 L 1410.0 150.5" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 1100.0 202.0 L 1118.2 202.0 L 1118.2 201.0 L 1130.0 201.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 1100.0 376.0 L 1121.4 376.0 L 1121.4 254.3 L 1100.0 254.3" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 1130.0 383.5 L 1124.6 383.5 L 1124.6 257.1 L 1100.0 257.1" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 1100.0 431.0 L 1105.4 431.0 L 1105.4 260.0 L 1100.0 260.0" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 1130.0 439.0 L 1108.6 439.0 L 1108.6 262.9 L 1100.0 262.9" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 1100.0 380.0 L 1111.8 380.0 L 1111.8 265.5 L 1130.0 265.5" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 1328.0 386.5 L 1343.0 386.5 L 1343.0 270.5 L 1328.0 270.5" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 1100.0 437.0 L 1118.2 437.0 L 1118.2 315.3 L 1100.0 315.3" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 1328.0 445.0 L 1349.4 445.0 L 1349.4 323.3 L 1328.0 323.3" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 1100.0 265.7 L 1124.6 265.7 L 1124.6 126.0 L 1404.6 126.0 L 1404.6 151.5 L 1410.0 151.5" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 1328.0 389.5 L 1333.4 389.5 L 1333.4 102.0 L 1795.4 102.0 L 1795.4 384.6 L 1820.0 384.6" stroke="#0f172a" marker-start="url(#aggregate)"/>
+    <path d="M 1100.0 384.0 L 1108.6 384.0 L 1108.6 105.0 L 1798.6 105.0 L 1798.6 488.0 L 1820.0 488.0" stroke="#0f172a" marker-start="url(#aggregate)"/>
+    <path d="M 1328.0 392.5 L 1339.8 392.5 L 1339.8 756.0 L 1801.8 756.0 L 1801.8 490.4 L 1820.0 490.4" stroke="#0f172a" marker-start="url(#aggregate)"/>
+    <path d="M 1130.0 493.0 L 1115.0 493.0 L 1115.0 497.0 L 1100.0 497.0" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 1130.0 499.0 L 1118.2 499.0 L 1118.2 549.0 L 1100.0 549.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 1130.0 545.4 L 1121.4 545.4 L 1121.4 559.0 L 1100.0 559.0" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 1100.0 612.0 L 1124.6 612.0 L 1124.6 548.3 L 1130.0 548.3" stroke="#1e3a8a" marker-end="url(#inherit)"/>
+    <path d="M 1328.0 612.0 L 1333.4 612.0 L 1333.4 551.1 L 1328.0 551.1" stroke="#1e3a8a" marker-end="url(#inherit)"/>
+    <path d="M 1100.0 666.0 L 1108.6 666.0 L 1108.6 554.0 L 1130.0 554.0" stroke="#1e3a8a" marker-end="url(#inherit)"/>
+    <path d="M 1328.0 556.9 L 1339.8 556.9 L 1339.8 750.0 L 1391.8 750.0 L 1391.8 650.0 L 1410.0 650.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 1328.0 559.7 L 1343.0 559.7 L 1343.0 753.0 L 1395.0 753.0 L 1395.0 596.0 L 1410.0 596.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 1328.0 562.6 L 1346.2 562.6 L 1346.2 756.0 L 1398.2 756.0 L 1398.2 482.2 L 1410.0 482.2" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 1100.0 716.0 L 1121.4 716.0 L 1121.4 667.5 L 1130.0 667.5" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 1100.0 720.0 L 1124.6 720.0 L 1124.6 762.0 L 1404.6 762.0 L 1404.6 200.5 L 1410.0 200.5" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 1100.0 724.0 L 1105.4 724.0 L 1105.4 765.0 L 1385.4 765.0 L 1385.4 654.0 L 1410.0 654.0" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 2475.0 210.0 L 2483.6 210.0 L 2483.6 145.3 L 2475.0 145.3" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 2322.0 260.0 L 2303.8 260.0 L 2303.8 123.0 L 1111.8 123.0 L 1111.8 268.6 L 1100.0 268.6" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 2475.0 264.0 L 2490.0 264.0 L 2490.0 152.0 L 2475.0 152.0" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 2475.0 268.0 L 2493.2 268.0 L 2493.2 313.4 L 2475.0 313.4" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 2475.0 158.7 L 2496.4 158.7 L 2496.4 316.3 L 2475.0 316.3" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 2475.0 319.1 L 2499.6 319.1 L 2499.6 438.5 L 2475.0 438.5" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 2475.0 322.0 L 2480.4 322.0 L 2480.4 376.5 L 2475.0 376.5" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 2475.0 381.5 L 2483.6 381.5 L 2483.6 443.5 L 2475.0 443.5" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 2322.0 324.9 L 2303.8 324.9 L 2303.8 117.0 L 1551.8 117.0 L 1551.8 152.5 L 1540.0 152.5" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 2322.0 327.7 L 2307.0 327.7 L 2307.0 768.0 L 1343.0 768.0 L 1343.0 672.5 L 1328.0 672.5" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 2322.0 330.6 L 2310.2 330.6 L 2310.2 123.0 L 2052.2 123.0 L 2052.2 154.5 L 2034.0 154.5" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 2322.0 386.5 L 2313.4 386.5 L 2313.4 126.0 L 1759.4 126.0 L 1759.4 212.7 L 1738.0 212.7" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 2322.0 391.5 L 2316.6 391.5 L 2316.6 102.0 L 1762.6 102.0 L 1762.6 322.8 L 1738.0 322.8" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 2322.0 448.5 L 2297.4 448.5 L 2297.4 753.0 L 1545.4 753.0 L 1545.4 483.3 L 1540.0 483.3" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 2322.0 453.5 L 2300.6 453.5 L 2300.6 756.0 L 1548.6 756.0 L 1548.6 600.0 L 1540.0 600.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 622.0 148.0 L 633.8 148.0 L 633.8 143.2 L 652.0 143.2" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 652.0 145.6 L 637.0 145.6 L 637.0 196.5 L 622.0 196.5" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 820.0 148.0 L 838.2 148.0 L 838.2 117.0 L 890.2 117.0 L 890.2 151.0 L 902.0 151.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 820.0 150.4 L 841.4 150.4 L 841.4 196.6 L 820.0 196.6" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 820.0 152.8 L 844.6 152.8 L 844.6 123.0 L 896.6 123.0 L 896.6 204.4 L 902.0 204.4" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 622.0 197.5 L 627.4 197.5 L 627.4 126.0 L 877.4 126.0 L 877.4 152.2 L 902.0 152.2" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 622.0 198.5 L 630.6 198.5 L 630.6 197.8 L 652.0 197.8" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 622.0 199.5 L 633.8 199.5 L 633.8 105.0 L 883.8 105.0 L 883.8 206.8 L 902.0 206.8" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 622.0 200.5 L 637.0 200.5 L 637.0 108.0 L 1115.0 108.0 L 1115.0 211.0 L 1130.0 211.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 622.0 201.5 L 640.2 201.5 L 640.2 570.0 L 622.0 570.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 820.0 199.0 L 841.4 199.0 L 841.4 114.0 L 893.4 114.0 L 893.4 153.4 L 902.0 153.4" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 820.0 200.2 L 844.6 200.2 L 844.6 765.0 L 1124.6 765.0 L 1124.6 677.5 L 1130.0 677.5" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 820.0 201.4 L 825.4 201.4 L 825.4 120.0 L 1795.4 120.0 L 1795.4 159.5 L 1820.0 159.5" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 820.0 202.6 L 828.6 202.6 L 828.6 123.0 L 1108.6 123.0 L 1108.6 275.5 L 1130.0 275.5" stroke="#0f172a" marker-start="url(#aggregate)"/>
+    <path d="M 820.0 203.8 L 831.8 203.8 L 831.8 126.0 L 883.8 126.0 L 883.8 322.0 L 902.0 322.0" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 820.0 205.0 L 835.0 205.0 L 835.0 102.0 L 1115.0 102.0 L 1115.0 330.0 L 1130.0 330.0" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 820.0 206.2 L 838.2 206.2 L 838.2 430.5 L 820.0 430.5" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 820.0 207.4 L 841.4 207.4 L 841.4 555.3 L 820.0 555.3" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 622.0 202.5 L 646.6 202.5 L 646.6 255.0 L 622.0 255.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 622.0 203.5 L 627.4 203.5 L 627.4 255.0 L 652.0 255.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 622.0 204.5 L 630.6 204.5 L 630.6 322.0 L 622.0 322.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 622.0 205.5 L 633.8 205.5 L 633.8 322.0 L 652.0 322.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 622.0 206.5 L 637.0 206.5 L 637.0 384.0 L 622.0 384.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 622.0 265.0 L 640.2 265.0 L 640.2 377.0 L 652.0 377.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 820.0 265.0 L 841.4 265.0 L 841.4 383.0 L 820.0 383.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 652.0 435.5 L 646.6 435.5 L 646.6 437.7 L 622.0 437.7" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 652.0 440.5 L 627.4 440.5 L 627.4 501.3 L 622.0 501.3" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 820.0 445.5 L 828.6 445.5 L 828.6 759.0 L 1798.6 759.0 L 1798.6 492.8 L 1820.0 492.8" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 622.0 441.0 L 633.8 441.0 L 633.8 493.3 L 652.0 493.3" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 622.0 444.3 L 637.0 444.3 L 637.0 765.0 L 1395.0 765.0 L 1395.0 484.4 L 1410.0 484.4" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 622.0 447.7 L 640.2 447.7 L 640.2 120.0 L 1398.2 120.0 L 1398.2 203.5 L 1410.0 203.5" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 622.0 451.0 L 643.4 451.0 L 643.4 123.0 L 2055.4 123.0 L 2055.4 212.7 L 2064.0 212.7" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 622.0 454.3 L 646.6 454.3 L 646.6 126.0 L 1404.6 126.0 L 1404.6 153.5 L 1410.0 153.5" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 820.0 500.0 L 825.4 500.0 L 825.4 750.0 L 1385.4 750.0 L 1385.4 485.5 L 1410.0 485.5" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 820.0 506.7 L 828.6 506.7 L 828.6 105.0 L 1548.6 105.0 L 1548.6 214.9 L 1570.0 214.9" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 622.0 508.0 L 633.8 508.0 L 633.8 108.0 L 883.8 108.0 L 883.8 328.7 L 902.0 328.7" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 622.0 514.7 L 637.0 514.7 L 637.0 111.0 L 1115.0 111.0 L 1115.0 336.7 L 1130.0 336.7" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 820.0 562.0 L 838.2 562.0 L 838.2 114.0 L 1398.2 114.0 L 1398.2 206.5 L 1410.0 206.5" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 820.0 568.7 L 841.4 568.7 L 841.4 117.0 L 2055.4 117.0 L 2055.4 214.9 L 2064.0 214.9" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 197.0 142.4 L 221.6 142.4 L 221.6 145.0 L 227.0 145.0" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 197.0 143.3 L 202.4 143.3 L 202.4 202.0 L 197.0 202.0" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 197.0 144.1 L 205.6 144.1 L 205.6 202.0 L 227.0 202.0" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 197.0 145.0 L 208.8 145.0 L 208.8 256.0 L 197.0 256.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 387.0 151.0 L 402.0 151.0 L 402.0 105.0 L 454.0 105.0 L 454.0 207.5 L 469.0 207.5" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 197.0 145.9 L 215.2 145.9 L 215.2 256.0 L 227.0 256.0" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 197.0 146.7 L 218.4 146.7 L 218.4 310.0 L 197.0 310.0" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 197.0 147.6 L 221.6 147.6 L 221.6 310.0 L 227.0 310.0" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 197.0 148.4 L 202.4 148.4 L 202.4 360.0 L 197.0 360.0" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 197.0 149.3 L 205.6 149.3 L 205.6 360.0 L 227.0 360.0" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 197.0 150.1 L 208.8 150.1 L 208.8 413.5 L 227.0 413.5" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 197.0 151.0 L 212.0 151.0 L 212.0 472.0 L 197.0 472.0" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 197.0 151.9 L 215.2 151.9 L 215.2 472.0 L 227.0 472.0" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 197.0 152.7 L 218.4 152.7 L 218.4 526.0 L 197.0 526.0" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 197.0 153.6 L 221.6 153.6 L 221.6 413.5 L 197.0 413.5" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 197.0 364.0 L 202.4 364.0 L 202.4 416.5 L 197.0 416.5" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 227.0 364.0 L 205.6 364.0 L 205.6 419.5 L 197.0 419.5" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 387.0 368.0 L 398.8 368.0 L 398.8 416.5 L 387.0 416.5" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 197.0 422.5 L 212.0 422.5 L 212.0 419.5 L 227.0 419.5" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 197.0 368.0 L 215.2 368.0 L 215.2 422.5 L 227.0 422.5" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
   </g>
-  <g transform="translate(254,108)">
-    <rect width="198" height="52" rx="5" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
-    <line x1="0" y1="30" x2="198" y2="30" stroke="#6d28d9"/><line x1="0" y1="41" x2="198" y2="41" stroke="#6d28d9"/>
-    <text x="99" y="21" class="cls">ApiClient</text>
+  <g transform="translate(52,128)">
+    <rect width="145" height="40" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="72.5" y="18" class="cls-name">PackWiseGUI</text>
+    <line x1="0" y1="26" x2="145" y2="26" stroke="#6d28d9" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="145" y2="33" stroke="#6d28d9" stroke-width="1.0"/>
   </g>
-  <g transform="translate(36,184)">
-    <rect width="416" height="96" rx="5" fill="#ffffff" stroke="#6d28d9" stroke-width="1.4"/>
-    <line x1="0" y1="26" x2="416" y2="26" stroke="#6d28d9"/>
-    <text x="208" y="18" class="cls">Composed View &amp; Helper Classes (CD-11 &amp; CD-12)</text>
-    <text x="208" y="45" class="mult" text-anchor="middle">TripForm · AddItemForm · TripSummaryView · UnpackedListView</text>
-    <text x="208" y="63" class="mult" text-anchor="middle">BagColumnView · ItemCardView · DragDropController · ItemMenu</text>
-    <text x="208" y="81" class="mult" text-anchor="middle">CompliancePanel · AdvicePanel · ReadinessPanel · Toast · UiFormat</text>
+  <g transform="translate(52,182)">
+    <rect width="145" height="40" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="72.5" y="18" class="cls-name">ItemMenu</text>
+    <line x1="0" y1="26" x2="145" y2="26" stroke="#6d28d9" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="145" y2="33" stroke="#6d28d9" stroke-width="1.0"/>
   </g>
-
-  <!-- 2. WEB -->
-  <rect x="20" y="314" width="450" height="202" rx="10" fill="#fdf4ff" stroke="#e879f9" stroke-width="1.6"/>
-  <text x="36" y="336" class="pkg">package com.packwise.web &amp; com.packwise.web.dto</text>
-
-  <g transform="translate(36,354)">
-    <rect width="180" height="52" rx="5" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
-    <line x1="0" y1="30" x2="180" y2="30" stroke="#a21caf"/><line x1="0" y1="41" x2="180" y2="41" stroke="#a21caf"/>
-    <text x="90" y="21" class="cls">Main</text>
+  <g transform="translate(52,236)">
+    <rect width="145" height="40" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="72.5" y="18" class="cls-name">UiFormat</text>
+    <line x1="0" y1="26" x2="145" y2="26" stroke="#6d28d9" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="145" y2="33" stroke="#6d28d9" stroke-width="1.0"/>
   </g>
-  <g transform="translate(36,436)">
-    <rect width="180" height="56" rx="5" fill="#ffffff" stroke="#a21caf" stroke-width="1.6"/>
-    <line x1="0" y1="32" x2="180" y2="32" stroke="#a21caf"/><line x1="0" y1="44" x2="180" y2="44" stroke="#a21caf"/>
-    <text x="90" y="22" class="cls">PackWiseApplication</text>
+  <g transform="translate(52,290)">
+    <rect width="145" height="40" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="72.5" y="18" class="cls-name">AddItemForm</text>
+    <line x1="0" y1="26" x2="145" y2="26" stroke="#6d28d9" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="145" y2="33" stroke="#6d28d9" stroke-width="1.0"/>
   </g>
-  <g transform="translate(254,354)">
-    <rect width="198" height="56" rx="5" fill="#ffffff" stroke="#a21caf" stroke-width="1.7"/>
-    <line x1="0" y1="32" x2="198" y2="32" stroke="#a21caf"/><line x1="0" y1="44" x2="198" y2="44" stroke="#a21caf"/>
-    <text x="99" y="22" class="cls">ApiController</text>
+  <g transform="translate(52,344)">
+    <rect width="145" height="40" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="72.5" y="18" class="cls-name">UnpackedListView</text>
+    <line x1="0" y1="26" x2="145" y2="26" stroke="#6d28d9" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="145" y2="33" stroke="#6d28d9" stroke-width="1.0"/>
   </g>
-  <g transform="translate(254,436)">
-    <rect width="198" height="56" rx="5" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
-    <line x1="0" y1="32" x2="198" y2="32" stroke="#a21caf"/><line x1="0" y1="44" x2="198" y2="44" stroke="#a21caf"/>
-    <text x="99" y="22" class="cls">ResponsePresenter</text>
+  <g transform="translate(52,398)">
+    <rect width="145" height="40" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="72.5" y="18" class="cls-name">ItemCardView</text>
+    <line x1="0" y1="26" x2="145" y2="26" stroke="#6d28d9" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="145" y2="33" stroke="#6d28d9" stroke-width="1.0"/>
   </g>
-
-  <!-- 3. SERVICE -->
-  <rect x="20" y="532" width="450" height="388" rx="10" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.6"/>
-  <text x="36" y="554" class="pkg">package com.packwise.service</text>
-
-  <g transform="translate(36,570)">
-    <rect width="190" height="56" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
-    <line x1="0" y1="34" x2="190" y2="34" stroke="#0284c7"/><line x1="0" y1="45" x2="190" y2="45" stroke="#0284c7"/>
-    <text x="95" y="13" class="st">&#171;Facade&#187;</text>
-    <text x="95" y="27" class="cls">TripSession</text>
+  <g transform="translate(52,452)">
+    <rect width="145" height="40" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="72.5" y="18" class="cls-name">CompliancePanel</text>
+    <line x1="0" y1="26" x2="145" y2="26" stroke="#6d28d9" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="145" y2="33" stroke="#6d28d9" stroke-width="1.0"/>
   </g>
-  <g transform="translate(260,570)">
-    <rect width="192" height="52" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-    <line x1="0" y1="30" x2="192" y2="30" stroke="#0284c7"/><line x1="0" y1="41" x2="192" y2="41" stroke="#0284c7"/>
-    <text x="96" y="21" class="cls">TripHistory</text>
+  <g transform="translate(52,506)">
+    <rect width="145" height="40" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="72.5" y="18" class="cls-name">ReadinessPanel</text>
+    <line x1="0" y1="26" x2="145" y2="26" stroke="#6d28d9" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="145" y2="33" stroke="#6d28d9" stroke-width="1.0"/>
   </g>
-  <g transform="translate(260,636)">
-    <rect width="192" height="52" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-    <line x1="0" y1="30" x2="192" y2="30" stroke="#0284c7"/><line x1="0" y1="41" x2="192" y2="41" stroke="#0284c7"/>
-    <text x="96" y="21" class="cls">ReadinessChecker</text>
+  <g transform="translate(227,128)">
+    <rect width="160" height="40" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="80.0" y="18" class="cls-name">ApiClient</text>
+    <line x1="0" y1="26" x2="160" y2="26" stroke="#6d28d9" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="160" y2="33" stroke="#6d28d9" stroke-width="1.0"/>
   </g>
-  <g transform="translate(36,646)">
-    <rect width="190" height="54" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
-    <line x1="0" y1="34" x2="190" y2="34" stroke="#0284c7"/><line x1="0" y1="44" x2="190" y2="44" stroke="#0284c7"/>
-    <text x="95" y="13" class="st">&#171;interface&#187;</text>
-    <text x="95" y="27" class="cls">TripObserver</text>
+  <g transform="translate(227,182)">
+    <rect width="160" height="40" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="80.0" y="18" class="cls-name">Toast</text>
+    <line x1="0" y1="26" x2="160" y2="26" stroke="#6d28d9" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="160" y2="33" stroke="#6d28d9" stroke-width="1.0"/>
   </g>
-  <g transform="translate(36,722)">
-    <rect width="416" height="68" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
-    <line x1="0" y1="24" x2="416" y2="24" stroke="#0284c7"/>
-    <text x="208" y="17" class="cls" style="font-size:9.5px">CapacityObserver · ComplianceObserver · LuggageRecommender · TravelTipsGenerator</text>
-    <text x="208" y="42" class="mult" style="font-size:9.5px" text-anchor="middle">Implement FindingProvider, LuggageAdviceProvider, TipProvider</text>
-    <text x="208" y="58" class="mult" style="font-size:8.6px" text-anchor="middle">CatalogRepository &lt;|.. DataRepository | PackingStrategyProvider &lt;|.. PackingStrategyFactory</text>
+  <g transform="translate(227,236)">
+    <rect width="160" height="40" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="80.0" y="18" class="cls-name">TripForm</text>
+    <line x1="0" y1="26" x2="160" y2="26" stroke="#6d28d9" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="160" y2="33" stroke="#6d28d9" stroke-width="1.0"/>
   </g>
-  <g transform="translate(36,808)">
-    <rect width="176" height="54" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
-    <line x1="0" y1="34" x2="176" y2="34" stroke="#0284c7"/><line x1="0" y1="44" x2="176" y2="44" stroke="#0284c7"/>
-    <text x="88" y="13" class="st">&#171;interface&#187;</text>
-    <text x="88" y="27" class="cls">PackingStrategy</text>
+  <g transform="translate(227,290)">
+    <rect width="160" height="40" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="80.0" y="18" class="cls-name">TripSummaryView</text>
+    <line x1="0" y1="26" x2="160" y2="26" stroke="#6d28d9" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="160" y2="33" stroke="#6d28d9" stroke-width="1.0"/>
   </g>
-  <g transform="translate(234,808)">
-    <rect width="218" height="54" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
-    <line x1="0" y1="34" x2="218" y2="34" stroke="#0284c7"/><line x1="0" y1="44" x2="218" y2="44" stroke="#0284c7"/>
-    <text x="109" y="13" class="st">&#171;abstract&#187;</text>
-    <text x="109" y="27" class="abs">AbstractPackingStrategy</text>
+  <g transform="translate(227,344)">
+    <rect width="160" height="40" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="80.0" y="18" class="cls-name">BagColumnView</text>
+    <line x1="0" y1="26" x2="160" y2="26" stroke="#6d28d9" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="160" y2="33" stroke="#6d28d9" stroke-width="1.0"/>
   </g>
-  <g transform="translate(36,876)">
-    <rect width="132" height="32" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.3"/>
-    <text x="66" y="20" class="cls" style="font-size:9.2px">BusinessPackingStrategy</text>
+  <g transform="translate(227,398)">
+    <rect width="160" height="40" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="80.0" y="18" class="cls-name">DragDropController</text>
+    <line x1="0" y1="26" x2="160" y2="26" stroke="#6d28d9" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="160" y2="33" stroke="#6d28d9" stroke-width="1.0"/>
   </g>
-  <g transform="translate(178,876)">
-    <rect width="132" height="32" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.3"/>
-    <text x="66" y="20" class="cls" style="font-size:9.2px">TourismPackingStrategy</text>
+  <g transform="translate(227,452)">
+    <rect width="160" height="40" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="80.0" y="18" class="cls-name">AdvicePanel</text>
+    <line x1="0" y1="26" x2="160" y2="26" stroke="#6d28d9" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="160" y2="33" stroke="#6d28d9" stroke-width="1.0"/>
   </g>
-  <g transform="translate(320,876)">
-    <rect width="132" height="32" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.3"/>
-    <text x="66" y="20" class="cls" style="font-size:9.2px">OutdoorPackingStrategy</text>
+  <g transform="translate(469,128)">
+    <rect width="153" height="40" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="76.5" y="18" class="cls-name">Main</text>
+    <line x1="0" y1="26" x2="153" y2="26" stroke="#a21caf" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="153" y2="33" stroke="#a21caf" stroke-width="1.0"/>
   </g>
-
-  <!-- 4. MODEL -->
-  <rect x="490" y="68" width="520" height="852" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>
-  <text x="508" y="90" class="pkg">package com.packwise.model</text>
-
-  <g transform="translate(508,114)">
-    <rect width="230" height="60" rx="5" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8"/>
-    <line x1="0" y1="32" x2="230" y2="32" stroke="#1e3a8a"/><line x1="0" y1="46" x2="230" y2="46" stroke="#1e3a8a"/>
-    <text x="115" y="22" class="cls">Trip</text>
+  <g transform="translate(469,182)">
+    <rect width="153" height="40" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="76.5" y="18" class="cls-name">ApiController</text>
+    <line x1="0" y1="26" x2="153" y2="26" stroke="#a21caf" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="153" y2="33" stroke="#a21caf" stroke-width="1.0"/>
   </g>
-  <g transform="translate(776,114)">
-    <rect width="214" height="56" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-    <line x1="0" y1="30" x2="214" y2="30" stroke="#334155"/><line x1="0" y1="43" x2="214" y2="43" stroke="#334155"/>
-    <text x="107" y="21" class="cls">TripMemento</text>
+  <g transform="translate(469,236)">
+    <rect width="153" height="48" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="76.5" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="76.5" y="27" class="cls-name">CreateTripRequest</text>
+    <line x1="0" y1="34" x2="153" y2="34" stroke="#a21caf" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="153" y2="41" stroke="#a21caf" stroke-width="1.0"/>
   </g>
-  <g transform="translate(776,192)">
-    <rect width="214" height="56" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-    <line x1="0" y1="30" x2="214" y2="30" stroke="#334155"/><line x1="0" y1="43" x2="214" y2="43" stroke="#334155"/>
-    <text x="107" y="21" class="cls">Destination</text>
+  <g transform="translate(469,298)">
+    <rect width="153" height="48" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="76.5" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="76.5" y="27" class="cls-name">UpdateItemRequest</text>
+    <line x1="0" y1="34" x2="153" y2="34" stroke="#a21caf" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="153" y2="41" stroke="#a21caf" stroke-width="1.0"/>
   </g>
-
-  <g transform="translate(508,296)">
-    <rect width="230" height="62" rx="5" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8"/>
-    <line x1="0" y1="36" x2="230" y2="36" stroke="#1e3a8a"/><line x1="0" y1="49" x2="230" y2="49" stroke="#1e3a8a"/>
-    <text x="115" y="14" class="st">&#171;abstract&#187;</text>
-    <text x="115" y="28" class="abs">Luggage</text>
+  <g transform="translate(469,360)">
+    <rect width="153" height="48" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="76.5" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="76.5" y="27" class="cls-name">AddLuggageRequest</text>
+    <line x1="0" y1="34" x2="153" y2="34" stroke="#a21caf" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="153" y2="41" stroke="#a21caf" stroke-width="1.0"/>
   </g>
-  <g transform="translate(776,296)">
-    <rect width="214" height="56" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-    <line x1="0" y1="30" x2="214" y2="30" stroke="#334155"/><line x1="0" y1="43" x2="214" y2="43" stroke="#334155"/>
-    <text x="107" y="21" class="cls">Dimensions</text>
+  <g transform="translate(469,422)">
+    <rect width="153" height="48" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="76.5" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="76.5" y="27" class="cls-name">TripView</text>
+    <line x1="0" y1="34" x2="153" y2="34" stroke="#a21caf" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="153" y2="41" stroke="#a21caf" stroke-width="1.0"/>
   </g>
-  <g transform="translate(776,374)">
-    <rect width="214" height="56" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-    <line x1="0" y1="30" x2="214" y2="30" stroke="#334155"/><line x1="0" y1="43" x2="214" y2="43" stroke="#334155"/>
-    <text x="107" y="21" class="cls">LuggageFactory</text>
+  <g transform="translate(469,484)">
+    <rect width="153" height="48" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="76.5" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="76.5" y="27" class="cls-name">AdvisoryView</text>
+    <line x1="0" y1="34" x2="153" y2="34" stroke="#a21caf" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="153" y2="41" stroke="#a21caf" stroke-width="1.0"/>
   </g>
-  <g transform="translate(508,458)">
-    <rect width="146" height="48" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-    <line x1="0" y1="26" x2="146" y2="26" stroke="#334155"/><line x1="0" y1="37" x2="146" y2="37" stroke="#334155"/>
-    <text x="73" y="18" class="cls">PersonalItem</text>
+  <g transform="translate(469,546)">
+    <rect width="153" height="48" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="76.5" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="76.5" y="27" class="cls-name">ErrorResponse</text>
+    <line x1="0" y1="34" x2="153" y2="34" stroke="#a21caf" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="153" y2="41" stroke="#a21caf" stroke-width="1.0"/>
   </g>
-  <g transform="translate(674,458)">
-    <rect width="146" height="48" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-    <line x1="0" y1="26" x2="146" y2="26" stroke="#334155"/><line x1="0" y1="37" x2="146" y2="37" stroke="#334155"/>
-    <text x="73" y="18" class="cls">CarryOn</text>
+  <g transform="translate(652,128)">
+    <rect width="168" height="40" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="84.0" y="18" class="cls-name">PackWiseApplication</text>
+    <line x1="0" y1="26" x2="168" y2="26" stroke="#a21caf" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="168" y2="33" stroke="#a21caf" stroke-width="1.0"/>
   </g>
-  <g transform="translate(840,458)">
-    <rect width="150" height="48" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-    <line x1="0" y1="26" x2="150" y2="26" stroke="#334155"/><line x1="0" y1="37" x2="150" y2="37" stroke="#334155"/>
-    <text x="75" y="18" class="cls">CheckedBag</text>
+  <g transform="translate(652,182)">
+    <rect width="168" height="40" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="84.0" y="18" class="cls-name">ResponsePresenter</text>
+    <line x1="0" y1="26" x2="168" y2="26" stroke="#a21caf" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="168" y2="33" stroke="#a21caf" stroke-width="1.0"/>
   </g>
-
-  <g transform="translate(508,566)">
-    <rect width="230" height="60" rx="5" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8"/>
-    <line x1="0" y1="32" x2="230" y2="32" stroke="#1e3a8a"/><line x1="0" y1="46" x2="230" y2="46" stroke="#1e3a8a"/>
-    <text x="115" y="22" class="cls">PackableItem</text>
+  <g transform="translate(652,236)">
+    <rect width="168" height="48" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="84.0" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="84.0" y="27" class="cls-name">AddItemRequest</text>
+    <line x1="0" y1="34" x2="168" y2="34" stroke="#a21caf" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="168" y2="41" stroke="#a21caf" stroke-width="1.0"/>
   </g>
-  <g transform="translate(776,566)">
-    <rect width="214" height="58" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-    <line x1="0" y1="34" x2="214" y2="34" stroke="#334155"/><line x1="0" y1="46" x2="214" y2="46" stroke="#334155"/>
-    <text x="107" y="13" class="st">&#171;interface&#187;</text>
-    <text x="107" y="27" class="cls">ItemFactory</text>
+  <g transform="translate(652,298)">
+    <rect width="168" height="48" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="84.0" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="84.0" y="27" class="cls-name">MoveItemRequest</text>
+    <line x1="0" y1="34" x2="168" y2="34" stroke="#a21caf" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="168" y2="41" stroke="#a21caf" stroke-width="1.0"/>
   </g>
-  <g transform="translate(776,650)">
-    <rect width="214" height="52" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-    <line x1="0" y1="28" x2="214" y2="28" stroke="#334155"/><line x1="0" y1="40" x2="214" y2="40" stroke="#334155"/>
-    <text x="107" y="19" class="cls">PackableItemFactory</text>
+  <g transform="translate(652,360)">
+    <rect width="168" height="40" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="84.0" y="18" class="cls-name">EnumParser</text>
+    <line x1="0" y1="26" x2="168" y2="26" stroke="#a21caf" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="168" y2="33" stroke="#a21caf" stroke-width="1.0"/>
   </g>
-  <g transform="translate(508,686)">
-    <rect width="110" height="50" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-    <line x1="0" y1="26" x2="110" y2="26" stroke="#334155"/><line x1="0" y1="38" x2="110" y2="38" stroke="#334155"/>
-    <text x="55" y="18" class="cls">LiquidItem</text>
+  <g transform="translate(652,414)">
+    <rect width="168" height="48" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="84.0" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="84.0" y="27" class="cls-name">StateResponse</text>
+    <line x1="0" y1="34" x2="168" y2="34" stroke="#a21caf" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="168" y2="41" stroke="#a21caf" stroke-width="1.0"/>
   </g>
-  <g transform="translate(628,686)">
-    <rect width="110" height="50" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-    <line x1="0" y1="26" x2="110" y2="26" stroke="#334155"/><line x1="0" y1="38" x2="110" y2="38" stroke="#334155"/>
-    <text x="55" y="18" class="cls">BatteryItem</text>
+  <g transform="translate(652,476)">
+    <rect width="168" height="48" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="84.0" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="84.0" y="27" class="cls-name">LuggageView</text>
+    <line x1="0" y1="34" x2="168" y2="34" stroke="#a21caf" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="168" y2="41" stroke="#a21caf" stroke-width="1.0"/>
   </g>
-  <g transform="translate(508,772)">
-    <rect width="482" height="124" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
-    <line x1="0" y1="26" x2="482" y2="26" stroke="#64748b"/>
-    <text x="241" y="18" class="cls">Value Objects, Catalog Template &amp; Enumerations (CD-1 &amp; CD-2)</text>
-    <text x="241" y="48" class="mult" text-anchor="middle">ItemSize (record)  ·  ItemTemplate</text>
-    <text x="241" y="70" class="mult" text-anchor="middle">Season  ·  TripPurpose  ·  CapacityStatus  ·  ItemTag</text>
-    <text x="241" y="92" class="mult" text-anchor="middle">All exact fields, constructors &amp; methods shown in Layer 2 &amp; CD-1..CD-2</text>
+  <g transform="translate(652,538)">
+    <rect width="168" height="48" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="84.0" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="84.0" y="27" class="cls-name">CatalogResponse</text>
+    <line x1="0" y1="34" x2="168" y2="34" stroke="#a21caf" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="168" y2="41" stroke="#a21caf" stroke-width="1.0"/>
   </g>
-
-  <!-- 5. POLICY -->
-  <rect x="1030" y="68" width="510" height="574" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="1.6"/>
-  <text x="1048" y="90" class="pkg">package com.packwise.policy</text>
-
-  <g transform="translate(1048,114)">
-    <rect width="224" height="60" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="1.7"/>
-    <line x1="0" y1="36" x2="224" y2="36" stroke="#b45309"/><line x1="0" y1="48" x2="224" y2="48" stroke="#b45309"/>
-    <text x="112" y="14" class="st">&#171;abstract&#187;</text>
-    <text x="112" y="28" class="abs">AirlinePolicy</text>
+  <g transform="translate(902,128)">
+    <rect width="198" height="40" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="99.0" y="18" class="cls-name">TripSession</text>
+    <line x1="0" y1="26" x2="198" y2="26" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="198" y2="33" stroke="#0284c7" stroke-width="1.0"/>
   </g>
-  <g transform="translate(1296,114)">
-    <rect width="226" height="58" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
-    <line x1="0" y1="34" x2="226" y2="34" stroke="#b45309"/><line x1="0" y1="46" x2="226" y2="46" stroke="#b45309"/>
-    <text x="113" y="13" class="st">&#171;interface&#187;</text>
-    <text x="113" y="27" class="cls">AirlinePolicyProvider</text>
+  <g transform="translate(902,182)">
+    <rect width="198" height="40" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="99.0" y="18" class="cls-name">ReadinessChecker</text>
+    <line x1="0" y1="26" x2="198" y2="26" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="198" y2="33" stroke="#0284c7" stroke-width="1.0"/>
   </g>
-  <g transform="translate(1296,194)">
-    <rect width="226" height="50" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
-    <line x1="0" y1="26" x2="226" y2="26" stroke="#b45309"/><line x1="0" y1="38" x2="226" y2="38" stroke="#b45309"/>
-    <text x="113" y="18" class="cls">AirlinePolicyFactory</text>
+  <g transform="translate(902,236)">
+    <rect width="198" height="48" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="99.0" y="13" class="stereo">&#171;interface&#187;</text>
+    <text x="99.0" y="27" class="cls-name">TripObserver</text>
+    <line x1="0" y1="34" x2="198" y2="34" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="198" y2="41" stroke="#0284c7" stroke-width="1.0"/>
   </g>
-  <g transform="translate(1048,194)">
-    <rect width="224" height="50" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
-    <line x1="0" y1="26" x2="224" y2="26" stroke="#b45309"/><line x1="0" y1="38" x2="224" y2="38" stroke="#b45309"/>
-    <text x="112" y="18" class="cls">BaggageAllowance</text>
+  <g transform="translate(902,298)">
+    <rect width="198" height="48" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="99.0" y="13" class="stereo">&#171;interface&#187;</text>
+    <text x="99.0" y="27" class="cls-name">LuggageAdviceProvider</text>
+    <line x1="0" y1="34" x2="198" y2="34" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="198" y2="41" stroke="#0284c7" stroke-width="1.0"/>
   </g>
-
-  <g transform="translate(1048,278)">
-    <rect width="112" height="44" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
-    <text x="56" y="26" class="cls" style="font-size:9.6px">BudgetAirlinePolicy</text>
+  <g transform="translate(902,360)">
+    <rect width="198" height="40" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="99.0" y="18" class="cls-name">CapacityObserver</text>
+    <line x1="0" y1="26" x2="198" y2="26" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="198" y2="33" stroke="#0284c7" stroke-width="1.0"/>
   </g>
-  <g transform="translate(1166,278)">
-    <rect width="116" height="44" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
-    <text x="58" y="26" class="cls" style="font-size:9.4px">StandardAirlinePolicy</text>
+  <g transform="translate(902,414)">
+    <rect width="198" height="40" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="99.0" y="18" class="cls-name">LuggageRecommender</text>
+    <line x1="0" y1="26" x2="198" y2="26" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="198" y2="33" stroke="#0284c7" stroke-width="1.0"/>
   </g>
-  <g transform="translate(1288,278)">
-    <rect width="112" height="44" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
-    <text x="56" y="26" class="cls" style="font-size:9.4px">PremiumAirlinePolicy</text>
+  <g transform="translate(902,468)">
+    <rect width="198" height="48" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="99.0" y="13" class="stereo">&#171;interface&#187;</text>
+    <text x="99.0" y="27" class="cls-name">PackingStrategyProvider</text>
+    <line x1="0" y1="34" x2="198" y2="34" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="198" y2="41" stroke="#0284c7" stroke-width="1.0"/>
   </g>
-  <g transform="translate(1406,278)">
-    <rect width="116" height="44" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
-    <text x="58" y="26" class="cls" style="font-size:8.5px">TranspacificAirlinePolicy</text>
+  <g transform="translate(902,530)">
+    <rect width="198" height="48" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="99.0" y="13" class="stereo">&#171;interface&#187;</text>
+    <text x="99.0" y="27" class="cls-name">PackingStrategy</text>
+    <line x1="0" y1="34" x2="198" y2="34" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="198" y2="41" stroke="#0284c7" stroke-width="1.0"/>
   </g>
-
-  <g transform="translate(1088,366)">
-    <rect width="394" height="58" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="1.7"/>
-    <line x1="0" y1="34" x2="394" y2="34" stroke="#b45309"/><line x1="0" y1="46" x2="394" y2="46" stroke="#b45309"/>
-    <text x="197" y="13" class="st">&#171;interface&#187;</text>
-    <text x="197" y="27" class="cls">ComplianceRule</text>
+  <g transform="translate(902,592)">
+    <rect width="198" height="40" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="99.0" y="18" class="cls-name">BusinessPackingStrategy</text>
+    <line x1="0" y1="26" x2="198" y2="26" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="198" y2="33" stroke="#0284c7" stroke-width="1.0"/>
   </g>
-  <g transform="translate(1048,462)">
-    <rect width="110" height="44" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
-    <text x="55" y="26" class="cls" style="font-size:10.2px">AirlineLimitRule</text>
+  <g transform="translate(902,646)">
+    <rect width="198" height="40" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="99.0" y="18" class="cls-name">OutdoorPackingStrategy</text>
+    <line x1="0" y1="26" x2="198" y2="26" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="198" y2="33" stroke="#0284c7" stroke-width="1.0"/>
   </g>
-  <g transform="translate(1164,462)">
-    <rect width="108" height="44" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
-    <text x="54" y="26" class="cls" style="font-size:10.2px">SecurityRule</text>
+  <g transform="translate(902,700)">
+    <rect width="198" height="40" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="99.0" y="18" class="cls-name">DataRepository</text>
+    <line x1="0" y1="26" x2="198" y2="26" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="198" y2="33" stroke="#0284c7" stroke-width="1.0"/>
   </g>
-  <g transform="translate(1278,462)">
-    <rect width="122" height="44" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
-    <text x="61" y="26" class="cls" style="font-size:9.2px">CustomsProhibitionRule</text>
+  <g transform="translate(1130,128)">
+    <rect width="198" height="40" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="99.0" y="18" class="cls-name">TripHistory</text>
+    <line x1="0" y1="26" x2="198" y2="26" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="198" y2="33" stroke="#0284c7" stroke-width="1.0"/>
   </g>
-  <g transform="translate(1406,462)">
-    <rect width="116" height="44" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
-    <text x="58" y="26" class="cls" style="font-size:9.6px">TravelDocumentRule</text>
+  <g transform="translate(1130,182)">
+    <rect width="198" height="48" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="99.0" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="99.0" y="27" class="cls-name">ReadinessReport</text>
+    <line x1="0" y1="34" x2="198" y2="34" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="198" y2="41" stroke="#0284c7" stroke-width="1.0"/>
   </g>
-  <g transform="translate(1088,546)">
-    <rect width="190" height="52" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
-    <line x1="0" y1="30" x2="190" y2="30" stroke="#b45309"/><line x1="0" y1="41" x2="190" y2="41" stroke="#b45309"/>
-    <text x="95" y="21" class="cls">ComplianceFinding</text>
+  <g transform="translate(1130,244)">
+    <rect width="198" height="48" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="99.0" y="13" class="stereo">&#171;interface&#187;</text>
+    <text x="99.0" y="27" class="cls-name">FindingProvider</text>
+    <line x1="0" y1="34" x2="198" y2="34" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="198" y2="41" stroke="#0284c7" stroke-width="1.0"/>
   </g>
-  <g transform="translate(1296,546)">
-    <rect width="186" height="52" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
-    <line x1="0" y1="32" x2="186" y2="32" stroke="#b45309"/><line x1="0" y1="42" x2="186" y2="42" stroke="#b45309"/>
-    <text x="93" y="13" class="st">&#171;enumeration&#187;</text>
-    <text x="93" y="27" class="cls">ComplianceSeverity</text>
+  <g transform="translate(1130,306)">
+    <rect width="198" height="48" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="99.0" y="13" class="stereo">&#171;interface&#187;</text>
+    <text x="99.0" y="27" class="cls-name">TipProvider</text>
+    <line x1="0" y1="34" x2="198" y2="34" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="198" y2="41" stroke="#0284c7" stroke-width="1.0"/>
   </g>
-
-  <!-- 6. PERSISTENCE -->
-  <rect x="1030" y="660" width="510" height="260" rx="10" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.6"/>
-  <text x="1048" y="682" class="pkg">package com.packwise.persistence</text>
-
-  <g transform="translate(1048,704)">
-    <rect width="210" height="54" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.6"/>
-    <line x1="0" y1="30" x2="210" y2="30" stroke="#15803d"/><line x1="0" y1="42" x2="210" y2="42" stroke="#15803d"/>
-    <text x="105" y="21" class="cls">TripAutoSaver</text>
+  <g transform="translate(1130,368)">
+    <rect width="198" height="40" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="99.0" y="18" class="cls-name">ComplianceObserver</text>
+    <line x1="0" y1="26" x2="198" y2="26" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="198" y2="33" stroke="#0284c7" stroke-width="1.0"/>
   </g>
-  <g transform="translate(1296,704)">
-    <rect width="226" height="56" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.6"/>
-    <line x1="0" y1="34" x2="226" y2="34" stroke="#15803d"/><line x1="0" y1="45" x2="226" y2="45" stroke="#15803d"/>
-    <text x="113" y="13" class="st">&#171;interface&#187;</text>
-    <text x="113" y="27" class="cls">TripStore</text>
+  <g transform="translate(1130,422)">
+    <rect width="198" height="40" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="99.0" y="18" class="cls-name">TravelTipsGenerator</text>
+    <line x1="0" y1="26" x2="198" y2="26" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="198" y2="33" stroke="#0284c7" stroke-width="1.0"/>
   </g>
-  <g transform="translate(1296,784)">
-    <rect width="226" height="52" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
-    <line x1="0" y1="28" x2="226" y2="28" stroke="#15803d"/><line x1="0" y1="40" x2="226" y2="40" stroke="#15803d"/>
-    <text x="113" y="19" class="cls">JsonFileTripStore</text>
+  <g transform="translate(1130,476)">
+    <rect width="198" height="40" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="99.0" y="18" class="cls-name">PackingStrategyFactory</text>
+    <line x1="0" y1="26" x2="198" y2="26" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="198" y2="33" stroke="#0284c7" stroke-width="1.0"/>
   </g>
-  <g transform="translate(1048,852)">
-    <rect width="474" height="50" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
-    <text x="237" y="21" class="cls">TripSnapshot · LuggageSnapshot · ItemSnapshot</text>
-    <text x="237" y="39" class="mult" text-anchor="middle">&#171;record&#187; immutable JSON persistence DTOs (CD-8)</text>
+  <g transform="translate(1130,530)">
+    <rect width="198" height="48" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="99.0" y="13" class="stereo">&#171;abstract&#187;</text>
+    <text x="99.0" y="27" class="cls-abs">AbstractPackingStrategy</text>
+    <line x1="0" y1="34" x2="198" y2="34" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="198" y2="41" stroke="#0284c7" stroke-width="1.0"/>
   </g>
-
-  <!-- CONNECTORS -->
-  <g stroke="#334155" stroke-width="1.6" fill="none">
-    <line x1="216" y1="134" x2="254" y2="134" marker-end="url(#assoc)"/>
-    <line x1="126" y1="160" x2="126" y2="184" marker-start="url(#compose)"/>
-    <line x1="353" y1="160" x2="353" y2="354" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
-    <line x1="126" y1="406" x2="126" y2="436" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
-    <line x1="216" y1="454" x2="240" y2="454" stroke-dasharray="5,3"/>
-    <path d="M 240 454 L 240 382 L 254 382" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
-    <line x1="353" y1="410" x2="353" y2="436" marker-end="url(#assoc)"/>
-    <path d="M 254 396 L 232 396 L 232 570" marker-end="url(#assoc)"/>
-
-    <line x1="226" y1="596" x2="260" y2="596" marker-end="url(#assoc)"/>
-    <line x1="131" y1="626" x2="131" y2="646" marker-start="url(#aggregate)"/>
-    <line x1="131" y1="722" x2="131" y2="700" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
-    <line x1="234" y1="835" x2="212" y2="835" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
-    <path d="M 102 876 L 102 868 L 343 868 L 343 862" marker-end="url(#inherit)"/>
-    <line x1="244" y1="876" x2="244" y2="868"/>
-    <line x1="386" y1="876" x2="386" y2="868"/>
-
-    <path d="M 180 570 L 180 524 L 480 524 L 480 144 L 508 144" marker-end="url(#assoc)"/>
-    <line x1="738" y1="142" x2="776" y2="142" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
-    <line x1="738" y1="216" x2="776" y2="216" marker-end="url(#assoc)"/>
-    <line x1="623" y1="174" x2="623" y2="296" marker-start="url(#compose)"/>
-    <path d="M 738 124 L 1020 124 L 1020 144 L 1048 144" marker-end="url(#assoc)"/>
-
-    <line x1="738" y1="324" x2="776" y2="324" marker-start="url(#compose)"/>
-    <path d="M 581 458 L 581 440 L 623 440 L 623 358" marker-end="url(#inherit)"/>
-    <path d="M 747 458 L 747 440 L 623 440"/>
-    <path d="M 915 458 L 915 440 L 747 440"/>
-    <path d="M 508 336 L 496 336 L 496 596 L 508 596" marker-start="url(#aggregate)"/>
-
-    <line x1="883" y1="650" x2="883" y2="624" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
-    <line x1="776" y1="676" x2="738" y2="606" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
-    <path d="M 563 686 L 563 656 L 623 656 L 623 626" marker-end="url(#inherit)"/>
-    <path d="M 683 686 L 683 656 L 623 656"/>
-
-    <line x1="1409" y1="194" x2="1409" y2="172" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
-    <line x1="1296" y1="218" x2="1272" y2="156" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
-    <line x1="1160" y1="174" x2="1160" y2="194" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
-    <path d="M 1104 278 L 1104 260 L 1224 260 L 1224 252 L 1120 252 L 1120 244" fill="none" stroke="none"/>
-    <path d="M 1104 278 L 1104 258 L 1280 258 L 1280 156 L 1272 156" marker-end="url(#inherit)"/>
-    <line x1="1224" y1="278" x2="1224" y2="258"/>
-    <line x1="1344" y1="278" x2="1344" y2="258"/>
-    <path d="M 1464 278 L 1464 258 L 1280 258"/>
-
-    <path d="M 1103 462 L 1103 442 L 1285 442 L 1285 424" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
-    <line x1="1218" y1="462" x2="1218" y2="442" stroke-dasharray="5,3"/>
-    <line x1="1339" y1="462" x2="1339" y2="442" stroke-dasharray="5,3"/>
-    <path d="M 1464 462 L 1464 442 L 1285 442" stroke-dasharray="5,3"/>
-    <line x1="1183" y1="506" x2="1183" y2="546" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
-    <line x1="1278" y1="572" x2="1296" y2="572" marker-end="url(#assoc)"/>
-
-    <line x1="1258" y1="731" x2="1296" y2="731" marker-end="url(#assoc)"/>
-    <line x1="1409" y1="784" x2="1409" y2="760" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+  <g transform="translate(1130,592)">
+    <rect width="198" height="40" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="99.0" y="18" class="cls-name">TourismPackingStrategy</text>
+    <line x1="0" y1="26" x2="198" y2="26" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="198" y2="33" stroke="#0284c7" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1130,646)">
+    <rect width="198" height="48" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="99.0" y="13" class="stereo">&#171;interface&#187;</text>
+    <text x="99.0" y="27" class="cls-name">CatalogRepository</text>
+    <line x1="0" y1="34" x2="198" y2="34" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="198" y2="41" stroke="#0284c7" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1410,128)">
+    <rect width="130" height="40" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="65.0" y="18" class="cls-name">Trip</text>
+    <line x1="0" y1="26" x2="130" y2="26" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="130" y2="33" stroke="#1e3a8a" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1410,182)">
+    <rect width="130" height="40" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="65.0" y="18" class="cls-name">Destination</text>
+    <line x1="0" y1="26" x2="130" y2="26" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="130" y2="33" stroke="#1e3a8a" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1410,236)">
+    <rect width="130" height="40" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="65.0" y="18" class="cls-name">PersonalItem</text>
+    <line x1="0" y1="26" x2="130" y2="26" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="130" y2="33" stroke="#1e3a8a" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1410,290)">
+    <rect width="130" height="40" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="65.0" y="18" class="cls-name">CheckedBag</text>
+    <line x1="0" y1="26" x2="130" y2="26" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="130" y2="33" stroke="#1e3a8a" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1410,344)">
+    <rect width="130" height="40" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="65.0" y="18" class="cls-name">Dimensions</text>
+    <line x1="0" y1="26" x2="130" y2="26" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="130" y2="33" stroke="#1e3a8a" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1410,398)">
+    <rect width="130" height="48" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="65.0" y="13" class="stereo">&#171;enumeration&#187;</text>
+    <text x="65.0" y="27" class="cls-name">TripPurpose</text>
+    <line x1="0" y1="34" x2="130" y2="34" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="130" y2="41" stroke="#1e3a8a" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1410,460)">
+    <rect width="130" height="40" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="65.0" y="18" class="cls-name">PackableItem</text>
+    <line x1="0" y1="26" x2="130" y2="26" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="130" y2="33" stroke="#1e3a8a" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1410,514)">
+    <rect width="130" height="40" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="65.0" y="18" class="cls-name">BatteryItem</text>
+    <line x1="0" y1="26" x2="130" y2="26" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="130" y2="33" stroke="#1e3a8a" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1410,568)">
+    <rect width="130" height="48" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="65.0" y="13" class="stereo">&#171;interface&#187;</text>
+    <text x="65.0" y="27" class="cls-name">ItemFactory</text>
+    <line x1="0" y1="34" x2="130" y2="34" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="130" y2="41" stroke="#1e3a8a" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1410,630)">
+    <rect width="130" height="40" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="65.0" y="18" class="cls-name">ItemTemplate</text>
+    <line x1="0" y1="26" x2="130" y2="26" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="130" y2="33" stroke="#1e3a8a" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1570,128)">
+    <rect width="168" height="40" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="84.0" y="18" class="cls-name">TripMemento</text>
+    <line x1="0" y1="26" x2="168" y2="26" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="168" y2="33" stroke="#1e3a8a" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1570,182)">
+    <rect width="168" height="48" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="84.0" y="13" class="stereo">&#171;abstract&#187;</text>
+    <text x="84.0" y="27" class="cls-abs">Luggage</text>
+    <line x1="0" y1="34" x2="168" y2="34" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="168" y2="41" stroke="#1e3a8a" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1570,244)">
+    <rect width="168" height="40" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="84.0" y="18" class="cls-name">CarryOn</text>
+    <line x1="0" y1="26" x2="168" y2="26" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="168" y2="33" stroke="#1e3a8a" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1570,298)">
+    <rect width="168" height="40" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="84.0" y="18" class="cls-name">LuggageFactory</text>
+    <line x1="0" y1="26" x2="168" y2="26" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="168" y2="33" stroke="#1e3a8a" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1570,352)">
+    <rect width="168" height="48" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="84.0" y="13" class="stereo">&#171;enumeration&#187;</text>
+    <text x="84.0" y="27" class="cls-name">Season</text>
+    <line x1="0" y1="34" x2="168" y2="34" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="168" y2="41" stroke="#1e3a8a" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1570,414)">
+    <rect width="168" height="48" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="84.0" y="13" class="stereo">&#171;enumeration&#187;</text>
+    <text x="84.0" y="27" class="cls-name">CapacityStatus</text>
+    <line x1="0" y1="34" x2="168" y2="34" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="168" y2="41" stroke="#1e3a8a" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1570,476)">
+    <rect width="168" height="40" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="84.0" y="18" class="cls-name">LiquidItem</text>
+    <line x1="0" y1="26" x2="168" y2="26" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="168" y2="33" stroke="#1e3a8a" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1570,530)">
+    <rect width="168" height="48" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="84.0" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="84.0" y="27" class="cls-name">ItemSize</text>
+    <line x1="0" y1="34" x2="168" y2="34" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="168" y2="41" stroke="#1e3a8a" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1570,592)">
+    <rect width="168" height="40" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="84.0" y="18" class="cls-name">PackableItemFactory</text>
+    <line x1="0" y1="26" x2="168" y2="26" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="168" y2="33" stroke="#1e3a8a" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1570,646)">
+    <rect width="168" height="48" rx="4" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="84.0" y="13" class="stereo">&#171;enumeration&#187;</text>
+    <text x="84.0" y="27" class="cls-name">ItemTag</text>
+    <line x1="0" y1="34" x2="168" y2="34" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="168" y2="41" stroke="#1e3a8a" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1820,128)">
+    <rect width="214" height="48" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <text x="107.0" y="13" class="stereo">&#171;interface&#187;</text>
+    <text x="107.0" y="27" class="cls-name">AirlinePolicyProvider</text>
+    <line x1="0" y1="34" x2="214" y2="34" stroke="#b45309" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="214" y2="41" stroke="#b45309" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1820,190)">
+    <rect width="214" height="40" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <text x="107.0" y="18" class="cls-name">BudgetAirlinePolicy</text>
+    <line x1="0" y1="26" x2="214" y2="26" stroke="#b45309" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="214" y2="33" stroke="#b45309" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1820,244)">
+    <rect width="214" height="40" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <text x="107.0" y="18" class="cls-name">StandardAirlinePolicy</text>
+    <line x1="0" y1="26" x2="214" y2="26" stroke="#b45309" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="214" y2="33" stroke="#b45309" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1820,298)">
+    <rect width="214" height="40" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <text x="107.0" y="18" class="cls-name">TranspacificAirlinePolicy</text>
+    <line x1="0" y1="26" x2="214" y2="26" stroke="#b45309" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="214" y2="33" stroke="#b45309" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1820,352)">
+    <rect width="214" height="48" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <text x="107.0" y="13" class="stereo">&#171;interface&#187;</text>
+    <text x="107.0" y="27" class="cls-name">ComplianceRule</text>
+    <line x1="0" y1="34" x2="214" y2="34" stroke="#b45309" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="214" y2="41" stroke="#b45309" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1820,414)">
+    <rect width="214" height="40" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <text x="107.0" y="18" class="cls-name">CustomsProhibitionRule</text>
+    <line x1="0" y1="26" x2="214" y2="26" stroke="#b45309" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="214" y2="33" stroke="#b45309" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(1820,468)">
+    <rect width="214" height="40" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <text x="107.0" y="18" class="cls-name">ComplianceFinding</text>
+    <line x1="0" y1="26" x2="214" y2="26" stroke="#b45309" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="214" y2="33" stroke="#b45309" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(2064,128)">
+    <rect width="176" height="40" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <text x="88.0" y="18" class="cls-name">AirlinePolicyFactory</text>
+    <line x1="0" y1="26" x2="176" y2="26" stroke="#b45309" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="176" y2="33" stroke="#b45309" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(2064,182)">
+    <rect width="176" height="48" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <text x="88.0" y="13" class="stereo">&#171;abstract&#187;</text>
+    <text x="88.0" y="27" class="cls-abs">AirlinePolicy</text>
+    <line x1="0" y1="34" x2="176" y2="34" stroke="#b45309" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="176" y2="41" stroke="#b45309" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(2064,244)">
+    <rect width="176" height="40" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <text x="88.0" y="18" class="cls-name">PremiumAirlinePolicy</text>
+    <line x1="0" y1="26" x2="176" y2="26" stroke="#b45309" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="176" y2="33" stroke="#b45309" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(2064,298)">
+    <rect width="176" height="40" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <text x="88.0" y="18" class="cls-name">BaggageAllowance</text>
+    <line x1="0" y1="26" x2="176" y2="26" stroke="#b45309" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="176" y2="33" stroke="#b45309" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(2064,352)">
+    <rect width="176" height="40" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <text x="88.0" y="18" class="cls-name">AirlineLimitRule</text>
+    <line x1="0" y1="26" x2="176" y2="26" stroke="#b45309" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="176" y2="33" stroke="#b45309" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(2064,406)">
+    <rect width="176" height="40" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <text x="88.0" y="18" class="cls-name">SecurityRule</text>
+    <line x1="0" y1="26" x2="176" y2="26" stroke="#b45309" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="176" y2="33" stroke="#b45309" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(2064,460)">
+    <rect width="176" height="40" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <text x="88.0" y="18" class="cls-name">TravelDocumentRule</text>
+    <line x1="0" y1="26" x2="176" y2="26" stroke="#b45309" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="176" y2="33" stroke="#b45309" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(2064,514)">
+    <rect width="176" height="48" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <text x="88.0" y="13" class="stereo">&#171;enumeration&#187;</text>
+    <text x="88.0" y="27" class="cls-name">ComplianceSeverity</text>
+    <line x1="0" y1="34" x2="176" y2="34" stroke="#b45309" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="176" y2="41" stroke="#b45309" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(2322,128)">
+    <rect width="153" height="48" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+    <text x="76.5" y="13" class="stereo">&#171;interface&#187;</text>
+    <text x="76.5" y="27" class="cls-name">TripStore</text>
+    <line x1="0" y1="34" x2="153" y2="34" stroke="#15803d" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="153" y2="41" stroke="#15803d" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(2322,190)">
+    <rect width="153" height="40" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+    <text x="76.5" y="18" class="cls-name">JsonFileTripStore</text>
+    <line x1="0" y1="26" x2="153" y2="26" stroke="#15803d" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="153" y2="33" stroke="#15803d" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(2322,244)">
+    <rect width="153" height="40" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+    <text x="76.5" y="18" class="cls-name">TripAutoSaver</text>
+    <line x1="0" y1="26" x2="153" y2="26" stroke="#15803d" stroke-width="1.2"/>
+    <line x1="0" y1="33" x2="153" y2="33" stroke="#15803d" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(2322,298)">
+    <rect width="153" height="48" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+    <text x="76.5" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="76.5" y="27" class="cls-name">TripSnapshot</text>
+    <line x1="0" y1="34" x2="153" y2="34" stroke="#15803d" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="153" y2="41" stroke="#15803d" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(2322,360)">
+    <rect width="153" height="48" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+    <text x="76.5" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="76.5" y="27" class="cls-name">LuggageSnapshot</text>
+    <line x1="0" y1="34" x2="153" y2="34" stroke="#15803d" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="153" y2="41" stroke="#15803d" stroke-width="1.0"/>
+  </g>
+  <g transform="translate(2322,422)">
+    <rect width="153" height="48" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+    <text x="76.5" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="76.5" y="27" class="cls-name">ItemSnapshot</text>
+    <line x1="0" y1="34" x2="153" y2="34" stroke="#15803d" stroke-width="1.2"/>
+    <line x1="0" y1="41" x2="153" y2="41" stroke="#15803d" stroke-width="1.0"/>
   </g>
 </svg>
