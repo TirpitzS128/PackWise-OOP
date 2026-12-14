@@ -3,13 +3,13 @@
 ## Cohesive Layer Class Diagrams (Full-Bleed Landscape Views)
 
 1. **Class Diagram 1 — Unified Architectural Overview (`all` packages)**
-   ![Class Diagram 1 — Architectural Overview](images/class-diagram.svg)
+   ![Class Diagram 1 — Architectural Overview](images/class-diagram.png)
 2. **Class Diagram 2 — Domain Entities & Compliance Policy Layer (`model` + `policy`)**
-   ![Class Diagram 2 — Domain & Policy Layer](images/cd-layer-2-domain-policy.svg)
+   ![Class Diagram 2 — Domain & Policy Layer](images/cd-layer-2-domain-policy.png)
 3. **Class Diagram 3 — Application Service, Observers, Strategy & Persistence Layer (`service` + `persistence`)**
-   ![Class Diagram 3 — Service & Persistence Layer](images/cd-layer-3-service-persistence.svg)
+   ![Class Diagram 3 — Service & Persistence Layer](images/cd-layer-3-service-persistence.png)
 4. **Class Diagram 4 — Browser GUI Boundary & Web Controller Layer (`gui` + `web`)**
-   ![Class Diagram 4 — Browser GUI & Web Layer](images/cd-layer-4-boundary-web.svg)
+   ![Class Diagram 4 — Browser GUI & Web Layer](images/cd-layer-4-boundary-web.png)
 
 ---
 

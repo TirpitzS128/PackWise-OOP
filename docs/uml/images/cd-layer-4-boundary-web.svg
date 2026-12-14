@@ -1,194 +1,602 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 860" font-family="Segoe UI, -apple-system, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1554 1994" font-family="Segoe UI, -apple-system, Arial, sans-serif">
   <defs>
-    <marker id="compose" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="11" markerHeight="7" orient="auto">
-      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#334155"/>
-    </marker>
-    <marker id="assoc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#334155" stroke-width="1.6"/>
-    </marker>
     <style>
-      .title { font-size: 22px; font-weight: 700; fill: #0f172a; }
-      .sub { font-size: 13px; fill: #64748b; }
-      .pkg { font-size: 13px; font-weight: 700; fill: #1e293b; }
-      .cls-name { font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
-      .stereo { font-size: 10.5px; font-style: italic; fill: #475569; text-anchor: middle; }
-      .m { font-size: 9.6px; fill: #1e293b; font-family: Consolas, Menlo, monospace; }
+      .title { font-size: 24px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 14px; fill: #64748b; }
+      .pkg { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .cls-name { font-size: 12px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .cls-abs { font-size: 12px; font-weight: 700; font-style: italic; fill: #0f172a; text-anchor: middle; }
+      .stereo { font-size: 10px; font-style: italic; fill: #475569; text-anchor: middle; }
+      .m { fill: #1e293b; font-family: Consolas, Menlo, monospace; }
     </style>
   </defs>
 
-  <rect width="1480" height="860" fill="#ffffff" rx="10"/>
-  <text x="740" y="32" text-anchor="middle" class="title">Class Diagram 4 — Browser GUI Boundary &amp; Web Controller Layer (gui + web)</text>
-  <text x="740" y="51" text-anchor="middle" class="sub">Object-Oriented Browser Boundary (PackWiseGUI + 11 View Classes) Communicating Over HTTP/JSON With Javalin ApiController</text>
+  <rect width="1554" height="1994" fill="#ffffff" rx="10"/>
+  <text x="777.0" y="32" text-anchor="middle" class="title">Class Diagram Layer 4 — Browser GUI Boundary &amp; Web Controller (gui + web)</text>
+  <text x="777.0" y="52" text-anchor="middle" class="sub">Complete Exact Attributes, Constructors &amp; Method Signatures (1-to-1 with JS/Java Source &amp; CD-9..CD-12)</text>
 
-  <!-- Package Frames -->
-  <rect x="20" y="66" width="820" height="774" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.6"/>
-  <text x="36" y="88" class="pkg">Browser Frontend Objects (src/main/resources/public/js/)</text>
+  <rect x="20" y="68" width="775" height="1906" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.8"/>
+  <text x="38" y="90" class="pkg">gui — Browser Frontend Classes (CD-11 &amp; CD-12)</text>
 
-  <rect x="860" y="66" width="600" height="774" rx="10" fill="#fdf4ff" stroke="#e879f9" stroke-width="1.6"/>
-  <text x="876" y="88" class="pkg">package com.packwise.web &amp; com.packwise.web.dto</text>
+  <rect x="813" y="68" width="721" height="1906" rx="10" fill="#fdf4ff" stroke="#e879f9" stroke-width="1.8"/>
+  <text x="831" y="90" class="pkg">package com.packwise.web &amp; com.packwise.web.dto (CD-9 &amp; CD-10)</text>
 
-  <!-- PackWiseGUI -->
-  <g transform="translate(38,106)">
-    <rect width="380" height="290" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.8"/>
-    <line x1="0" y1="34" x2="380" y2="34" stroke="#6d28d9"/>
-    <line x1="0" y1="138" x2="380" y2="138" stroke="#6d28d9"/>
-    <text x="190" y="14" class="stereo">&#171;Boundary Object&#187;</text>
-    <text x="190" y="28" class="cls-name">PackWiseGUI (packwise-gui.js)</text>
-    <text x="10" y="50" class="m">-api: ApiClient  |  -itemMenu: ItemMenu  |  -toast: Toast</text>
-    <text x="10" y="64" class="m">-tripForm: TripForm  |  -addItemForm: AddItemForm</text>
-    <text x="10" y="78" class="m">-summary: TripSummaryView  |  -unpackedList: UnpackedListView</text>
-    <text x="10" y="92" class="m">-bagColumns: BagColumnView  |  -dragDrop: DragDropController</text>
-    <text x="10" y="106" class="m">-compliance: CompliancePanel  |  -advice: AdvicePanel</text>
-    <text x="10" y="120" class="m">-readiness: ReadinessPanel  |  -addBagBtns, undoBtn, checkBtn</text>
-    <text x="10" y="156" class="m">+start(): Promise  (bootstrapped by main.js)</text>
-    <text x="10" y="170" class="m">+configureTrip(dest, season, purpose, days, tier)  [UC-01]</text>
-    <text x="10" y="184" class="m">+addItem(type, name, wt, vol, ml, mAh, tags)       [UC-02]</text>
-    <text x="10" y="198" class="m">+editItemSize(id, wt, vol, ml, mAh)                [UC-03]</text>
-    <text x="10" y="212" class="m">+removeItem(id) [UC-04]  |  +moveItem(id, bagId)   [UC-05]</text>
-    <text x="10" y="226" class="m">+addExtraLuggage(cat) / +removeLuggage(id)  [UC-06, UC-07]</text>
-    <text x="10" y="240" class="m">+checkReadiness(): Promise                         [UC-08]</text>
-    <text x="10" y="254" class="m">+undo() / +viewComplianceAndTips()</text>
-    <text x="10" y="272" class="m">-applyServerState(Promise) / -render()</text>
+  <g transform="translate(38,100)">
+    <rect width="387" height="568" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="193.5" y="17" class="cls-name">PackWiseGUI</text>
+    <line x1="0" y1="24" x2="387" y2="24" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="37.2" class="m" style="font-size:8.8px" text-decoration="underline">+UNPACKED_ID: string</text>
+    <text x="8" y="49.4" class="m" style="font-size:8.8px">-api: ApiClient</text>
+    <text x="8" y="61.6" class="m" style="font-size:8.8px">-itemMenu: ItemMenu</text>
+    <text x="8" y="73.8" class="m" style="font-size:8.8px">-toast: Toast</text>
+    <text x="8" y="86.0" class="m" style="font-size:8.8px">-tripForm: TripForm</text>
+    <text x="8" y="98.2" class="m" style="font-size:8.8px">-addItemForm: AddItemForm</text>
+    <text x="8" y="110.4" class="m" style="font-size:8.8px">-summary: TripSummaryView</text>
+    <text x="8" y="122.6" class="m" style="font-size:8.8px">-unpackedList: UnpackedListView</text>
+    <text x="8" y="134.8" class="m" style="font-size:8.8px">-bagsGrid: HTMLElement</text>
+    <text x="8" y="147.0" class="m" style="font-size:8.8px">-bagColumns: BagColumnView</text>
+    <text x="8" y="159.2" class="m" style="font-size:8.8px">-dragDrop: DragDropController</text>
+    <text x="8" y="171.4" class="m" style="font-size:8.8px">-compliance: CompliancePanel</text>
+    <text x="8" y="183.6" class="m" style="font-size:8.8px">-advice: AdvicePanel</text>
+    <text x="8" y="195.8" class="m" style="font-size:8.8px">-readiness: ReadinessPanel</text>
+    <text x="8" y="208.0" class="m" style="font-size:8.8px">-addBagButtons: NodeList</text>
+    <text x="8" y="220.2" class="m" style="font-size:8.8px">-undoButton: HTMLButtonElement</text>
+    <text x="8" y="232.4" class="m" style="font-size:8.8px">-readinessButton: HTMLButtonElement</text>
+    <text x="8" y="244.6" class="m" style="font-size:8.8px">-state: StateResponse</text>
+    <line x1="0" y1="253" x2="387" y2="253" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="266.2" class="m" style="font-size:8.8px">+PackWiseGUI(api: ApiClient)</text>
+    <text x="8" y="278.4" class="m" style="font-size:8.8px">+start(): Promise&lt;void&gt;</text>
+    <text x="8" y="290.6" class="m" style="font-size:8.8px">+configureTrip(destCode: string, season: string,</text>
+    <text x="8" y="302.8" class="m" style="font-size:8.8px">    purpose: string, days: number,</text>
+    <text x="8" y="315.0" class="m" style="font-size:8.8px">    tier: string): Promise&lt;boolean&gt;</text>
+    <text x="8" y="327.2" class="m" style="font-size:8.8px">+addItem(itemType: string, name: string, weightKg: number,</text>
+    <text x="8" y="339.4" class="m" style="font-size:8.8px">    volumeL: number, liquidMl: number, batteryMah: number,</text>
+    <text x="8" y="351.6" class="m" style="font-size:8.8px">    tags: string[]): Promise&lt;boolean&gt;</text>
+    <text x="8" y="363.8" class="m" style="font-size:8.8px">+editItemSize(itemId: string, weightKg: number,</text>
+    <text x="8" y="376.0" class="m" style="font-size:8.8px">    volumeL: number, liquidMl: number,</text>
+    <text x="8" y="388.2" class="m" style="font-size:8.8px">    batteryMah: number): Promise&lt;boolean&gt;</text>
+    <text x="8" y="400.4" class="m" style="font-size:8.8px">+removeItem(itemId: string): Promise&lt;boolean&gt;</text>
+    <text x="8" y="412.6" class="m" style="font-size:8.8px">+moveItem(itemId: string,</text>
+    <text x="8" y="424.8" class="m" style="font-size:8.8px">    targetContainerId: string): Promise&lt;boolean&gt;</text>
+    <text x="8" y="437.0" class="m" style="font-size:8.8px">+viewComplianceAndTips(): Promise&lt;boolean&gt;</text>
+    <text x="8" y="449.2" class="m" style="font-size:8.8px">+addExtraLuggage(category: string): Promise&lt;boolean&gt;</text>
+    <text x="8" y="461.4" class="m" style="font-size:8.8px">+removeLuggage(bagId: string): Promise&lt;boolean&gt;</text>
+    <text x="8" y="473.6" class="m" style="font-size:8.8px">+checkReadiness(): Promise&lt;boolean&gt;</text>
+    <text x="8" y="485.8" class="m" style="font-size:8.8px">+undo(): Promise&lt;boolean&gt;</text>
+    <text x="8" y="498.0" class="m" style="font-size:8.8px">-wireButtons()</text>
+    <text x="8" y="510.2" class="m" style="font-size:8.8px">-applyServerState(request: Promise&lt;StateResponse&gt;): Promise&lt;boolean&gt;</text>
+    <text x="8" y="522.4" class="m" style="font-size:8.8px">-openItemMenu(anchor: HTMLElement, item: PackableItem,</text>
+    <text x="8" y="534.6" class="m" style="font-size:8.8px">    currentContainerId: string)</text>
+    <text x="8" y="546.8" class="m" style="font-size:8.8px">-promptItemSize(item: PackableItem)</text>
+    <text x="8" y="559.0" class="m" style="font-size:8.8px">-render()</text>
   </g>
-
-  <!-- ApiClient -->
-  <g transform="translate(448,106)">
-    <rect width="372" height="196" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.6"/>
-    <line x1="0" y1="34" x2="372" y2="34" stroke="#6d28d9"/>
-    <text x="186" y="14" class="stereo">&#171;HTTP Client Gateway&#187;</text>
-    <text x="186" y="28" class="cls-name">ApiClient (api-client.js)</text>
-    <text x="10" y="52" class="m">+getCatalog()      -&gt; GET    /api/catalog</text>
-    <text x="10" y="66" class="m">+getState()        -&gt; GET    /api/state</text>
-    <text x="10" y="80" class="m">+checkReadiness()  -&gt; GET    /api/readiness</text>
-    <text x="10" y="94" class="m">+undo()            -&gt; POST   /api/undo</text>
-    <text x="10" y="108" class="m">+createTrip(req)   -&gt; POST   /api/trip</text>
-    <text x="10" y="122" class="m">+addItem(req)      -&gt; POST   /api/items</text>
-    <text x="10" y="136" class="m">+updateItem(id,r)  -&gt; PUT    /api/items/{id}</text>
-    <text x="10" y="150" class="m">+deleteItem(id)    -&gt; DELETE /api/items/{id}</text>
-    <text x="10" y="164" class="m">+moveItem(id,req)  -&gt; POST   /api/items/{id}/move</text>
-    <text x="10" y="178" class="m">+addLuggage(req) / +deleteLuggage(id) -&gt; /api/luggage</text>
+  <g transform="translate(38,680)">
+    <rect width="387" height="165" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="193.5" y="17" class="cls-name">TripForm</text>
+    <line x1="0" y1="24" x2="387" y2="24" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="37.2" class="m" style="font-size:8.8px">-form: HTMLFormElement</text>
+    <text x="8" y="49.4" class="m" style="font-size:8.8px">-destinationSelect: HTMLSelectElement</text>
+    <text x="8" y="61.6" class="m" style="font-size:8.8px">-seasonSelect: HTMLSelectElement</text>
+    <text x="8" y="73.8" class="m" style="font-size:8.8px">-purposeSelect: HTMLSelectElement</text>
+    <text x="8" y="86.0" class="m" style="font-size:8.8px">-durationInput: HTMLInputElement</text>
+    <text x="8" y="98.2" class="m" style="font-size:8.8px">-airlineSelect: HTMLSelectElement</text>
+    <line x1="0" y1="107" x2="387" y2="107" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="120.2" class="m" style="font-size:8.8px">+TripForm(onSubmit: Function)</text>
+    <text x="8" y="132.4" class="m" style="font-size:8.8px">+fillOptions(catalog: CatalogResponse)</text>
+    <text x="8" y="144.6" class="m" style="font-size:8.8px">+showTrip(trip: TripView)</text>
+    <text x="8" y="156.8" class="m" style="font-size:8.8px" text-decoration="underline">-populate(select: HTMLSelectElement, options: Object[])</text>
   </g>
-
-  <g transform="translate(448,318)">
-    <rect width="372" height="78" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.4"/>
-    <line x1="0" y1="24" x2="372" y2="24" stroke="#6d28d9"/>
-    <text x="186" y="17" class="cls-name">ItemMenu &amp; UiFormat Helpers</text>
-    <text x="10" y="43" class="m">ItemMenu: -menuEl, -anchor | +toggle(), +close()</text>
-    <text x="10" y="60" class="m">UiFormat: <tspan text-decoration="underline">+allowanceSummary()</tspan>, <tspan text-decoration="underline">+itemIcon()</tspan>, <tspan text-decoration="underline">+bagSvg()</tspan></text>
+  <g transform="translate(38,857)">
+    <rect width="387" height="104" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="193.5" y="17" class="cls-name">TripSummaryView</text>
+    <line x1="0" y1="24" x2="387" y2="24" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="37.2" class="m" style="font-size:8.8px">-factsBox: HTMLElement</text>
+    <text x="8" y="49.4" class="m" style="font-size:8.8px">-totalsBadge: HTMLElement</text>
+    <text x="8" y="61.6" class="m" style="font-size:8.8px">-overAllowanceBanner: HTMLElement</text>
+    <line x1="0" y1="70" x2="387" y2="70" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="83.2" class="m" style="font-size:8.8px">+TripSummaryView()</text>
+    <text x="8" y="95.4" class="m" style="font-size:8.8px">+render(trip: TripView)</text>
   </g>
-
-  <!-- 11 Composed GUI View Classes (Matching Professor's MainGUI Component Mapping) -->
-  <g transform="translate(38,430)">
-    <rect width="782" height="390" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.6"/>
-    <line x1="0" y1="32" x2="782" y2="32" stroke="#6d28d9"/>
-    <text x="391" y="21" class="cls-name">Composed GUI View Classes (public/js/views/*.js — Owned 1-to-1 by PackWiseGUI)</text>
-
-    <!-- 2-column grid of crisp sub-cards inside -->
-    <rect x="16" y="46" width="366" height="96" rx="4" fill="#faf5ff" stroke="#c4b5fd"/>
-    <text x="199" y="64" class="cls-name">TripForm &amp; AddItemForm</text>
-    <text x="24" y="82" class="m">TripForm: -destinationSelect, -seasonSelect,</text>
-    <text x="24" y="96" class="m">  -purposeSelect, -durationInput, -airlineSelect</text>
-    <text x="24" y="112" class="m">AddItemForm: -typeSelect, -nameInput, -weightInput,</text>
-    <text x="24" y="126" class="m">  -volumeInput, -liquidField, -batteryField (dynamic)</text>
-
-    <rect x="400" y="46" width="366" height="96" rx="4" fill="#faf5ff" stroke="#c4b5fd"/>
-    <text x="583" y="64" class="cls-name">UnpackedListView &amp; BagColumnView</text>
-    <text x="408" y="82" class="m">UnpackedListView: -countLabel, -searchInput,</text></text>
-    <text x="408" y="96" class="m">  -dropZone, -itemCards | +render(trip, findings)</text>
-    <text x="408" y="112" class="m">BagColumnView: +create(bag, findings) -&gt; volume/wt</text>
-    <text x="408" y="126" class="m">  meters, SVG bag fill, "Risk of Overflow!" badge</text>
-
-    <rect x="16" y="156" width="366" height="96" rx="4" fill="#faf5ff" stroke="#c4b5fd"/>
-    <text x="199" y="174" class="cls-name">ItemCardView &amp; DragDropController</text>
-    <text x="24" y="192" class="m">ItemCardView: +create(item, containerId, findings)</text>
-    <text x="24" y="206" class="m">  renders tags (RECOMMENDED, LIQUID, Li-ion, etc.)</text>
-    <text x="24" y="222" class="m">DragDropController: +makeDraggable(), +makeDropZone(),</text>
-    <text x="24" y="236" class="m">  -showPreview() live drop-forecast before drop</text>
-
-    <rect x="400" y="156" width="366" height="96" rx="4" fill="#faf5ff" stroke="#c4b5fd"/>
-    <text x="583" y="174" class="cls-name">TripSummaryView &amp; Toast</text>
-    <text x="408" y="192" class="m">TripSummaryView: -factsBox, -totalsBadge,</text>
-    <text x="408" y="206" class="m">  -overAllowanceBanner (always-on extra bag warning)</text>
-    <text x="408" y="224" class="m">Toast: -element, -timer | +show(errorMessage)</text>
-
-    <rect x="16" y="266" width="750" height="106" rx="4" fill="#faf5ff" stroke="#c4b5fd"/>
-    <text x="391" y="284" class="cls-name">CompliancePanel, AdvicePanel &amp; ReadinessPanel</text>
-    <text x="24" y="304" class="m">CompliancePanel: -summaryPills, -findingsList  |  renders active violations &amp; warnings sorted by severity</text>
-    <text x="24" y="322" class="m">AdvicePanel:     -advisoryBox, -tipsList       |  renders recommended bag type/traits &amp; seasonal/travel tips</text>
-    <text x="24" y="340" class="m">ReadinessPanel:  -panel                        |  +show(ReadinessReport) -&gt; "Ready to Go!" vs "Not Ready Yet"</text>
-    <text x="24" y="358" class="m">All view objects emit user gestures up to PackWiseGUI via callbacks; only PackWiseGUI invokes ApiClient.</text>
+  <g transform="translate(38,973)">
+    <rect width="387" height="177" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="193.5" y="17" class="cls-name">UnpackedListView</text>
+    <line x1="0" y1="24" x2="387" y2="24" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="37.2" class="m" style="font-size:8.8px" text-decoration="underline">+CONTAINER_ID: string</text>
+    <text x="8" y="49.4" class="m" style="font-size:8.8px">-countLabel: HTMLElement</text>
+    <text x="8" y="61.6" class="m" style="font-size:8.8px">-searchInput: HTMLInputElement</text>
+    <text x="8" y="73.8" class="m" style="font-size:8.8px">-dropZone: HTMLElement</text>
+    <text x="8" y="86.0" class="m" style="font-size:8.8px">-itemCards: ItemCardView</text>
+    <text x="8" y="98.2" class="m" style="font-size:8.8px">-lastTrip: TripView</text>
+    <text x="8" y="110.4" class="m" style="font-size:8.8px">-lastFindingsByItem: Object</text>
+    <line x1="0" y1="119" x2="387" y2="119" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="132.2" class="m" style="font-size:8.8px">+UnpackedListView(dragDrop: DragDropController,</text>
+    <text x="8" y="144.4" class="m" style="font-size:8.8px">    itemCards: ItemCardView)</text>
+    <text x="8" y="156.6" class="m" style="font-size:8.8px">+render(trip: TripView, findingsByItem: Object)</text>
+    <text x="8" y="168.8" class="m" style="font-size:8.8px" text-decoration="underline">-matches(item: PackableItem, query: string): boolean</text>
   </g>
-
-  <!-- ================= WEB SERVER PACKAGE ================= -->
-  <g transform="translate(880,106)">
-    <rect width="260" height="92" rx="6" fill="#ffffff" stroke="#a21caf" stroke-width="1.6"/>
-    <line x1="0" y1="26" x2="260" y2="26" stroke="#a21caf"/>
-    <text x="130" y="18" class="cls-name">Main (Entry Point)</text>
-    <text x="10" y="44" class="m" text-decoration="underline">+PORT: int = 8080</text>
-    <text x="10" y="60" class="m"><tspan text-decoration="underline">+main(args: String[])</tspan>: creates</text>
-    <text x="10" y="74" class="m">  new PackWiseApplication(...)</text>
+  <g transform="translate(38,1162)">
+    <rect width="387" height="128" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="193.5" y="17" class="cls-name">ItemCardView</text>
+    <line x1="0" y1="24" x2="387" y2="24" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="37.2" class="m" style="font-size:8.8px">-dragDrop: DragDropController</text>
+    <text x="8" y="49.4" class="m" style="font-size:8.8px">-onMenu: Function</text>
+    <text x="8" y="61.6" class="m" style="font-size:8.8px">-onDragStart: Function</text>
+    <line x1="0" y1="70" x2="387" y2="70" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="83.2" class="m" style="font-size:8.8px">+ItemCardView(dragDrop: DragDropController,</text>
+    <text x="8" y="95.4" class="m" style="font-size:8.8px">    onMenu: Function, onDragStart: Function)</text>
+    <text x="8" y="107.6" class="m" style="font-size:8.8px">+create(item: PackableItem, containerId: string,</text>
+    <text x="8" y="119.8" class="m" style="font-size:8.8px">    itemFindings: ComplianceFinding[]): HTMLElement</text>
   </g>
-
-  <g transform="translate(1160,106)">
-    <rect width="280" height="128" rx="6" fill="#ffffff" stroke="#a21caf" stroke-width="1.8"/>
-    <line x1="0" y1="32" x2="280" y2="32" stroke="#a21caf"/>
-    <text x="140" y="13" class="stereo">&#171;Composition Root Object&#187;</text>
-    <text x="140" y="27" class="cls-name">PackWiseApplication</text>
-    <text x="10" y="50" class="m">-port: int  |  -dataFile: Path</text>
-    <text x="10" y="64" class="m">-controller: ApiController  |  -server: Javalin</text>
-    <text x="10" y="84" class="m">+build(): ApiController (constructor DI)</text>
-    <text x="10" y="98" class="m">+start() / +stop() / +getController()</text>
-    <text x="10" y="114" class="m">-openSavedOrDefaultTrip(...)</text>
+  <g transform="translate(38,1302)">
+    <rect width="387" height="116" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="193.5" y="17" class="cls-name">CompliancePanel</text>
+    <line x1="0" y1="24" x2="387" y2="24" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="37.2" class="m" style="font-size:8.8px">-summaryPills: HTMLElement</text>
+    <text x="8" y="49.4" class="m" style="font-size:8.8px">-findingsList: HTMLElement</text>
+    <line x1="0" y1="58" x2="387" y2="58" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="71.2" class="m" style="font-size:8.8px">+CompliancePanel(onRefresh: Function)</text>
+    <text x="8" y="83.4" class="m" style="font-size:8.8px">+render(findings: ComplianceFinding[])</text>
+    <text x="8" y="95.6" class="m" style="font-size:8.8px">-renderPills(findings: ComplianceFinding[])</text>
+    <text x="8" y="107.8" class="m" style="font-size:8.8px">-renderList(findings: ComplianceFinding[])</text>
   </g>
-
-  <g transform="translate(880,264)">
-    <rect width="560" height="174" rx="6" fill="#ffffff" stroke="#a21caf" stroke-width="1.8"/>
-    <line x1="0" y1="34" x2="560" y2="34" stroke="#a21caf"/>
-    <line x1="0" y1="84" x2="560" y2="84" stroke="#a21caf"/>
-    <text x="280" y="14" class="stereo">&#171;Control / HTTP Controller&#187;</text>
-    <text x="280" y="28" class="cls-name">ApiController</text>
-    <text x="12" y="52" class="m">-session: TripSession  |  -presenter: ResponsePresenter  |  -readinessChecker: ReadinessChecker</text>
-    <text x="12" y="68" class="m">+registerRoutes(app: Javalin): maps REST JSON endpoints &amp; 400/409 exception handlers</text>
-    <text x="12" y="102" class="m">+getCatalog(): CatalogResponse           |  +getState(): StateResponse</text>
-    <text x="12" y="118" class="m">+checkReadiness(): ReadinessReport       |  +undo(): StateResponse</text>
-    <text x="12" y="134" class="m">+createTrip(CreateTripRequest)           |  +addItem(AddItemRequest)</text>
-    <text x="12" y="150" class="m">+updateItem(id, UpdateItemRequest)       |  +deleteItem(id) / +moveItem(id, MoveItemRequest)</text>
-    <text x="12" y="166" class="m">+addLuggage(AddLuggageRequest)           |  +removeLuggage(luggageId)</text>
+  <g transform="translate(38,1430)">
+    <rect width="387" height="92" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="193.5" y="17" class="cls-name">ReadinessPanel</text>
+    <line x1="0" y1="24" x2="387" y2="24" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="37.2" class="m" style="font-size:8.8px">-panel: HTMLElement</text>
+    <line x1="0" y1="46" x2="387" y2="46" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="59.2" class="m" style="font-size:8.8px">+ReadinessPanel()</text>
+    <text x="8" y="71.4" class="m" style="font-size:8.8px">+show(report: ReadinessReport)</text>
+    <text x="8" y="83.6" class="m" style="font-size:8.8px">+hide()</text>
   </g>
-
-  <g transform="translate(880,466)">
-    <rect width="560" height="118" rx="6" fill="#ffffff" stroke="#a21caf" stroke-width="1.6"/>
-    <line x1="0" y1="32" x2="560" y2="32" stroke="#a21caf"/>
-    <text x="280" y="13" class="stereo">&#171;Single-Responsibility Read-Model Assembler&#187;</text>
-    <text x="280" y="27" class="cls-name">ResponsePresenter</text>
-    <text x="12" y="50" class="m">-session: TripSession  |  -catalog: CatalogRepository  |  -findingProviders: List&lt;FindingProvider&gt;</text>
-    <text x="12" y="64" class="m">-luggageAdvice: LuggageAdviceProvider  |  -tipProvider: TipProvider</text>
-    <text x="12" y="86" class="m">+presentState(): StateResponse   |   +presentCatalog(): CatalogResponse</text>
-    <text x="12" y="102" class="m">Depends strictly on narrow provider interfaces (DIP &amp; ISP), never concrete observers.</text>
+  <g transform="translate(439,100)">
+    <rect width="338" height="225" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="169.0" y="17" class="cls-name">ApiClient</text>
+    <line x1="0" y1="24" x2="338" y2="24" stroke="#6d28d9" stroke-width="1.2"/>
+    <line x1="0" y1="32" x2="338" y2="32" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="45.2" class="m" style="font-size:8.8px">+getCatalog(): Promise&lt;CatalogResponse&gt;</text>
+    <text x="8" y="57.4" class="m" style="font-size:8.8px">+getState(): Promise&lt;StateResponse&gt;</text>
+    <text x="8" y="69.6" class="m" style="font-size:8.8px">+undo(): Promise&lt;StateResponse&gt;</text>
+    <text x="8" y="81.8" class="m" style="font-size:8.8px">+checkReadiness(): Promise&lt;ReadinessReport&gt;</text>
+    <text x="8" y="94.0" class="m" style="font-size:8.8px">+createTrip(req: CreateTripRequest): Promise&lt;StateResponse&gt;</text>
+    <text x="8" y="106.2" class="m" style="font-size:8.8px">+addItem(req: AddItemRequest): Promise&lt;StateResponse&gt;</text>
+    <text x="8" y="118.4" class="m" style="font-size:8.8px">+updateItem(itemId: string,</text>
+    <text x="8" y="130.6" class="m" style="font-size:8.8px">    req: UpdateItemRequest): Promise&lt;StateResponse&gt;</text>
+    <text x="8" y="142.8" class="m" style="font-size:8.8px">+deleteItem(itemId: string): Promise&lt;StateResponse&gt;</text>
+    <text x="8" y="155.0" class="m" style="font-size:8.8px">+moveItem(itemId: string,</text>
+    <text x="8" y="167.2" class="m" style="font-size:8.8px">    req: MoveItemRequest): Promise&lt;StateResponse&gt;</text>
+    <text x="8" y="179.4" class="m" style="font-size:8.8px">+addLuggage(req: AddLuggageRequest): Promise&lt;StateResponse&gt;</text>
+    <text x="8" y="191.6" class="m" style="font-size:8.8px">+deleteLuggage(bagId: string): Promise&lt;StateResponse&gt;</text>
+    <text x="8" y="203.8" class="m" style="font-size:8.8px">-request(path: string, method: string = 'GET',</text>
+    <text x="8" y="216.0" class="m" style="font-size:8.8px">    body: Object = null): Promise&lt;Object&gt;</text>
   </g>
-
-  <g transform="translate(880,612)">
-    <rect width="560" height="208" rx="6" fill="#ffffff" stroke="#a21caf" stroke-width="1.5" stroke-dasharray="6,3"/>
-    <text x="280" y="20" class="stereo">&#171;package com.packwise.web.dto — Immutable Java Record Request &amp; Response DTOs&#187;</text>
-    <text x="14" y="46" class="m">Requests:  CreateTripRequest, AddItemRequest, UpdateItemRequest, MoveItemRequest &amp; AddLuggage</text>
-    <text x="14" y="64" class="m">           EnumParser: validates &amp; parses Season, TripPurpose, and ItemTag strings cleanly</text>
-    <text x="14" y="92" class="m">Responses: StateResponse(TripView, List&lt;ComplianceFinding&gt;, AdvisoryView)</text>
-    <text x="14" y="110" class="m">           TripView(destination, season, purpose, days, airlinePolicy, aboveAllowedAmount,</text>
-    <text x="14" y="126" class="m">                    maxLuggage, canUndo, plannedVolumeL, plannedWeightKg, unpackedItems, bags)</text>
-    <text x="14" y="144" class="m">           LuggageView, AdvisoryView, CatalogResponse, ErrorResponse(error)</text>
-    <text x="14" y="174" class="m">Clean Boundary Separation: Domain entities (Trip, Luggage) are projected into immutable</text>
-    <text x="14" y="190" class="m">read-only Views before JSON serialization.</text>
+  <g transform="translate(439,337)">
+    <rect width="338" height="129" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="169.0" y="17" class="cls-name">ItemMenu</text>
+    <line x1="0" y1="24" x2="338" y2="24" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="37.2" class="m" style="font-size:8.8px">-menuEl: HTMLElement</text>
+    <text x="8" y="49.4" class="m" style="font-size:8.8px">-anchor: HTMLElement</text>
+    <line x1="0" y1="58" x2="338" y2="58" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="71.2" class="m" style="font-size:8.8px">+ItemMenu()</text>
+    <text x="8" y="83.4" class="m" style="font-size:8.8px">+toggle(anchor: HTMLElement, entries: Object[])</text>
+    <text x="8" y="95.6" class="m" style="font-size:8.8px">+close()</text>
+    <text x="8" y="107.8" class="m" style="font-size:8.8px">-createEntry(entry: Object): HTMLElement</text>
+    <text x="8" y="120.0" class="m" style="font-size:8.8px">-position(menu: HTMLElement, anchor: HTMLElement)</text>
   </g>
-
-  <!-- Connectors -->
-  <g stroke="#334155" stroke-width="1.6" fill="none">
-    <line x1="418" y1="204" x2="448" y2="204" marker-end="url(#assoc)"/>
-    <line x1="418" y1="350" x2="448" y2="350" marker-start="url(#compose)"/>
-    <line x1="228" y1="396" x2="228" y2="430" marker-start="url(#compose)"/>
-    <path d="M 820 204 L 850 204 L 850 320 L 880 320" stroke-dasharray="6,4" marker-end="url(#assoc)"/>
-    <line x1="1140" y1="152" x2="1160" y2="152" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
-    <line x1="1300" y1="234" x2="1300" y2="264" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
-    <line x1="1160" y1="438" x2="1160" y2="466" marker-end="url(#assoc)"/>
-    <line x1="1160" y1="584" x2="1160" y2="612" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+  <g transform="translate(439,478)">
+    <rect width="338" height="104" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="169.0" y="17" class="cls-name">Toast</text>
+    <line x1="0" y1="24" x2="338" y2="24" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="37.2" class="m" style="font-size:8.8px" text-decoration="underline">+DISPLAY_MS: number</text>
+    <text x="8" y="49.4" class="m" style="font-size:8.8px">-element: HTMLElement</text>
+    <text x="8" y="61.6" class="m" style="font-size:8.8px">-timer: number</text>
+    <line x1="0" y1="70" x2="338" y2="70" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="83.2" class="m" style="font-size:8.8px">+Toast(element: HTMLElement)</text>
+    <text x="8" y="95.4" class="m" style="font-size:8.8px">+show(message: string)</text>
+  </g>
+  <g transform="translate(439,594)">
+    <rect width="338" height="214" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="169.0" y="17" class="cls-name">UiFormat</text>
+    <line x1="0" y1="24" x2="338" y2="24" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="37.2" class="m" style="font-size:8.8px" text-decoration="underline">+TAG_LABELS: Object</text>
+    <text x="8" y="49.4" class="m" style="font-size:8.8px" text-decoration="underline">+SEVERITY_LABELS: Object</text>
+    <text x="8" y="61.6" class="m" style="font-size:8.8px" text-decoration="underline">+SEVERITY_RANK: Object</text>
+    <text x="8" y="73.8" class="m" style="font-size:8.8px" text-decoration="underline">+ICONS: Object</text>
+    <line x1="0" y1="82" x2="338" y2="82" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="95.2" class="m" style="font-size:8.8px" text-decoration="underline">+allowanceSummary(policy: AirlinePolicy): string</text>
+    <text x="8" y="107.4" class="m" style="font-size:8.8px" text-decoration="underline">+shortBagName(bag: LuggageView): string</text>
+    <text x="8" y="119.6" class="m" style="font-size:8.8px" text-decoration="underline">+titleCase(str: string): string</text>
+    <text x="8" y="131.8" class="m" style="font-size:8.8px" text-decoration="underline">+escapeHtml(str: string): string</text>
+    <text x="8" y="144.0" class="m" style="font-size:8.8px" text-decoration="underline">+tagLabel(tag: string): string</text>
+    <text x="8" y="156.2" class="m" style="font-size:8.8px" text-decoration="underline">+severityLabel(severity: string): string</text>
+    <text x="8" y="168.4" class="m" style="font-size:8.8px" text-decoration="underline">+worstSeverity(findings: ComplianceFinding[]): string</text>
+    <text x="8" y="180.6" class="m" style="font-size:8.8px" text-decoration="underline">+capacityStatus(pct: number): string</text>
+    <text x="8" y="192.8" class="m" style="font-size:8.8px" text-decoration="underline">+itemIcon(item: PackableItem): string</text>
+    <text x="8" y="205.0" class="m" style="font-size:8.8px" text-decoration="underline">+bagSvg(bag: LuggageView): string</text>
+  </g>
+  <g transform="translate(439,820)">
+    <rect width="338" height="214" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="169.0" y="17" class="cls-name">AddItemForm</text>
+    <line x1="0" y1="24" x2="338" y2="24" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="37.2" class="m" style="font-size:8.8px" text-decoration="underline">+PLACEHOLDERS: Object</text>
+    <text x="8" y="49.4" class="m" style="font-size:8.8px">-form: HTMLFormElement</text>
+    <text x="8" y="61.6" class="m" style="font-size:8.8px">-typeSelect: HTMLSelectElement</text>
+    <text x="8" y="73.8" class="m" style="font-size:8.8px">-nameInput: HTMLInputElement</text>
+    <text x="8" y="86.0" class="m" style="font-size:8.8px">-weightInput: HTMLInputElement</text>
+    <text x="8" y="98.2" class="m" style="font-size:8.8px">-volumeInput: HTMLInputElement</text>
+    <text x="8" y="110.4" class="m" style="font-size:8.8px">-liquidMlInput: HTMLInputElement</text>
+    <text x="8" y="122.6" class="m" style="font-size:8.8px">-liquidField: HTMLElement</text>
+    <text x="8" y="134.8" class="m" style="font-size:8.8px">-batteryMahInput: HTMLInputElement</text>
+    <text x="8" y="147.0" class="m" style="font-size:8.8px">-batteryField: HTMLElement</text>
+    <text x="8" y="159.2" class="m" style="font-size:8.8px">-fragileInput: HTMLInputElement</text>
+    <line x1="0" y1="168" x2="338" y2="168" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="181.2" class="m" style="font-size:8.8px">+AddItemForm(onSubmit: Function)</text>
+    <text x="8" y="193.4" class="m" style="font-size:8.8px">+reset()</text>
+    <text x="8" y="205.6" class="m" style="font-size:8.8px">-syncTypeFields()</text>
+  </g>
+  <g transform="translate(439,1046)">
+    <rect width="338" height="165" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="169.0" y="17" class="cls-name">BagColumnView</text>
+    <line x1="0" y1="24" x2="338" y2="24" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="37.2" class="m" style="font-size:8.8px">-dragDrop: DragDropController</text>
+    <text x="8" y="49.4" class="m" style="font-size:8.8px">-itemCards: ItemCardView</text>
+    <text x="8" y="61.6" class="m" style="font-size:8.8px">-onRemove: Function</text>
+    <line x1="0" y1="70" x2="338" y2="70" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="83.2" class="m" style="font-size:8.8px">+BagColumnView(dragDrop: DragDropController,</text>
+    <text x="8" y="95.4" class="m" style="font-size:8.8px">    itemCards: ItemCardView, onRemove: Function)</text>
+    <text x="8" y="107.6" class="m" style="font-size:8.8px">+create(bag: LuggageView, bagFindings: ComplianceFinding[],</text>
+    <text x="8" y="119.8" class="m" style="font-size:8.8px">    findingsByItem: Object): HTMLElement</text>
+    <text x="8" y="132.0" class="m" style="font-size:8.8px" text-decoration="underline">-meterHtml(kind: string, label: string, valueHtml: string,</text>
+    <text x="8" y="144.2" class="m" style="font-size:8.8px" text-decoration="underline">    pct: number, status: string,</text>
+    <text x="8" y="156.4" class="m" style="font-size:8.8px" text-decoration="underline">    extraClass: string = ''): string</text>
+  </g>
+  <g transform="translate(439,1223)">
+    <rect width="338" height="177" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="169.0" y="17" class="cls-name">DragDropController</text>
+    <line x1="0" y1="24" x2="338" y2="24" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="37.2" class="m" style="font-size:8.8px">-onDrop: Function</text>
+    <text x="8" y="49.4" class="m" style="font-size:8.8px">-bagsById: Map&lt;string, LuggageView&gt;</text>
+    <text x="8" y="61.6" class="m" style="font-size:8.8px">-dragState: Object</text>
+    <line x1="0" y1="70" x2="338" y2="70" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="83.2" class="m" style="font-size:8.8px">+DragDropController(onDrop: Function)</text>
+    <text x="8" y="95.4" class="m" style="font-size:8.8px">+setBags(bags: LuggageView[])</text>
+    <text x="8" y="107.6" class="m" style="font-size:8.8px">+makeDraggable(card: HTMLElement, item: PackableItem,</text>
+    <text x="8" y="119.8" class="m" style="font-size:8.8px">    sourceId: string, onStart: Function)</text>
+    <text x="8" y="132.0" class="m" style="font-size:8.8px">+makeDropZone(zone: HTMLElement)</text>
+    <text x="8" y="144.2" class="m" style="font-size:8.8px">+endDrag()</text>
+    <text x="8" y="156.4" class="m" style="font-size:8.8px">-showPreview(zone: HTMLElement)</text>
+    <text x="8" y="168.6" class="m" style="font-size:8.8px" text-decoration="underline">-clearPreview(zone: HTMLElement)</text>
+  </g>
+  <g transform="translate(439,1412)">
+    <rect width="338" height="92" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="169.0" y="17" class="cls-name">AdvicePanel</text>
+    <line x1="0" y1="24" x2="338" y2="24" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="37.2" class="m" style="font-size:8.8px">-advisoryBox: HTMLElement</text>
+    <text x="8" y="49.4" class="m" style="font-size:8.8px">-tipsList: HTMLElement</text>
+    <line x1="0" y1="58" x2="338" y2="58" stroke="#6d28d9" stroke-width="1.2"/>
+    <text x="8" y="71.2" class="m" style="font-size:8.8px">+AdvicePanel()</text>
+    <text x="8" y="83.4" class="m" style="font-size:8.8px">+render(advisory: AdvisoryView)</text>
+  </g>
+  <g transform="translate(831,100)">
+    <rect width="338" height="104" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="169.0" y="17" class="cls-name">Main</text>
+    <line x1="0" y1="24" x2="338" y2="24" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="37.2" class="m" style="font-size:8.8px" text-decoration="underline">+PORT: int</text>
+    <text x="8" y="49.4" class="m" style="font-size:8.8px" text-decoration="underline">+DATA_FILE_PROPERTY: String</text>
+    <line x1="0" y1="58" x2="338" y2="58" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="71.2" class="m" style="font-size:8.8px" text-decoration="underline">+main(args: String[])</text>
+    <text x="8" y="83.4" class="m" style="font-size:8.8px" text-decoration="underline">+buildApplication(dataFile: Path): ApiController</text>
+    <text x="8" y="95.6" class="m" style="font-size:8.8px" text-decoration="underline">-resolveDataFile(): Path</text>
+  </g>
+  <g transform="translate(831,216)">
+    <rect width="338" height="287" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="169.0" y="17" class="cls-name">ApiController</text>
+    <line x1="0" y1="24" x2="338" y2="24" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="37.2" class="m" style="font-size:8.8px">-session: TripSession</text>
+    <text x="8" y="49.4" class="m" style="font-size:8.8px">-presenter: ResponsePresenter</text>
+    <text x="8" y="61.6" class="m" style="font-size:8.8px">-readinessChecker: ReadinessChecker</text>
+    <line x1="0" y1="70" x2="338" y2="70" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="83.2" class="m" style="font-size:8.8px">+ApiController(session: TripSession,</text>
+    <text x="8" y="95.4" class="m" style="font-size:8.8px">    presenter: ResponsePresenter,</text>
+    <text x="8" y="107.6" class="m" style="font-size:8.8px">    readinessChecker: ReadinessChecker)</text>
+    <text x="8" y="119.8" class="m" style="font-size:8.8px">+registerRoutes(app: Javalin)</text>
+    <text x="8" y="132.0" class="m" style="font-size:8.8px">+getCatalog(): CatalogResponse</text>
+    <text x="8" y="144.2" class="m" style="font-size:8.8px">+getState(): StateResponse</text>
+    <text x="8" y="156.4" class="m" style="font-size:8.8px">+checkReadiness(): ReadinessReport</text>
+    <text x="8" y="168.6" class="m" style="font-size:8.8px">+createTrip(req: CreateTripRequest): StateResponse</text>
+    <text x="8" y="180.8" class="m" style="font-size:8.8px">+addItem(req: AddItemRequest): StateResponse</text>
+    <text x="8" y="193.0" class="m" style="font-size:8.8px">+updateItem(itemId: String,</text>
+    <text x="8" y="205.2" class="m" style="font-size:8.8px">    req: UpdateItemRequest): StateResponse</text>
+    <text x="8" y="217.4" class="m" style="font-size:8.8px">+deleteItem(itemId: String): StateResponse</text>
+    <text x="8" y="229.6" class="m" style="font-size:8.8px">+moveItem(itemId: String,</text>
+    <text x="8" y="241.8" class="m" style="font-size:8.8px">    req: MoveItemRequest): StateResponse</text>
+    <text x="8" y="254.0" class="m" style="font-size:8.8px">+addLuggage(req: AddLuggageRequest): StateResponse</text>
+    <text x="8" y="266.2" class="m" style="font-size:8.8px">+undo(): StateResponse</text>
+    <text x="8" y="278.4" class="m" style="font-size:8.8px">+removeLuggage(luggageId: String): StateResponse</text>
+  </g>
+  <g transform="translate(831,515)">
+    <rect width="338" height="237" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="169.0" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="169.0" y="27" class="cls-name">CreateTripRequest</text>
+    <line x1="0" y1="34" x2="338" y2="34" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="47.2" class="m" style="font-size:8.8px">-destinationCode: String</text>
+    <text x="8" y="59.4" class="m" style="font-size:8.8px">-season: String</text>
+    <text x="8" y="71.6" class="m" style="font-size:8.8px">-purpose: String</text>
+    <text x="8" y="83.8" class="m" style="font-size:8.8px">-durationDays: int</text>
+    <text x="8" y="96.0" class="m" style="font-size:8.8px">-airlineTier: String</text>
+    <line x1="0" y1="105" x2="338" y2="105" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="118.2" class="m" style="font-size:8.8px">+CreateTripRequest(destinationCode: String, season: String,</text>
+    <text x="8" y="130.4" class="m" style="font-size:8.8px">    purpose: String, durationDays: int,</text>
+    <text x="8" y="142.6" class="m" style="font-size:8.8px">    airlineTier: String)</text>
+    <text x="8" y="154.8" class="m" style="font-size:8.8px">+destinationCode(): String</text>
+    <text x="8" y="167.0" class="m" style="font-size:8.8px">+season(): String</text>
+    <text x="8" y="179.2" class="m" style="font-size:8.8px">+purpose(): String</text>
+    <text x="8" y="191.4" class="m" style="font-size:8.8px">+durationDays(): int</text>
+    <text x="8" y="203.6" class="m" style="font-size:8.8px">+airlineTier(): String</text>
+    <text x="8" y="215.8" class="m" style="font-size:8.8px">+toSeason(): Season</text>
+    <text x="8" y="228.0" class="m" style="font-size:8.8px">+toPurpose(): TripPurpose</text>
+  </g>
+  <g transform="translate(831,764)">
+    <rect width="338" height="175" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="169.0" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="169.0" y="27" class="cls-name">UpdateItemRequest</text>
+    <line x1="0" y1="34" x2="338" y2="34" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="47.2" class="m" style="font-size:8.8px">-weightKg: double</text>
+    <text x="8" y="59.4" class="m" style="font-size:8.8px">-volumeL: double</text>
+    <text x="8" y="71.6" class="m" style="font-size:8.8px">-liquidMl: Integer</text>
+    <text x="8" y="83.8" class="m" style="font-size:8.8px">-batteryMah: Integer</text>
+    <line x1="0" y1="92" x2="338" y2="92" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="105.2" class="m" style="font-size:8.8px">+UpdateItemRequest(weightKg: double, volumeL: double,</text>
+    <text x="8" y="117.4" class="m" style="font-size:8.8px">    liquidMl: Integer, batteryMah: Integer)</text>
+    <text x="8" y="129.6" class="m" style="font-size:8.8px">+weightKg(): double</text>
+    <text x="8" y="141.8" class="m" style="font-size:8.8px">+volumeL(): double</text>
+    <text x="8" y="154.0" class="m" style="font-size:8.8px">+liquidMl(): Integer</text>
+    <text x="8" y="166.2" class="m" style="font-size:8.8px">+batteryMah(): Integer</text>
+  </g>
+  <g transform="translate(831,951)">
+    <rect width="338" height="90" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="169.0" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="169.0" y="27" class="cls-name">AddLuggageRequest</text>
+    <line x1="0" y1="34" x2="338" y2="34" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="47.2" class="m" style="font-size:8.8px">-category: String</text>
+    <line x1="0" y1="56" x2="338" y2="56" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="69.2" class="m" style="font-size:8.8px">+AddLuggageRequest(category: String)</text>
+    <text x="8" y="81.4" class="m" style="font-size:8.8px">+category(): String</text>
+  </g>
+  <g transform="translate(831,1053)">
+    <rect width="338" height="163" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="169.0" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="169.0" y="27" class="cls-name">StateResponse</text>
+    <line x1="0" y1="34" x2="338" y2="34" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="47.2" class="m" style="font-size:8.8px">-trip: TripView</text>
+    <text x="8" y="59.4" class="m" style="font-size:8.8px">-findings: List&lt;ComplianceFinding&gt;</text>
+    <text x="8" y="71.6" class="m" style="font-size:8.8px">-advisory: AdvisoryView</text>
+    <line x1="0" y1="80" x2="338" y2="80" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="93.2" class="m" style="font-size:8.8px">+StateResponse(trip: TripView,</text>
+    <text x="8" y="105.4" class="m" style="font-size:8.8px">    findings: List&lt;ComplianceFinding&gt;,</text>
+    <text x="8" y="117.6" class="m" style="font-size:8.8px">    advisory: AdvisoryView)</text>
+    <text x="8" y="129.8" class="m" style="font-size:8.8px">+trip(): TripView</text>
+    <text x="8" y="142.0" class="m" style="font-size:8.8px">+findings(): List&lt;ComplianceFinding&gt;</text>
+    <text x="8" y="154.2" class="m" style="font-size:8.8px">+advisory(): AdvisoryView</text>
+  </g>
+  <g transform="translate(831,1228)">
+    <rect width="338" height="492" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="169.0" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="169.0" y="27" class="cls-name">LuggageView</text>
+    <line x1="0" y1="34" x2="338" y2="34" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="47.2" class="m" style="font-size:8.8px">-id: String</text>
+    <text x="8" y="59.4" class="m" style="font-size:8.8px">-name: String</text>
+    <text x="8" y="71.6" class="m" style="font-size:8.8px">-category: String</text>
+    <text x="8" y="83.8" class="m" style="font-size:8.8px">-cabinBag: boolean</text>
+    <text x="8" y="96.0" class="m" style="font-size:8.8px">-dimensions: String</text>
+    <text x="8" y="108.2" class="m" style="font-size:8.8px">-maxCapacityL: double</text>
+    <text x="8" y="120.4" class="m" style="font-size:8.8px">-usedVolumeL: double</text>
+    <text x="8" y="132.6" class="m" style="font-size:8.8px">-fillPercentage: double</text>
+    <text x="8" y="144.8" class="m" style="font-size:8.8px">-capacityStatus: CapacityStatus</text>
+    <text x="8" y="157.0" class="m" style="font-size:8.8px">-overflowing: boolean</text>
+    <text x="8" y="169.2" class="m" style="font-size:8.8px">-emptyWeightKg: double</text>
+    <text x="8" y="181.4" class="m" style="font-size:8.8px">-totalWeightKg: double</text>
+    <text x="8" y="193.6" class="m" style="font-size:8.8px">-airlineWeightLimitKg: double</text>
+    <text x="8" y="205.8" class="m" style="font-size:8.8px">-items: List&lt;PackableItem&gt;</text>
+    <line x1="0" y1="214" x2="338" y2="214" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="227.2" class="m" style="font-size:8.8px">+LuggageView(id: String, name: String, category: String,</text>
+    <text x="8" y="239.4" class="m" style="font-size:8.8px">    cabinBag: boolean, dimensions: String,</text>
+    <text x="8" y="251.6" class="m" style="font-size:8.8px">    maxCapacityL: double, usedVolumeL: double,</text>
+    <text x="8" y="263.8" class="m" style="font-size:8.8px">    fillPercentage: double, capacityStatus: CapacityStatus,</text>
+    <text x="8" y="276.0" class="m" style="font-size:8.8px">    overflowing: boolean, emptyWeightKg: double,</text>
+    <text x="8" y="288.2" class="m" style="font-size:8.8px">    totalWeightKg: double, airlineWeightLimitKg: double,</text>
+    <text x="8" y="300.4" class="m" style="font-size:8.8px">    items: List&lt;PackableItem&gt;)</text>
+    <text x="8" y="312.6" class="m" style="font-size:8.8px">+id(): String</text>
+    <text x="8" y="324.8" class="m" style="font-size:8.8px">+name(): String</text>
+    <text x="8" y="337.0" class="m" style="font-size:8.8px">+category(): String</text>
+    <text x="8" y="349.2" class="m" style="font-size:8.8px">+cabinBag(): boolean</text>
+    <text x="8" y="361.4" class="m" style="font-size:8.8px">+dimensions(): String</text>
+    <text x="8" y="373.6" class="m" style="font-size:8.8px">+maxCapacityL(): double</text>
+    <text x="8" y="385.8" class="m" style="font-size:8.8px">+usedVolumeL(): double</text>
+    <text x="8" y="398.0" class="m" style="font-size:8.8px">+fillPercentage(): double</text>
+    <text x="8" y="410.2" class="m" style="font-size:8.8px">+capacityStatus(): CapacityStatus</text>
+    <text x="8" y="422.4" class="m" style="font-size:8.8px">+overflowing(): boolean</text>
+    <text x="8" y="434.6" class="m" style="font-size:8.8px">+emptyWeightKg(): double</text>
+    <text x="8" y="446.8" class="m" style="font-size:8.8px">+totalWeightKg(): double</text>
+    <text x="8" y="459.0" class="m" style="font-size:8.8px">+airlineWeightLimitKg(): double</text>
+    <text x="8" y="471.2" class="m" style="font-size:8.8px">+items(): List&lt;PackableItem&gt;</text>
+    <text x="8" y="483.4" class="m" style="font-size:8.8px" text-decoration="underline">+from(bag: Luggage, policy: AirlinePolicy): LuggageView</text>
+  </g>
+  <g transform="translate(831,1732)">
+    <rect width="338" height="224" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="169.0" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="169.0" y="27" class="cls-name">CatalogResponse</text>
+    <line x1="0" y1="34" x2="338" y2="34" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="47.2" class="m" style="font-size:8.8px">-destinations: List&lt;Destination&gt;</text>
+    <text x="8" y="59.4" class="m" style="font-size:8.8px">-airlineTiers: List&lt;AirlinePolicy&gt;</text>
+    <text x="8" y="71.6" class="m" style="font-size:8.8px">-seasons: List&lt;Season&gt;</text>
+    <text x="8" y="83.8" class="m" style="font-size:8.8px">-purposes: List&lt;TripPurpose&gt;</text>
+    <text x="8" y="96.0" class="m" style="font-size:8.8px">-tags: List&lt;ItemTag&gt;</text>
+    <line x1="0" y1="105" x2="338" y2="105" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="118.2" class="m" style="font-size:8.8px">+CatalogResponse(destinations: List&lt;Destination&gt;,</text>
+    <text x="8" y="130.4" class="m" style="font-size:8.8px">    airlineTiers: List&lt;AirlinePolicy&gt;,</text>
+    <text x="8" y="142.6" class="m" style="font-size:8.8px">    seasons: List&lt;Season&gt;, purposes: List&lt;TripPurpose&gt;,</text>
+    <text x="8" y="154.8" class="m" style="font-size:8.8px">    tags: List&lt;ItemTag&gt;)</text>
+    <text x="8" y="167.0" class="m" style="font-size:8.8px">+destinations(): List&lt;Destination&gt;</text>
+    <text x="8" y="179.2" class="m" style="font-size:8.8px">+airlineTiers(): List&lt;AirlinePolicy&gt;</text>
+    <text x="8" y="191.4" class="m" style="font-size:8.8px">+seasons(): List&lt;Season&gt;</text>
+    <text x="8" y="203.6" class="m" style="font-size:8.8px">+purposes(): List&lt;TripPurpose&gt;</text>
+    <text x="8" y="215.8" class="m" style="font-size:8.8px">+tags(): List&lt;ItemTag&gt;</text>
+  </g>
+  <g transform="translate(1183,100)">
+    <rect width="333" height="201" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="166.5" y="17" class="cls-name">PackWiseApplication</text>
+    <line x1="0" y1="24" x2="333" y2="24" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="37.2" class="m" style="font-size:8.8px">-port: int</text>
+    <text x="8" y="49.4" class="m" style="font-size:8.8px">-dataFile: Path</text>
+    <text x="8" y="61.6" class="m" style="font-size:8.8px">-controller: ApiController</text>
+    <text x="8" y="73.8" class="m" style="font-size:8.8px">-server: Javalin</text>
+    <line x1="0" y1="82" x2="333" y2="82" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="95.2" class="m" style="font-size:8.8px">+PackWiseApplication(port: int, dataFile: Path)</text>
+    <text x="8" y="107.4" class="m" style="font-size:8.8px">+build(): ApiController</text>
+    <text x="8" y="119.6" class="m" style="font-size:8.8px">+start()</text>
+    <text x="8" y="131.8" class="m" style="font-size:8.8px">+stop()</text>
+    <text x="8" y="144.0" class="m" style="font-size:8.8px">+getController(): ApiController</text>
+    <text x="8" y="156.2" class="m" style="font-size:8.8px">-openSavedOrDefaultTrip(session: TripSession,</text>
+    <text x="8" y="168.4" class="m" style="font-size:8.8px">    catalog: CatalogRepository,</text>
+    <text x="8" y="180.6" class="m" style="font-size:8.8px">    airlinePolicies: AirlinePolicyProvider,</text>
+    <text x="8" y="192.8" class="m" style="font-size:8.8px">    itemFactory: ItemFactory, tripStore: TripStore)</text>
+  </g>
+  <g transform="translate(1183,313)">
+    <rect width="333" height="226" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="166.5" y="17" class="cls-name">ResponsePresenter</text>
+    <line x1="0" y1="24" x2="333" y2="24" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="37.2" class="m" style="font-size:8.8px">-session: TripSession</text>
+    <text x="8" y="49.4" class="m" style="font-size:8.8px">-catalog: CatalogRepository</text>
+    <text x="8" y="61.6" class="m" style="font-size:8.8px">-airlinePolicies: AirlinePolicyProvider</text>
+    <text x="8" y="73.8" class="m" style="font-size:8.8px">-findingProviders: List&lt;FindingProvider&gt;</text>
+    <text x="8" y="86.0" class="m" style="font-size:8.8px">-luggageAdvice: LuggageAdviceProvider</text>
+    <text x="8" y="98.2" class="m" style="font-size:8.8px">-tipProvider: TipProvider</text>
+    <line x1="0" y1="107" x2="333" y2="107" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="120.2" class="m" style="font-size:8.8px">+ResponsePresenter(session: TripSession,</text>
+    <text x="8" y="132.4" class="m" style="font-size:8.8px">    catalog: CatalogRepository,</text>
+    <text x="8" y="144.6" class="m" style="font-size:8.8px">    airlinePolicies: AirlinePolicyProvider,</text>
+    <text x="8" y="156.8" class="m" style="font-size:8.8px">    findingProviders: List&lt;FindingProvider&gt;,</text>
+    <text x="8" y="169.0" class="m" style="font-size:8.8px">    luggageAdvice: LuggageAdviceProvider,</text>
+    <text x="8" y="181.2" class="m" style="font-size:8.8px">    tipProvider: TipProvider)</text>
+    <text x="8" y="193.4" class="m" style="font-size:8.8px">+presentState(): StateResponse</text>
+    <text x="8" y="205.6" class="m" style="font-size:8.8px">+presentCatalog(): CatalogResponse</text>
+    <text x="8" y="217.8" class="m" style="font-size:8.8px">-collectFindings(): List&lt;ComplianceFinding&gt;</text>
+  </g>
+  <g transform="translate(1183,551)">
+    <rect width="333" height="333" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="166.5" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="166.5" y="27" class="cls-name">AddItemRequest</text>
+    <line x1="0" y1="34" x2="333" y2="34" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="47.2" class="m" style="font-size:8.8px">-itemType: String</text>
+    <text x="8" y="59.4" class="m" style="font-size:8.8px">-name: String</text>
+    <text x="8" y="71.6" class="m" style="font-size:8.8px">-category: String</text>
+    <text x="8" y="83.8" class="m" style="font-size:8.8px">-weightKg: double</text>
+    <text x="8" y="96.0" class="m" style="font-size:8.8px">-volumeL: double</text>
+    <text x="8" y="108.2" class="m" style="font-size:8.8px">-liquidMl: int</text>
+    <text x="8" y="120.4" class="m" style="font-size:8.8px">-batteryMah: int</text>
+    <text x="8" y="132.6" class="m" style="font-size:8.8px">-tags: List&lt;String&gt;</text>
+    <text x="8" y="144.8" class="m" style="font-size:8.8px">-targetBagId: String</text>
+    <line x1="0" y1="153" x2="333" y2="153" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="166.2" class="m" style="font-size:8.8px">+AddItemRequest(itemType: String, name: String,</text>
+    <text x="8" y="178.4" class="m" style="font-size:8.8px">    category: String, weightKg: double, volumeL: double,</text>
+    <text x="8" y="190.6" class="m" style="font-size:8.8px">    liquidMl: int, batteryMah: int, tags: List&lt;String&gt;,</text>
+    <text x="8" y="202.8" class="m" style="font-size:8.8px">    targetBagId: String)</text>
+    <text x="8" y="215.0" class="m" style="font-size:8.8px">+itemType(): String</text>
+    <text x="8" y="227.2" class="m" style="font-size:8.8px">+name(): String</text>
+    <text x="8" y="239.4" class="m" style="font-size:8.8px">+category(): String</text>
+    <text x="8" y="251.6" class="m" style="font-size:8.8px">+weightKg(): double</text>
+    <text x="8" y="263.8" class="m" style="font-size:8.8px">+volumeL(): double</text>
+    <text x="8" y="276.0" class="m" style="font-size:8.8px">+liquidMl(): int</text>
+    <text x="8" y="288.2" class="m" style="font-size:8.8px">+batteryMah(): int</text>
+    <text x="8" y="300.4" class="m" style="font-size:8.8px">+tags(): List&lt;String&gt;</text>
+    <text x="8" y="312.6" class="m" style="font-size:8.8px">+targetBagId(): String</text>
+    <text x="8" y="324.8" class="m" style="font-size:8.8px">+toItemTags(): Set&lt;ItemTag&gt;</text>
+  </g>
+  <g transform="translate(1183,896)">
+    <rect width="333" height="90" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="166.5" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="166.5" y="27" class="cls-name">MoveItemRequest</text>
+    <line x1="0" y1="34" x2="333" y2="34" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="47.2" class="m" style="font-size:8.8px">-targetContainerId: String</text>
+    <line x1="0" y1="56" x2="333" y2="56" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="69.2" class="m" style="font-size:8.8px">+MoveItemRequest(targetContainerId: String)</text>
+    <text x="8" y="81.4" class="m" style="font-size:8.8px">+targetContainerId(): String</text>
+  </g>
+  <g transform="translate(1183,998)">
+    <rect width="333" height="78" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="166.5" y="17" class="cls-name">EnumParser</text>
+    <line x1="0" y1="24" x2="333" y2="24" stroke="#a21caf" stroke-width="1.2"/>
+    <line x1="0" y1="32" x2="333" y2="32" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="45.2" class="m" style="font-size:8.8px">-EnumParser()</text>
+    <text x="8" y="57.4" class="m" style="font-size:8.8px" text-decoration="underline">&lt;parse(type: Class&gt;E~, value: String,</text>
+    <text x="8" y="69.6" class="m" style="font-size:8.8px" text-decoration="underline">    fieldLabel: String) E</text>
+  </g>
+  <g transform="translate(1183,1088)">
+    <rect width="333" height="456" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="166.5" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="166.5" y="27" class="cls-name">TripView</text>
+    <line x1="0" y1="34" x2="333" y2="34" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="47.2" class="m" style="font-size:8.8px">-destination: Destination</text>
+    <text x="8" y="59.4" class="m" style="font-size:8.8px">-season: Season</text>
+    <text x="8" y="71.6" class="m" style="font-size:8.8px">-purpose: TripPurpose</text>
+    <text x="8" y="83.8" class="m" style="font-size:8.8px">-durationDays: int</text>
+    <text x="8" y="96.0" class="m" style="font-size:8.8px">-airlinePolicy: AirlinePolicy</text>
+    <text x="8" y="108.2" class="m" style="font-size:8.8px">-aboveAllowedAmount: boolean</text>
+    <text x="8" y="120.4" class="m" style="font-size:8.8px">-maxLuggage: int</text>
+    <text x="8" y="132.6" class="m" style="font-size:8.8px">-canUndo: boolean</text>
+    <text x="8" y="144.8" class="m" style="font-size:8.8px">-plannedVolumeL: double</text>
+    <text x="8" y="157.0" class="m" style="font-size:8.8px">-plannedWeightKg: double</text>
+    <text x="8" y="169.2" class="m" style="font-size:8.8px">-unpackedItems: List&lt;PackableItem&gt;</text>
+    <text x="8" y="181.4" class="m" style="font-size:8.8px">-luggageContainers: List&lt;LuggageView&gt;</text>
+    <line x1="0" y1="190" x2="333" y2="190" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="203.2" class="m" style="font-size:8.8px">+TripView(destination: Destination, season: Season,</text>
+    <text x="8" y="215.4" class="m" style="font-size:8.8px">    purpose: TripPurpose, durationDays: int,</text>
+    <text x="8" y="227.6" class="m" style="font-size:8.8px">    airlinePolicy: AirlinePolicy,</text>
+    <text x="8" y="239.8" class="m" style="font-size:8.8px">    aboveAllowedAmount: boolean, maxLuggage: int,</text>
+    <text x="8" y="252.0" class="m" style="font-size:8.8px">    canUndo: boolean, plannedVolumeL: double,</text>
+    <text x="8" y="264.2" class="m" style="font-size:8.8px">    plannedWeightKg: double,</text>
+    <text x="8" y="276.4" class="m" style="font-size:8.8px">    unpackedItems: List&lt;PackableItem&gt;,</text>
+    <text x="8" y="288.6" class="m" style="font-size:8.8px">    luggageContainers: List&lt;LuggageView&gt;)</text>
+    <text x="8" y="300.8" class="m" style="font-size:8.8px">+destination(): Destination</text>
+    <text x="8" y="313.0" class="m" style="font-size:8.8px">+season(): Season</text>
+    <text x="8" y="325.2" class="m" style="font-size:8.8px">+purpose(): TripPurpose</text>
+    <text x="8" y="337.4" class="m" style="font-size:8.8px">+durationDays(): int</text>
+    <text x="8" y="349.6" class="m" style="font-size:8.8px">+airlinePolicy(): AirlinePolicy</text>
+    <text x="8" y="361.8" class="m" style="font-size:8.8px">+aboveAllowedAmount(): boolean</text>
+    <text x="8" y="374.0" class="m" style="font-size:8.8px">+maxLuggage(): int</text>
+    <text x="8" y="386.2" class="m" style="font-size:8.8px">+canUndo(): boolean</text>
+    <text x="8" y="398.4" class="m" style="font-size:8.8px">+plannedVolumeL(): double</text>
+    <text x="8" y="410.6" class="m" style="font-size:8.8px">+plannedWeightKg(): double</text>
+    <text x="8" y="422.8" class="m" style="font-size:8.8px">+unpackedItems(): List&lt;PackableItem&gt;</text>
+    <text x="8" y="435.0" class="m" style="font-size:8.8px">+luggageContainers(): List&lt;LuggageView&gt;</text>
+    <text x="8" y="447.2" class="m" style="font-size:8.8px" text-decoration="underline">+from(trip: Trip, canUndo: boolean): TripView</text>
+  </g>
+  <g transform="translate(1183,1556)">
+    <rect width="333" height="175" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="166.5" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="166.5" y="27" class="cls-name">AdvisoryView</text>
+    <line x1="0" y1="34" x2="333" y2="34" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="47.2" class="m" style="font-size:8.8px">-recommendedBagType: String</text>
+    <text x="8" y="59.4" class="m" style="font-size:8.8px">-recommendedFeatures: List&lt;String&gt;</text>
+    <text x="8" y="71.6" class="m" style="font-size:8.8px">-tips: List&lt;String&gt;</text>
+    <line x1="0" y1="80" x2="333" y2="80" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="93.2" class="m" style="font-size:8.8px">+AdvisoryView(recommendedBagType: String,</text>
+    <text x="8" y="105.4" class="m" style="font-size:8.8px">    recommendedFeatures: List&lt;String&gt;, tips: List&lt;String&gt;)</text>
+    <text x="8" y="117.6" class="m" style="font-size:8.8px">+recommendedBagType(): String</text>
+    <text x="8" y="129.8" class="m" style="font-size:8.8px">+recommendedFeatures(): List&lt;String&gt;</text>
+    <text x="8" y="142.0" class="m" style="font-size:8.8px">+tips(): List&lt;String&gt;</text>
+    <text x="8" y="154.2" class="m" style="font-size:8.8px" text-decoration="underline">+from(luggageAdvice: LuggageAdviceProvider,</text>
+    <text x="8" y="166.4" class="m" style="font-size:8.8px" text-decoration="underline">    tipProvider: TipProvider): AdvisoryView</text>
+  </g>
+  <g transform="translate(1183,1743)">
+    <rect width="333" height="90" rx="4" fill="#ffffff" stroke="#a21caf" stroke-width="1.5"/>
+    <text x="166.5" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="166.5" y="27" class="cls-name">ErrorResponse</text>
+    <line x1="0" y1="34" x2="333" y2="34" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="47.2" class="m" style="font-size:8.8px">-error: String</text>
+    <line x1="0" y1="56" x2="333" y2="56" stroke="#a21caf" stroke-width="1.2"/>
+    <text x="8" y="69.2" class="m" style="font-size:8.8px">+ErrorResponse(error: String)</text>
+    <text x="8" y="81.4" class="m" style="font-size:8.8px">+error(): String</text>
   </g>
 </svg>
