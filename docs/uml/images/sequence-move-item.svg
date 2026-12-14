@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" font-family="Segoe UI, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 660" font-family="Segoe UI, -apple-system, Arial, sans-serif">
   <defs>
     <marker id="solidArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
       <path d="M 0 1 L 10 5 L 0 9 Z" fill="#1e293b"/>
@@ -7,102 +7,115 @@
       <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.6"/>
     </marker>
     <style>
-      .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .title { font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12px; fill: #64748b; }
       .p-box { fill: #e0f2fe; stroke: #0284c7; stroke-width: 1.6; rx: 5; }
-      .p-text { font-size: 11.5px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
-      .msg { font-size: 11.5px; fill: #0f172a; font-family: Consolas, Menlo, monospace; }
-      .ret { font-size: 11px; fill: #475569; font-style: italic; }
+      .p-text { font-size: 11px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .msg { font-size: 11px; fill: #0f172a; font-family: Consolas, Menlo, monospace; }
+      .ret { font-size: 10.5px; fill: #475569; font-style: italic; }
       .act { fill: #bae6fd; stroke: #0284c7; stroke-width: 1.2; }
     </style>
   </defs>
 
-  <rect width="1120" height="620" fill="#ffffff" rx="8"/>
-  <text x="560" y="32" text-anchor="middle" class="title">SD2: Move Item Across Luggage &amp; Live Compliance / Overflow Update (UC3 &amp; UC4)</text>
+  <rect width="1260" height="660" fill="#ffffff" rx="10"/>
+  <text x="630" y="30" text-anchor="middle" class="title">SD-05: Move Item Across Luggage, Save Memento &amp; Notify Observers (UC-05 &amp; UC-12)</text>
+  <text x="630" y="48" text-anchor="middle" class="sub">Matches sequence-diagrams.md SD-05 (Move Item with Undo Memento) and SD-12 (Re-evaluate Trip Observers)</text>
 
   <!-- Actor -->
   <g stroke="#0f172a" stroke-width="2" fill="none">
-    <circle cx="55" cy="64" r="10" fill="#e0f2fe"/>
-    <line x1="55" y1="74" x2="55" y2="98"/>
-    <line x1="40" y1="84" x2="70" y2="84"/>
-    <line x1="55" y1="98" x2="44" y2="112"/>
-    <line x1="55" y1="98" x2="66" y2="112"/>
+    <circle cx="50" cy="72" r="10" fill="#e0f2fe"/>
+    <line x1="50" y1="82" x2="50" y2="104"/>
+    <line x1="36" y1="92" x2="64" y2="92"/>
+    <line x1="50" y1="104" x2="39" y2="118"/>
+    <line x1="50" y1="104" x2="61" y2="118"/>
   </g>
-  <text x="55" y="128" class="p-text">Traveler</text>
+  <text x="50" y="133" class="p-text">Traveler</text>
 
   <!-- Participants -->
-  <rect x="125" y="68" width="102" height="40" class="p-box"/>
-  <text x="176" y="92" class="p-text">HTML/JS GUI</text>
+  <rect x="108" y="76" width="114" height="40" class="p-box"/>
+  <text x="165" y="100" class="p-text">gui:PackWiseGUI</text>
 
-  <rect x="255" y="68" width="104" height="40" class="p-box"/>
-  <text x="307" y="92" class="p-text">Javalin Main</text>
+  <rect x="242" y="76" width="104" height="40" class="p-box"/>
+  <text x="294" y="100" class="p-text">api:ApiClient</text>
 
-  <rect x="387" y="68" width="104" height="40" class="p-box"/>
-  <text x="439" y="92" class="p-text">TripSession</text>
+  <rect x="366" y="76" width="122" height="40" class="p-box"/>
+  <text x="427" y="100" class="p-text">ctl:ApiController</text>
 
-  <rect x="520" y="68" width="100" height="40" class="p-box"/>
-  <text x="570" y="92" class="p-text">Luggage</text>
+  <rect x="508" y="76" width="122" height="40" class="p-box"/>
+  <text x="569" y="100" class="p-text">ses:TripSession</text>
 
-  <rect x="648" y="68" width="126" height="40" class="p-box"/>
-  <text x="711" y="92" class="p-text">CapacityObserver</text>
+  <rect x="650" y="76" width="106" height="40" class="p-box"/>
+  <text x="703" y="100" class="p-text">trip:Trip</text>
 
-  <rect x="802" y="68" width="140" height="40" class="p-box"/>
-  <text x="872" y="92" class="p-text">ComplianceObserver</text>
+  <rect x="776" y="76" width="118" height="40" class="p-box"/>
+  <text x="835" y="100" class="p-text">hist:TripHistory</text>
 
-  <rect x="970" y="68" width="115" height="40" class="p-box"/>
-  <text x="1027" y="92" class="p-text">TipsEngine</text>
+  <rect x="914" y="76" width="154" height="40" class="p-box"/>
+  <text x="991" y="100" class="p-text">obs:Capacity+Rules</text>
+
+  <rect x="1088" y="76" width="150" height="40" class="p-box"/>
+  <text x="1163" y="100" class="p-text">obs:Advice+AutoSave</text>
 
   <!-- Lifelines -->
-  <g stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6,4">
-    <line x1="55" y1="136" x2="55" y2="585"/>
-    <line x1="176" y1="108" x2="176" y2="585"/>
-    <line x1="307" y1="108" x2="307" y2="585"/>
-    <line x1="439" y1="108" x2="439" y2="585"/>
-    <line x1="570" y1="108" x2="570" y2="585"/>
-    <line x1="711" y1="108" x2="711" y2="585"/>
-    <line x1="872" y1="108" x2="872" y2="585"/>
-    <line x1="1027" y1="108" x2="1027" y2="585"/>
+  <g stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="6,4">
+    <line x1="50" y1="140" x2="50" y2="625"/>
+    <line x1="165" y1="116" x2="165" y2="625"/>
+    <line x1="294" y1="116" x2="294" y2="625"/>
+    <line x1="427" y1="116" x2="427" y2="625"/>
+    <line x1="569" y1="116" x2="569" y2="625"/>
+    <line x1="703" y1="116" x2="703" y2="625"/>
+    <line x1="835" y1="116" x2="835" y2="625"/>
+    <line x1="991" y1="116" x2="991" y2="625"/>
+    <line x1="1163" y1="116" x2="1163" y2="625"/>
   </g>
 
-  <!-- Activation Bars -->
-  <rect x="171" y="160" width="10" height="390" class="act"/>
-  <rect x="302" y="195" width="10" height="325" class="act"/>
-  <rect x="434" y="230" width="10" height="260" class="act"/>
-  <rect x="565" y="265" width="10" height="35" class="act"/>
-  <rect x="706" y="320" width="10" height="45" class="act"/>
-  <rect x="867" y="385" width="10" height="45" class="act"/>
-  <rect x="1022" y="445" width="10" height="35" class="act"/>
+  <!-- Activations -->
+  <rect x="160" y="164" width="10" height="432" class="act"/>
+  <rect x="289" y="196" width="10" height="366" class="act"/>
+  <rect x="422" y="228" width="10" height="302" class="act"/>
+  <rect x="564" y="260" width="10" height="232" class="act"/>
+  <rect x="698" y="290" width="10" height="72" class="act"/>
+  <rect x="830" y="382" width="10" height="26" class="act"/>
+  <rect x="986" y="424" width="10" height="28" class="act"/>
+  <rect x="1158" y="464" width="10" height="26" class="act"/>
 
   <!-- Messages -->
-  <line x1="55" y1="165" x2="171" y2="165" stroke="#1e293b" stroke-width="1.6" marker-end="url(#solidArrow)"/>
-  <text x="62" y="158" class="msg">1. Drag/Move item</text>
+  <line x1="50" y1="168" x2="160" y2="168" stroke="#1e293b" stroke-width="1.6" marker-end="url(#solidArrow)"/>
+  <text x="58" y="161" class="msg">1. Drop/Move item</text>
 
-  <line x1="181" y1="200" x2="302" y2="200" stroke="#1e293b" stroke-width="1.6" marker-end="url(#solidArrow)"/>
-  <text x="186" y="193" class="msg">2. POST /items/{id}/move</text>
+  <line x1="170" y1="200" x2="289" y2="200" stroke="#1e293b" stroke-width="1.6" marker-end="url(#solidArrow)"/>
+  <text x="176" y="193" class="msg">2. moveItem(id, req)</text>
 
-  <line x1="312" y1="235" x2="434" y2="235" stroke="#1e293b" stroke-width="1.6" marker-end="url(#solidArrow)"/>
-  <text x="318" y="228" class="msg">3. moveItem(id, bag)</text>
+  <line x1="299" y1="232" x2="422" y2="232" stroke="#1e293b" stroke-width="1.6" marker-end="url(#solidArrow)"/>
+  <text x="303" y="225" class="msg">3. POST /items/{id}/move</text>
 
-  <line x1="444" y1="270" x2="565" y2="270" stroke="#1e293b" stroke-width="1.6" marker-end="url(#solidArrow)"/>
-  <text x="452" y="263" class="msg">4. addItem(item)</text>
+  <line x1="432" y1="264" x2="564" y2="264" stroke="#1e293b" stroke-width="1.6" marker-end="url(#solidArrow)"/>
+  <text x="438" y="257" class="msg">4. moveItem(id, bagId)</text>
 
-  <line x1="444" y1="325" x2="706" y2="325" stroke="#1e293b" stroke-width="1.6" marker-end="url(#solidArrow)"/>
-  <text x="452" y="318" class="msg">5. onTripUpdated(trip)</text>
+  <line x1="574" y1="296" x2="698" y2="296" stroke="#1e293b" stroke-width="1.6" marker-end="url(#solidArrow)"/>
+  <text x="580" y="289" class="msg">5. createMemento()</text>
 
-  <line x1="706" y1="355" x2="575" y2="355" stroke="#1e293b" stroke-width="1.4" marker-end="url(#solidArrow)"/>
-  <text x="582" y="348" class="msg">isOverflowing()</text>
+  <line x1="698" y1="322" x2="574" y2="322" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+  <text x="598" y="316" class="ret">memento: TripMemento</text>
 
-  <line x1="444" y1="390" x2="867" y2="390" stroke="#1e293b" stroke-width="1.6" marker-end="url(#solidArrow)"/>
-  <text x="452" y="383" class="msg">6. onTripUpdated(trip) -&gt; evaluate ComplianceRules</text>
+  <line x1="574" y1="352" x2="698" y2="352" stroke="#1e293b" stroke-width="1.6" marker-end="url(#solidArrow)"/>
+  <text x="580" y="345" class="msg">6. moveItem(id, bagId)</text>
 
-  <line x1="444" y1="450" x2="1022" y2="450" stroke="#1e293b" stroke-width="1.6" marker-end="url(#solidArrow)"/>
-  <text x="452" y="443" class="msg">7. onTripUpdated(trip) -&gt; recompute luggage advisory &amp; tips</text>
+  <line x1="574" y1="388" x2="830" y2="388" stroke="#1e293b" stroke-width="1.6" marker-end="url(#solidArrow)"/>
+  <text x="580" y="381" class="msg">7. save(memento) [for Ctrl+Z Undo]</text>
 
-  <line x1="434" y1="488" x2="312" y2="488" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
-  <text x="336" y="481" class="ret">Updated state</text>
+  <line x1="574" y1="430" x2="986" y2="430" stroke="#1e293b" stroke-width="1.6" marker-end="url(#solidArrow)"/>
+  <text x="580" y="423" class="msg">8. onTripUpdated(trip) -&gt; overflow + Airline/Security/Customs/Passport rules</text>
 
-  <line x1="302" y1="518" x2="181" y2="518" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
-  <text x="190" y="511" class="ret">200 OK JSON</text>
+  <line x1="574" y1="470" x2="1158" y2="470" stroke="#1e293b" stroke-width="1.6" marker-end="url(#solidArrow)"/>
+  <text x="580" y="463" class="msg">9. onTripUpdated(trip) -&gt; LuggageRecommender, TravelTips, JsonFileTripStore</text>
 
-  <line x1="171" y1="548" x2="55" y2="548" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
-  <text x="60" y="541" class="ret">Red overflow bar &amp; tips</text>
+  <line x1="422" y1="526" x2="299" y2="526" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+  <text x="305" y="519" class="ret">presenter.presentState() JSON</text>
+
+  <line x1="289" y1="558" x2="170" y2="558" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+  <text x="190" y="551" class="ret">StateResponse</text>
+
+  <line x1="160" y1="592" x2="50" y2="592" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+  <text x="56" y="585" class="ret">Red overflow bar &amp; checks</text>
 </svg>

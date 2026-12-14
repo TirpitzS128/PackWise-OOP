@@ -1,20 +1,22 @@
 # PackWise — Class Diagrams
 
-| View | Package | Contents |
-|---|---|---|
-| CD-0 | all | Packages and their key classes |
-| CD-1 | model | Trip, its snapshot (TripMemento), destination, bags and the bag factory |
-| CD-2 | model | Items, item sizes, the item factory and catalog item templates |
-| CD-3 | policy | Airline tiers, the tier factory and baggage allowances |
-| CD-4 | policy | Compliance rules and their findings |
-| CD-5 | service | TripSession, undo history and the readiness check |
-| CD-6 | service | The trip observers and the interfaces they provide |
-| CD-7 | service | Packing strategies and the catalog |
-| CD-8 | persistence | Saving and reopening the trip |
-| CD-9 | web | Application start-up, the API controller and the response presenter |
-| CD-10 | web | Request and response objects |
-| CD-11 | gui | The page object, server access and helpers |
-| CD-12 | gui | The view objects that make up the page |
+![PackWise Architectural Class Diagram|616](images/class-diagram.svg)
+
+| View  | Package     | Contents                                                                |
+| ----- | ----------- | ----------------------------------------------------------------------- |
+| CD-0  | all         | Packages and their key classes                                          |
+| CD-1  | model       | Trip, its snapshot (TripMemento), destination, bags and the bag factory |
+| CD-2  | model       | Items, item sizes, the item factory and catalog item templates          |
+| CD-3  | policy      | Airline tiers, the tier factory and baggage allowances                  |
+| CD-4  | policy      | Compliance rules and their findings                                     |
+| CD-5  | service     | TripSession, undo history and the readiness check                       |
+| CD-6  | service     | The trip observers and the interfaces they provide                      |
+| CD-7  | service     | Packing strategies and the catalog                                      |
+| CD-8  | persistence | Saving and reopening the trip                                           |
+| CD-9  | web         | Application start-up, the API controller and the response presenter     |
+| CD-10 | web         | Request and response objects                                            |
+| CD-11 | gui         | The page object, server access and helpers                              |
+| CD-12 | gui         | The view objects that make up the page                                  |
 
 Boxes with empty compartments are classes shown in full in another view.
 
@@ -26,7 +28,7 @@ classDiagram
   namespace gui {
     class PackWiseGUI
     class ApiClient
-    class GuiViews["View objects (TripForm, AddItemForm, BagColumnView, ...)"]
+    class GuiViews
   }
   namespace web {
     class PackWiseApplication
@@ -36,28 +38,49 @@ classDiagram
   namespace service {
     class TripSession
     class TripHistory
-    class TripObserver { <<interface>> }
-    class PackingStrategyProvider { <<interface>> }
-    class PackingStrategy { <<interface>> }
-    class CatalogRepository { <<interface>> }
+    class TripObserver {
+      <<interface>>
+    }
+    class PackingStrategyProvider {
+      <<interface>>
+    }
+    class PackingStrategy {
+      <<interface>>
+    }
+    class CatalogRepository {
+      <<interface>>
+    }
     class ReadinessChecker
   }
   namespace model {
     class Trip
     class TripMemento
-    class Luggage { <<abstract>> }
+    class Luggage {
+      <<abstract>>
+    }
     class PackableItem
-    class ItemFactory { <<interface>> }
+    class ItemFactory {
+      <<interface>>
+    }
   }
   namespace policy {
-    class AirlinePolicyProvider { <<interface>> }
-    class AirlinePolicy { <<abstract>> }
-    class ComplianceRule { <<interface>> }
+    class AirlinePolicyProvider {
+      <<interface>>
+    }
+    class AirlinePolicy {
+      <<abstract>>
+    }
+    class ComplianceRule {
+      <<interface>>
+    }
   }
   namespace persistence {
-    class TripStore { <<interface>> }
+    class TripStore {
+      <<interface>>
+    }
     class TripAutoSaver
   }
+  note for GuiViews "TripForm, AddItemForm, BagColumnView,\nItemCardView, DragDropController,\nCompliancePanel, AdvicePanel,\nReadinessPanel, UnpackedListView, Toast"
   PackWiseGUI "1" --> "1" ApiClient
   PackWiseGUI "1" *-- "1..*" GuiViews
   ApiClient ..> ApiController : HTTP / JSON
@@ -845,7 +868,7 @@ classDiagram
       +getDestinations() List~Destination~
       +findDestinationByCode(code: String) Optional~Destination~
       +getItemTemplates() List~ItemTemplate~
-      -loadList(mapper: ObjectMapper, resourcePath: String, typeRef: TypeReference~List~T~~) List~T~
+      -loadList(mapper: ObjectMapper, resourcePath: String, typeRef: TypeReference~List_T~) List~T~
     }
   }
   class ItemTemplate

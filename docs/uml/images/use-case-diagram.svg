@@ -1,83 +1,157 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" font-family="Segoe UI, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 630" font-family="Segoe UI, -apple-system, Arial, sans-serif">
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    <marker id="incArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#64748b" stroke-width="1.6"/>
+    </marker>
+    <marker id="extArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#0f766e" stroke-width="1.7"/>
     </marker>
     <style>
-      .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .title { font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12px; fill: #64748b; }
       .boundary-label { font-size: 15px; font-weight: 700; fill: #1e3a8a; }
-      .uc-text { font-size: 12.5px; font-weight: 600; fill: #0f172a; text-anchor: middle; }
+      .group-label { font-size: 11.5px; font-weight: 700; fill: #475569; text-transform: uppercase; letter-spacing: 0.04em; }
+      .uc-text { font-size: 12px; font-weight: 600; fill: #0f172a; text-anchor: middle; }
+      .inc-text { font-size: 12px; font-weight: 700; fill: #1e293b; text-anchor: middle; }
       .actor-text { font-size: 14px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
-      .stereo { font-size: 11px; font-style: italic; fill: #475569; text-anchor: middle; }
+      .stereo { font-size: 10.5px; font-style: italic; fill: #475569; text-anchor: middle; }
+      .stereo-ext { font-size: 10.5px; font-style: italic; fill: #0f766e; text-anchor: middle; }
     </style>
   </defs>
 
-  <!-- Background -->
-  <rect width="920" height="560" fill="#ffffff" rx="8"/>
-  <text x="460" y="34" text-anchor="middle" class="title">PackWise — UML Use Case Diagram</text>
+  <!-- Canvas -->
+  <rect width="1280" height="630" fill="#ffffff" rx="10"/>
+  <text x="640" y="32" text-anchor="middle" class="title">PackWise — UML Use Case Diagram (2-Column Subsystem View)</text>
+  <text x="640" y="50" text-anchor="middle" class="sub">UC-01 through UC-14 (1-to-1 with Sequence Diagrams SD-01 through SD-14)</text>
 
   <!-- System Boundary -->
-  <rect x="210" y="56" width="675" height="474" rx="12" fill="#f8fafc" stroke="#1e3a8a" stroke-width="2"/>
-  <text x="547" y="82" text-anchor="middle" class="boundary-label">PackWise System (Local Java + HTML GUI)</text>
+  <rect x="165" y="66" width="1090" height="542" rx="14" fill="#f8fafc" stroke="#1e3a8a" stroke-width="2.2"/>
+  <text x="710" y="90" text-anchor="middle" class="boundary-label">PackWise System</text>
 
-  <!-- Actor: Traveler -->
-  <g stroke="#0f172a" stroke-width="2.5" fill="none">
-    <circle cx="95" cy="230" r="18" fill="#e0f2fe"/>
-    <line x1="95" y1="248" x2="95" y2="306"/>
-    <line x1="65" y1="268" x2="125" y2="268"/>
-    <line x1="95" y1="306" x2="70" y2="348"/>
-    <line x1="95" y1="306" x2="120" y2="348"/>
+  <!-- Subsystem Frames -->
+  <!-- Layer 1: Trip Lifecycle, Checks & Undo -->
+  <rect x="188" y="114" width="320" height="432" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="348" y="134" text-anchor="middle" class="group-label">Trip Lifecycle, Checks &amp; Undo</text>
+
+  <!-- Layer 2: Item & Luggage Workspace -->
+  <rect x="564" y="114" width="332" height="458" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="730" y="134" text-anchor="middle" class="group-label">Item &amp; Luggage Workspace</text>
+
+  <!-- Layer 3: System-Included Behaviors -->
+  <rect x="944" y="114" width="290" height="432" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="1089" y="134" text-anchor="middle" class="group-label">Included System Behaviors</text>
+
+  <!-- Primary Actor: Traveler -->
+  <g stroke="#0f172a" stroke-width="2.6" fill="none">
+    <circle cx="82" cy="296" r="20" fill="#e0f2fe"/>
+    <line x1="82" y1="316" x2="82" y2="380"/>
+    <line x1="48" y1="338" x2="116" y2="338"/>
+    <line x1="82" y1="380" x2="54" y2="426"/>
+    <line x1="82" y1="380" x2="110" y2="426"/>
   </g>
-  <text x="95" y="372" class="actor-text">Traveler</text>
+  <text x="82" y="452" class="actor-text">Traveler</text>
 
-  <!-- Main Use Cases -->
-  <ellipse cx="400" cy="140" rx="140" ry="32" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
-  <text x="400" y="136" class="uc-text">UC1: Configure Trip &amp;</text>
-  <text x="400" y="152" class="uc-text">Generate Starter Pack</text>
+  <!-- ================= LAYER 1 OVALS (cx = 348) ================= -->
+  <ellipse cx="348" cy="176" rx="136" ry="25" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.7"/>
+  <text x="348" y="180" class="uc-text">UC-01 Configure Trip</text>
 
-  <ellipse cx="400" cy="240" rx="140" ry="32" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
-  <text x="400" y="236" class="uc-text">UC2: Customize Items &amp;</text>
-  <text x="400" y="252" class="uc-text">Edit Weight / Volume</text>
+  <ellipse cx="348" cy="250" rx="136" ry="25" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.7"/>
+  <text x="348" y="254" class="uc-text">UC-11 Resume Saved Trip</text>
 
-  <ellipse cx="400" cy="340" rx="140" ry="32" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
-  <text x="400" y="336" class="uc-text">UC3: Pack &amp; Move Items</text>
-  <text x="400" y="352" class="uc-text">Across Luggage Boxes</text>
+  <ellipse cx="348" cy="324" rx="136" ry="25" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.7"/>
+  <text x="348" y="328" class="uc-text">UC-10 Undo Last Change</text>
 
-  <ellipse cx="400" cy="450" rx="140" ry="32" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
-  <text x="400" y="446" class="uc-text">UC4: Review Compliance &amp;</text>
-  <text x="400" y="462" class="uc-text">Dynamic Luggage Tips</text>
+  <ellipse cx="348" cy="398" rx="136" ry="25" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.7"/>
+  <text x="348" y="402" class="uc-text">UC-06 View Compliance &amp; Tips</text>
 
-  <!-- Included / Supporting Use Cases -->
-  <ellipse cx="740" cy="155" rx="112" ry="28" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
-  <text x="740" y="151" class="uc-text">Load Local JSON</text>
-  <text x="740" y="167" class="uc-text">Catalogs</text>
+  <ellipse cx="348" cy="472" rx="136" ry="25" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="348" y="476" class="uc-text">UC-09 Check Departure Readiness</text>
 
-  <ellipse cx="740" cy="285" rx="112" ry="28" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
-  <text x="740" y="281" class="uc-text">Detect Capacity</text>
-  <text x="740" y="297" class="uc-text">Overflow Risk</text>
+  <!-- ================= LAYER 2 OVALS (cx = 730) ================= -->
+  <ellipse cx="730" cy="168" rx="136" ry="23" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.7"/>
+  <text x="730" y="172" class="uc-text">UC-02 Add Item</text>
 
-  <ellipse cx="740" cy="400" rx="112" ry="30" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
-  <text x="740" y="396" class="uc-text">Evaluate Airline,</text>
-  <text x="740" y="412" class="uc-text">Security &amp; Customs Rules</text>
+  <ellipse cx="730" cy="226" rx="136" ry="23" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.7"/>
+  <text x="730" y="230" class="uc-text">UC-03 Edit Item Size</text>
 
-  <!-- Actor Associations -->
-  <g stroke="#334155" stroke-width="1.8">
-    <line x1="125" y1="252" x2="262" y2="145"/>
-    <line x1="125" y1="264" x2="260" y2="242"/>
-    <line x1="125" y1="278" x2="262" y2="336"/>
-    <line x1="125" y1="292" x2="268" y2="442"/>
+  <ellipse cx="730" cy="284" rx="136" ry="23" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.7"/>
+  <text x="730" y="288" class="uc-text">UC-04 Remove Item</text>
+
+  <ellipse cx="730" cy="342" rx="136" ry="23" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.7"/>
+  <text x="730" y="346" class="uc-text">UC-05 Move Item</text>
+
+  <ellipse cx="730" cy="404" rx="136" ry="23" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.7"/>
+  <text x="730" y="408" class="uc-text">UC-14 Search To-Pack List</text>
+
+  <ellipse cx="730" cy="472" rx="136" ry="23" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.7"/>
+  <text x="730" y="476" class="uc-text">UC-07 Add Extra Luggage</text>
+
+  <ellipse cx="730" cy="530" rx="136" ry="23" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.7"/>
+  <text x="730" y="534" class="uc-text">UC-08 Remove Luggage</text>
+
+  <!-- ================= LAYER 3 OVALS (cx = 1089) ================= -->
+  <ellipse cx="1089" cy="186" rx="126" ry="32" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+  <text x="1089" y="182" class="inc-text">UC-13 Generate Starter List</text>
+  <text x="1089" y="198" text-anchor="middle" font-size="10.5" fill="#78350f">(Strategy + Template Method)</text>
+
+  <ellipse cx="1089" cy="368" rx="128" ry="36" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8"/>
+  <text x="1089" y="363" class="inc-text">UC-12 Re-evaluate Trip</text>
+  <text x="1089" y="379" text-anchor="middle" font-size="10.5" fill="#7f1d1d">(Observers: Capacity, Rules, Save)</text>
+
+  <!-- ================= ACTOR ASSOCIATIONS ================= -->
+  <g stroke="#334155" stroke-width="1.6" fill="none">
+    <!-- Direct associations to Layer 1 -->
+    <line x1="116" y1="316" x2="212" y2="180"/>
+    <line x1="116" y1="326" x2="212" y2="252"/>
+    <line x1="116" y1="338" x2="212" y2="324"/>
+    <line x1="116" y1="350" x2="212" y2="396"/>
+    <line x1="116" y1="362" x2="212" y2="470"/>
+
+    <!-- Clean orthogonal actor spine to Layer 2 (routed below Layer 1 into the x=534 corridor) -->
+    <path d="M 116 378 L 152 564 L 534 564 L 534 168"/>
+    <line x1="534" y1="168" x2="594" y2="168"/>
+    <line x1="534" y1="226" x2="594" y2="226"/>
+    <line x1="534" y1="284" x2="594" y2="284"/>
+    <line x1="534" y1="342" x2="594" y2="342"/>
+    <line x1="534" y1="404" x2="594" y2="404"/>
+    <line x1="534" y1="472" x2="594" y2="472"/>
+    <line x1="534" y1="530" x2="594" y2="530"/>
   </g>
 
-  <!-- <<include>> Relationships -->
-  <g stroke="#475569" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow)">
-    <line x1="540" y1="142" x2="628" y2="152"/>
-    <line x1="540" y1="328" x2="630" y2="292"/>
-    <line x1="540" y1="354" x2="630" y2="392"/>
-    <line x1="540" y1="444" x2="630" y2="410"/>
+  <!-- ================= <<EXTEND>> (UC-14 -> UC-05) ================= -->
+  <path d="M 866 404 C 912 404, 912 342, 868 342" fill="none" stroke="#0f766e" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#extArrow)"/>
+  <rect x="872" y="366" width="56" height="14" rx="3" fill="#ffffff"/>
+  <text x="900" y="376" class="stereo-ext">&#171;extend&#187;</text>
+
+  <!-- ================= <<INCLUDE>> DEPENDENCIES ================= -->
+  <g stroke="#64748b" stroke-width="1.45" stroke-dasharray="6,4" fill="none">
+    <!-- UC-01 -> UC-13 routed cleanly above Layer 2 -->
+    <path d="M 462 162 L 520 100 L 920 100 L 968 170" marker-end="url(#incArrow)"/>
+
+    <!-- Layer 1 mutating use cases (UC-01, UC-11, UC-10) -> UC-12 via clean bottom include bus -->
+    <path d="M 484 176 L 518 176 L 518 586 L 1089 586 L 1089 406" marker-end="url(#incArrow)"/>
+    <line x1="484" y1="250" x2="518" y2="250"/>
+    <line x1="484" y1="324" x2="518" y2="324"/>
+
+    <!-- Layer 2 mutating use cases (UC-02, 03, 04, 05, 07, 08) -> UC-12 directly on the right -->
+    <line x1="866" y1="168" x2="978" y2="344" marker-end="url(#incArrow)"/>
+    <line x1="866" y1="226" x2="968" y2="352" marker-end="url(#incArrow)"/>
+    <line x1="866" y1="284" x2="963" y2="360" marker-end="url(#incArrow)"/>
+    <line x1="866" y1="342" x2="961" y2="366" marker-end="url(#incArrow)"/>
+    <line x1="866" y1="472" x2="966" y2="380" marker-end="url(#incArrow)"/>
+    <line x1="866" y1="530" x2="976" y2="388" marker-end="url(#incArrow)"/>
   </g>
 
-  <text x="584" y="138" class="stereo">&#171;include&#187;</text>
-  <text x="584" y="302" class="stereo">&#171;include&#187;</text>
-  <text x="584" y="366" class="stereo">&#171;include&#187;</text>
-  <text x="586" y="446" class="stereo">&#171;include&#187;</text>
+  <!-- Stereotype Pill Labels -->
+  <rect x="690" y="92" width="60" height="14" rx="3" fill="#f8fafc"/>
+  <text x="720" y="102" class="stereo">&#171;include&#187;</text>
+
+  <rect x="892" y="256" width="60" height="14" rx="3" fill="#f8fafc"/>
+  <text x="922" y="266" class="stereo">&#171;include&#187;</text>
+
+  <rect x="892" y="450" width="60" height="14" rx="3" fill="#f8fafc"/>
+  <text x="922" y="460" class="stereo">&#171;include&#187;</text>
+
+  <rect x="780" y="579" width="60" height="14" rx="3" fill="#f8fafc"/>
+  <text x="810" y="589" class="stereo">&#171;include&#187;</text>
 </svg>

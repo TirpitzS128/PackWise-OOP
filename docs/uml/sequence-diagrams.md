@@ -21,6 +21,8 @@ Calls from `api:ApiClient` (in the browser) to `controller:ApiController` (on th
 
 ## SD-01 Configure Trip (UC-01)
 
+![SD-01 Configure Trip SVG](images/sequence-trip-setup.svg)
+
 ```mermaid
 sequenceDiagram
   actor Traveler
@@ -93,6 +95,7 @@ sequenceDiagram
   participant req as req:AddItemRequest
   participant ses as session:TripSession
   participant fac as itemFactory:PackableItemFactory
+  participant item as item:PackableItem
   participant trip as trip:Trip
   participant hist as history:TripHistory
   participant pres as presenter:ResponsePresenter
@@ -107,7 +110,6 @@ sequenceDiagram
   ctl->>+ses: addCustomItem(itemType, name, category, weightKg, volumeL, liquidMl, batteryMah, tags, targetBagId)
   ses->>+fac: create(itemType, name, category, weightKg, volumeL, liquidMl, batteryMah, tags)
   alt itemType = LIQUID
-    create participant item as item:PackableItem
     fac->>item: new LiquidItem(id, name, category, weightKg, volumeL, liquidMl, tags)
   else itemType = BATTERY
     fac->>item: new BatteryItem(id, name, category, weightKg, volumeL, batteryMah, tags)
@@ -271,6 +273,8 @@ sequenceDiagram
 ```
 
 ## SD-05 Move Item (UC-05)
+
+![SD-05 Move Item SVG](images/sequence-move-item.svg)
 
 ```mermaid
 sequenceDiagram

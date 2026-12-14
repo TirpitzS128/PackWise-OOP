@@ -1,51 +1,6 @@
 # PackWise — Use Case Diagram
 
-```mermaid
-usecase-beta
-  direction LR
-  actor Traveler
-  systemBoundary PackWise("PackWise System")
-    UC01("UC-01 Configure Trip")
-    UC02("UC-02 Add Item")
-    UC03("UC-03 Edit Item Size")
-    UC04("UC-04 Remove Item")
-    UC05("UC-05 Move Item")
-    UC06("UC-06 View Compliance & Tips")
-    UC07("UC-07 Add Extra Luggage")
-    UC08("UC-08 Remove Luggage")
-    UC09("UC-09 Check Departure Readiness")
-    UC10("UC-10 Undo Last Change")
-    UC11("UC-11 Resume Saved Trip")
-    UC12("UC-12 Re-evaluate Trip")
-    UC13("UC-13 Generate Starter List")
-    UC14("UC-14 Search To-Pack List")
-  end
-
-  Traveler -- UC01
-  Traveler -- UC02
-  Traveler -- UC03
-  Traveler -- UC04
-  Traveler -- UC05
-  Traveler -- UC06
-  Traveler -- UC07
-  Traveler -- UC08
-  Traveler -- UC09
-  Traveler -- UC10
-  Traveler -- UC11
-  Traveler -- UC14
-
-  UC01 ..>: include UC13
-  UC01 ..>: include UC12
-  UC02 ..>: include UC12
-  UC03 ..>: include UC12
-  UC04 ..>: include UC12
-  UC05 ..>: include UC12
-  UC07 ..>: include UC12
-  UC08 ..>: include UC12
-  UC10 ..>: include UC12
-  UC11 ..>: include UC12
-  UC14 ..>: extend UC05
-```
+![PackWise Use Case Diagram|616](images/use-case-diagram.svg)
 
 ## Use Case Descriptions
 
