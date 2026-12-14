@@ -1,402 +1,446 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1505 1313" font-family="Segoe UI, -apple-system, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1698 1427" font-family="Segoe UI, -apple-system, Arial, sans-serif">
   <defs>
+    <marker id="inherit" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="9.5" markerHeight="9.5" orient="auto">
+      <path d="M 1 1 L 13 7 L 1 13 Z" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.6"/>
+    </marker>
+    <marker id="compose" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="10.5" markerHeight="6.8" orient="auto">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#0f172a"/>
+    </marker>
+    <marker id="aggregate" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="10.5" markerHeight="6.8" orient="auto">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+    </marker>
+    <marker id="assoc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.5"/>
+    </marker>
     <style>
-      .title { font-size: 24px; font-weight: 700; fill: #0f172a; }
-      .sub { font-size: 14px; fill: #64748b; }
-      .pkg { font-size: 14px; font-weight: 700; fill: #0f172a; }
-      .cls-name { font-size: 12px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
-      .cls-abs { font-size: 12px; font-weight: 700; font-style: italic; fill: #0f172a; text-anchor: middle; }
-      .stereo { font-size: 10px; font-style: italic; fill: #475569; text-anchor: middle; }
+      .title { font-size: 23px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 13.5px; fill: #64748b; }
+      .pkg { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .cls-name { font-size: 11.8px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .cls-abs { font-size: 11.8px; font-weight: 700; font-style: italic; fill: #0f172a; text-anchor: middle; }
+      .stereo { font-size: 9.8px; font-style: italic; fill: #475569; text-anchor: middle; }
       .m { fill: #1e293b; font-family: Consolas, Menlo, monospace; }
     </style>
   </defs>
 
-  <rect width="1505" height="1313" fill="#ffffff" rx="10"/>
-  <text x="752.5" y="32" text-anchor="middle" class="title">Class Diagram Layer 3 — Application Service &amp; Persistence (service + persistence)</text>
-  <text x="752.5" y="52" text-anchor="middle" class="sub">Complete Exact Attributes, Constructors &amp; Method Signatures (1-to-1 with Java Source &amp; CD-5..CD-8)</text>
+  <rect width="1698" height="1427" fill="#ffffff" rx="10"/>
+  <text x="849.0" y="32" text-anchor="middle" class="title">Class Diagram Layer 3 — Application Service &amp; Persistence (service + persistence)</text>
+  <text x="849.0" y="52" text-anchor="middle" class="sub">Complete Exact Attributes, Constructors, Method Signatures &amp; UML Relationships (CD-5 through CD-8)</text>
 
-  <rect x="20" y="68" width="1073" height="1225" rx="10" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.8"/>
-  <text x="38" y="90" class="pkg">package com.packwise.service (CD-5, CD-6 &amp; CD-7)</text>
+  <rect x="24" y="84" width="1193" height="1319" rx="10" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="42" y="102" class="pkg">package com.packwise.service (CD-5, CD-6 &amp; CD-7)</text>
 
-  <rect x="1111" y="68" width="374" height="1225" rx="10" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.8"/>
-  <text x="1129" y="90" class="pkg">package com.packwise.persistence (CD-8)</text>
+  <rect x="1253" y="84" width="421" height="1319" rx="10" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.8"/>
+  <text x="1271" y="102" class="pkg">package com.packwise.persistence (CD-8)</text>
 
-  <g transform="translate(38,100)">
-    <rect width="338" height="543" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="169.0" y="17" class="cls-name">TripSession</text>
-    <line x1="0" y1="24" x2="338" y2="24" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="37.2" class="m" style="font-size:8.8px">-catalog: CatalogRepository</text>
-    <text x="8" y="49.4" class="m" style="font-size:8.8px">-airlinePolicies: AirlinePolicyProvider</text>
-    <text x="8" y="61.6" class="m" style="font-size:8.8px">-packingStrategies: PackingStrategyProvider</text>
-    <text x="8" y="73.8" class="m" style="font-size:8.8px">-itemFactory: ItemFactory</text>
-    <text x="8" y="86.0" class="m" style="font-size:8.8px">-history: TripHistory</text>
-    <text x="8" y="98.2" class="m" style="font-size:8.8px">-observers: List&lt;TripObserver&gt;</text>
-    <text x="8" y="110.4" class="m" style="font-size:8.8px">-currentTrip: Trip</text>
-    <line x1="0" y1="119" x2="338" y2="119" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="132.2" class="m" style="font-size:8.8px">+TripSession(catalog: CatalogRepository,</text>
-    <text x="8" y="144.4" class="m" style="font-size:8.8px">    airlinePolicies: AirlinePolicyProvider,</text>
-    <text x="8" y="156.6" class="m" style="font-size:8.8px">    packingStrategies: PackingStrategyProvider,</text>
-    <text x="8" y="168.8" class="m" style="font-size:8.8px">    itemFactory: ItemFactory, history: TripHistory)</text>
-    <text x="8" y="181.0" class="m" style="font-size:8.8px">+registerObserver(observer: TripObserver)</text>
-    <text x="8" y="193.2" class="m" style="font-size:8.8px">+removeObserver(observer: TripObserver)</text>
-    <text x="8" y="205.4" class="m" style="font-size:8.8px">+createTrip(destinationCode: String, season: Season,</text>
-    <text x="8" y="217.6" class="m" style="font-size:8.8px">    purpose: TripPurpose, durationDays: int,</text>
-    <text x="8" y="229.8" class="m" style="font-size:8.8px">    airlineTierCode: String): Trip</text>
-    <text x="8" y="242.0" class="m" style="font-size:8.8px">+openTrip(trip: Trip)</text>
-    <text x="8" y="254.2" class="m" style="font-size:8.8px">+addExtraLuggage(category: String): Luggage</text>
-    <text x="8" y="266.4" class="m" style="font-size:8.8px">+removeLuggage(luggageId: String)</text>
-    <text x="8" y="278.6" class="m" style="font-size:8.8px">+addCustomItem(name: String, category: String,</text>
-    <text x="8" y="290.8" class="m" style="font-size:8.8px">    weightKg: double, volumeL: double, liquidMl: int,</text>
-    <text x="8" y="303.0" class="m" style="font-size:8.8px">    tags: Set&lt;ItemTag&gt;,</text>
-    <text x="8" y="315.2" class="m" style="font-size:8.8px">    targetContainerId: String): PackableItem</text>
-    <text x="8" y="327.4" class="m" style="font-size:8.8px">+addCustomItem(itemType: String, name: String,</text>
-    <text x="8" y="339.6" class="m" style="font-size:8.8px">    category: String, weightKg: double, volumeL: double,</text>
-    <text x="8" y="351.8" class="m" style="font-size:8.8px">    liquidMl: int, batteryMah: int, tags: Set&lt;ItemTag&gt;,</text>
-    <text x="8" y="364.0" class="m" style="font-size:8.8px">    targetContainerId: String): PackableItem</text>
-    <text x="8" y="376.2" class="m" style="font-size:8.8px">+updateItemSizing(itemId: String, weightKg: double,</text>
-    <text x="8" y="388.4" class="m" style="font-size:8.8px">    volumeL: double, liquidMl: Integer)</text>
-    <text x="8" y="400.6" class="m" style="font-size:8.8px">+updateItemSizing(itemId: String, weightKg: double,</text>
-    <text x="8" y="412.8" class="m" style="font-size:8.8px">    volumeL: double, liquidMl: Integer,</text>
-    <text x="8" y="425.0" class="m" style="font-size:8.8px">    batteryMah: Integer)</text>
-    <text x="8" y="437.2" class="m" style="font-size:8.8px">+removeItem(itemId: String)</text>
-    <text x="8" y="449.4" class="m" style="font-size:8.8px">+moveItem(itemId: String, targetContainerId: String)</text>
-    <text x="8" y="461.6" class="m" style="font-size:8.8px">+undo()</text>
-    <text x="8" y="473.8" class="m" style="font-size:8.8px">+canUndo(): boolean</text>
-    <text x="8" y="486.0" class="m" style="font-size:8.8px">+getCurrentTrip(): Trip</text>
-    <text x="8" y="498.2" class="m" style="font-size:8.8px">-change(action: Supplier&lt;T&gt;): T</text>
-    <text x="8" y="510.4" class="m" style="font-size:8.8px">-notifyObservers()</text>
-    <text x="8" y="522.6" class="m" style="font-size:8.8px" text-decoration="underline">-addBags(trip: Trip, category: String, count: int)</text>
-    <text x="8" y="534.8" class="m" style="font-size:8.8px">-requireTrip(): Trip</text>
+  <g fill="none" stroke-width="1.45">
+    <path d="M 411.0 206.5 L 419.4 206.5 L 419.4 1026.2 L 447.0 1026.2" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 411.0 339.5 L 422.6 339.5 L 422.6 103.0 L 811.6 103.0 L 811.6 731.0 L 836.0 731.0" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 411.0 472.5 L 425.8 472.5 L 425.8 204.0 L 447.0 204.0" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 411.0 605.5 L 429.0 605.5 L 429.0 315.0 L 447.0 315.0" stroke="#0f172a" marker-start="url(#aggregate)"/>
+    <path d="M 836.0 159.5 L 821.2 159.5 L 821.2 398.0 L 800.0 398.0" stroke="#0f172a" marker-start="url(#aggregate)"/>
+    <path d="M 1183.0 198.5 L 1207.4 198.5 L 1207.4 369.0 L 1183.0 369.0" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 800.0 578.2 L 827.6 578.2 L 827.6 321.0 L 800.0 321.0" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 836.0 619.5 L 808.4 619.5 L 808.4 327.0 L 800.0 327.0" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 800.0 697.5 L 811.6 697.5 L 811.6 333.0 L 800.0 333.0" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 411.0 732.5 L 425.8 732.5 L 425.8 339.0 L 447.0 339.0" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 800.0 604.8 L 818.0 604.8 L 818.0 410.0 L 800.0 410.0" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 836.0 658.5 L 821.2 658.5 L 821.2 422.0 L 800.0 422.0" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 800.0 768.5 L 824.4 768.5 L 824.4 496.5 L 800.0 496.5" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 411.0 765.5 L 438.6 765.5 L 438.6 112.0 L 827.6 112.0 L 827.6 538.0 L 836.0 538.0" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 1183.0 808.5 L 1191.4 808.5 L 1191.4 749.0 L 1183.0 749.0" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 836.0 821.5 L 811.6 821.5 L 811.6 1379.0 L 422.6 1379.0 L 422.6 844.5 L 411.0 844.5" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 447.0 863.5 L 425.8 863.5 L 425.8 881.5 L 411.0 881.5" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 836.0 904.0 L 818.0 904.0 L 818.0 894.5 L 800.0 894.5" stroke="#1e3a8a" marker-end="url(#inherit)"/>
+    <path d="M 411.0 976.0 L 432.2 976.0 L 432.2 925.5 L 447.0 925.5" stroke="#1e3a8a" marker-end="url(#inherit)"/>
+    <path d="M 836.0 1012.0 L 824.4 1012.0 L 824.4 956.5 L 800.0 956.5" stroke="#1e3a8a" marker-end="url(#inherit)"/>
+    <path d="M 411.0 1122.5 L 438.6 1122.5 L 438.6 1046.5 L 447.0 1046.5" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 1640.0 285.0 L 1648.4 285.0 L 1648.4 148.2 L 1640.0 148.2" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 1287.0 389.8 L 1262.6 389.8 L 1262.6 112.0 L 811.6 112.0 L 811.6 345.0 L 800.0 345.0" stroke="#1e3a8a" stroke-dasharray="5,3" marker-end="url(#inherit)"/>
+    <path d="M 1640.0 407.5 L 1654.8 407.5 L 1654.8 164.5 L 1640.0 164.5" stroke="#475569" marker-end="url(#assoc)"/>
+    <path d="M 1640.0 425.2 L 1658.0 425.2 L 1658.0 508.3 L 1640.0 508.3" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 1640.0 180.8 L 1661.2 180.8 L 1661.2 568.9 L 1640.0 568.9" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
+    <path d="M 1640.0 629.5 L 1664.4 629.5 L 1664.4 1098.8 L 1640.0 1098.8" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 1640.0 690.1 L 1667.6 690.1 L 1667.6 862.8 L 1640.0 862.8" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 1640.0 938.2 L 1648.4 938.2 L 1648.4 1256.2 L 1640.0 1256.2" stroke="#0f172a" marker-start="url(#compose)"/>
+    <path d="M 1287.0 750.7 L 1262.6 750.7 L 1262.6 1367.0 L 811.6 1367.0 L 811.6 1066.8 L 800.0 1066.8" stroke="#475569" stroke-dasharray="5,3" marker-end="url(#assoc)"/>
   </g>
-  <g transform="translate(38,655)">
-    <rect width="338" height="92" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="169.0" y="17" class="cls-name">TravelTipsGenerator</text>
-    <line x1="0" y1="24" x2="338" y2="24" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="37.2" class="m" style="font-size:8.8px" text-decoration="underline">+PERSONAL_BACKPACK_L: double</text>
-    <text x="8" y="49.4" class="m" style="font-size:8.8px">-tips: List&lt;String&gt;</text>
-    <line x1="0" y1="58" x2="338" y2="58" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="71.2" class="m" style="font-size:8.8px">+onTripUpdated(trip: Trip)</text>
-    <text x="8" y="83.4" class="m" style="font-size:8.8px">+getTips(): List&lt;String&gt;</text>
+  <g transform="translate(58,126)">
+    <rect width="353" height="560" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="176.5" y="18" class="cls-name">TripSession</text>
+    <line x1="0" y1="24" x2="353" y2="24" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="37.6" class="m" style="font-size:9.2px">-catalog: CatalogRepository</text>
+    <text x="8" y="50.2" class="m" style="font-size:9.2px">-airlinePolicies: AirlinePolicyProvider</text>
+    <text x="8" y="62.8" class="m" style="font-size:9.2px">-packingStrategies: PackingStrategyProvider</text>
+    <text x="8" y="75.4" class="m" style="font-size:9.2px">-itemFactory: ItemFactory</text>
+    <text x="8" y="88.0" class="m" style="font-size:9.2px">-history: TripHistory</text>
+    <text x="8" y="100.6" class="m" style="font-size:9.2px">-observers: List&lt;TripObserver&gt;</text>
+    <text x="8" y="113.2" class="m" style="font-size:9.2px">-currentTrip: Trip</text>
+    <line x1="0" y1="122" x2="353" y2="122" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="135.6" class="m" style="font-size:9.2px">+TripSession(catalog: CatalogRepository,</text>
+    <text x="8" y="148.2" class="m" style="font-size:9.2px">    airlinePolicies: AirlinePolicyProvider,</text>
+    <text x="8" y="160.8" class="m" style="font-size:9.2px">    packingStrategies: PackingStrategyProvider,</text>
+    <text x="8" y="173.4" class="m" style="font-size:9.2px">    itemFactory: ItemFactory, history: TripHistory)</text>
+    <text x="8" y="186.0" class="m" style="font-size:9.2px">+registerObserver(observer: TripObserver)</text>
+    <text x="8" y="198.6" class="m" style="font-size:9.2px">+removeObserver(observer: TripObserver)</text>
+    <text x="8" y="211.2" class="m" style="font-size:9.2px">+createTrip(destinationCode: String, season: Season,</text>
+    <text x="8" y="223.8" class="m" style="font-size:9.2px">    purpose: TripPurpose, durationDays: int,</text>
+    <text x="8" y="236.4" class="m" style="font-size:9.2px">    airlineTierCode: String): Trip</text>
+    <text x="8" y="249.0" class="m" style="font-size:9.2px">+openTrip(trip: Trip)</text>
+    <text x="8" y="261.6" class="m" style="font-size:9.2px">+addExtraLuggage(category: String): Luggage</text>
+    <text x="8" y="274.2" class="m" style="font-size:9.2px">+removeLuggage(luggageId: String)</text>
+    <text x="8" y="286.8" class="m" style="font-size:9.2px">+addCustomItem(name: String, category: String,</text>
+    <text x="8" y="299.4" class="m" style="font-size:9.2px">    weightKg: double, volumeL: double, liquidMl: int,</text>
+    <text x="8" y="312.0" class="m" style="font-size:9.2px">    tags: Set&lt;ItemTag&gt;,</text>
+    <text x="8" y="324.6" class="m" style="font-size:9.2px">    targetContainerId: String): PackableItem</text>
+    <text x="8" y="337.2" class="m" style="font-size:9.2px">+addCustomItem(itemType: String, name: String,</text>
+    <text x="8" y="349.8" class="m" style="font-size:9.2px">    category: String, weightKg: double, volumeL: double,</text>
+    <text x="8" y="362.4" class="m" style="font-size:9.2px">    liquidMl: int, batteryMah: int, tags: Set&lt;ItemTag&gt;,</text>
+    <text x="8" y="375.0" class="m" style="font-size:9.2px">    targetContainerId: String): PackableItem</text>
+    <text x="8" y="387.6" class="m" style="font-size:9.2px">+updateItemSizing(itemId: String, weightKg: double,</text>
+    <text x="8" y="400.2" class="m" style="font-size:9.2px">    volumeL: double, liquidMl: Integer)</text>
+    <text x="8" y="412.8" class="m" style="font-size:9.2px">+updateItemSizing(itemId: String, weightKg: double,</text>
+    <text x="8" y="425.4" class="m" style="font-size:9.2px">    volumeL: double, liquidMl: Integer,</text>
+    <text x="8" y="438.0" class="m" style="font-size:9.2px">    batteryMah: Integer)</text>
+    <text x="8" y="450.6" class="m" style="font-size:9.2px">+removeItem(itemId: String)</text>
+    <text x="8" y="463.2" class="m" style="font-size:9.2px">+moveItem(itemId: String, targetContainerId: String)</text>
+    <text x="8" y="475.8" class="m" style="font-size:9.2px">+undo()</text>
+    <text x="8" y="488.4" class="m" style="font-size:9.2px">+canUndo(): boolean</text>
+    <text x="8" y="501.0" class="m" style="font-size:9.2px">+getCurrentTrip(): Trip</text>
+    <text x="8" y="513.6" class="m" style="font-size:9.2px">-change(action: Supplier&lt;T&gt;): T</text>
+    <text x="8" y="526.2" class="m" style="font-size:9.2px">-notifyObservers()</text>
+    <text x="8" y="538.8" class="m" style="font-size:9.2px" text-decoration="underline">-addBags(trip: Trip, category: String, count: int)</text>
+    <text x="8" y="551.4" class="m" style="font-size:9.2px">-requireTrip(): Trip</text>
   </g>
-  <g transform="translate(38,759)">
-    <rect width="338" height="100" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="169.0" y="13" class="stereo">&#171;interface&#187;</text>
-    <text x="169.0" y="27" class="cls-name">PackingStrategy</text>
-    <line x1="0" y1="34" x2="338" y2="34" stroke="#0284c7" stroke-width="1.2"/>
-    <line x1="0" y1="42" x2="338" y2="42" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="55.2" class="m" style="font-size:8.8px">+generateStarterList(destination: Destination,</text>
-    <text x="8" y="67.4" class="m" style="font-size:8.8px">    season: Season, durationDays: int,</text>
-    <text x="8" y="79.6" class="m" style="font-size:8.8px">    catalog: List&lt;ItemTemplate&gt;,</text>
-    <text x="8" y="91.8" class="m" style="font-size:8.8px">    itemFactory: ItemFactory): List&lt;PackableItem&gt;</text>
+  <g transform="translate(58,702)">
+    <rect width="353" height="94" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="176.5" y="18" class="cls-name">TravelTipsGenerator</text>
+    <line x1="0" y1="24" x2="353" y2="24" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="37.6" class="m" style="font-size:9.2px" text-decoration="underline">+PERSONAL_BACKPACK_L: double</text>
+    <text x="8" y="50.2" class="m" style="font-size:9.2px">-tips: List&lt;String&gt;</text>
+    <line x1="0" y1="59" x2="353" y2="59" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="72.6" class="m" style="font-size:9.2px">+onTripUpdated(trip: Trip)</text>
+    <text x="8" y="85.2" class="m" style="font-size:9.2px">+getTips(): List&lt;String&gt;</text>
   </g>
-  <g transform="translate(38,871)">
-    <rect width="338" height="90" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="169.0" y="17" class="cls-name">TourismPackingStrategy</text>
-    <line x1="0" y1="24" x2="338" y2="24" stroke="#0284c7" stroke-width="1.2"/>
-    <line x1="0" y1="32" x2="338" y2="32" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="45.2" class="m" style="font-size:8.8px">#targetPurpose(): TripPurpose</text>
-    <text x="8" y="57.4" class="m" style="font-size:8.8px">#addPurposeSpecificExtras(destination: Destination,</text>
-    <text x="8" y="69.6" class="m" style="font-size:8.8px">    season: Season, durationDays: int,</text>
-    <text x="8" y="81.8" class="m" style="font-size:8.8px">    items: List&lt;PackableItem&gt;)</text>
+  <g transform="translate(58,812)">
+    <rect width="353" height="102" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="176.5" y="13" class="stereo">&#171;interface&#187;</text>
+    <text x="176.5" y="27" class="cls-name">PackingStrategy</text>
+    <line x1="0" y1="34" x2="353" y2="34" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="42" x2="353" y2="42" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="55.6" class="m" style="font-size:9.2px">+generateStarterList(destination: Destination,</text>
+    <text x="8" y="68.2" class="m" style="font-size:9.2px">    season: Season, durationDays: int,</text>
+    <text x="8" y="80.8" class="m" style="font-size:9.2px">    catalog: List&lt;ItemTemplate&gt;,</text>
+    <text x="8" y="93.4" class="m" style="font-size:9.2px">    itemFactory: ItemFactory): List&lt;PackableItem&gt;</text>
   </g>
-  <g transform="translate(38,973)">
-    <rect width="338" height="165" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="169.0" y="17" class="cls-name">DataRepository</text>
-    <line x1="0" y1="24" x2="338" y2="24" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="37.2" class="m" style="font-size:8.8px" text-decoration="underline">-DESTINATIONS_PATH: String</text>
-    <text x="8" y="49.4" class="m" style="font-size:8.8px" text-decoration="underline">-ITEMS_PATH: String</text>
-    <text x="8" y="61.6" class="m" style="font-size:8.8px">-destinations: List&lt;Destination&gt;</text>
-    <text x="8" y="73.8" class="m" style="font-size:8.8px">-itemTemplates: List&lt;ItemTemplate&gt;</text>
-    <line x1="0" y1="82" x2="338" y2="82" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="95.2" class="m" style="font-size:8.8px">+DataRepository()</text>
-    <text x="8" y="107.4" class="m" style="font-size:8.8px">+getDestinations(): List&lt;Destination&gt;</text>
-    <text x="8" y="119.6" class="m" style="font-size:8.8px">+findDestinationByCode(code: String): Optional&lt;Destination&gt;</text>
-    <text x="8" y="131.8" class="m" style="font-size:8.8px">+getItemTemplates(): List&lt;ItemTemplate&gt;</text>
-    <text x="8" y="144.0" class="m" style="font-size:8.8px">-loadList(mapper: ObjectMapper, resourcePath: String,</text>
-    <text x="8" y="156.2" class="m" style="font-size:8.8px">    typeRef: TypeReference&lt;List&lt;T&gt;&gt;): List&lt;T&gt;</text>
+  <g transform="translate(58,930)">
+    <rect width="353" height="92" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="176.5" y="18" class="cls-name">TourismPackingStrategy</text>
+    <line x1="0" y1="24" x2="353" y2="24" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="32" x2="353" y2="32" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="45.6" class="m" style="font-size:9.2px">#targetPurpose(): TripPurpose</text>
+    <text x="8" y="58.2" class="m" style="font-size:9.2px">#addPurposeSpecificExtras(destination: Destination,</text>
+    <text x="8" y="70.8" class="m" style="font-size:9.2px">    season: Season, durationDays: int,</text>
+    <text x="8" y="83.4" class="m" style="font-size:9.2px">    items: List&lt;PackableItem&gt;)</text>
   </g>
-  <g transform="translate(390,100)">
-    <rect width="338" height="153" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="169.0" y="17" class="cls-name">TripHistory</text>
-    <line x1="0" y1="24" x2="338" y2="24" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="37.2" class="m" style="font-size:8.8px" text-decoration="underline">+DEFAULT_LIMIT: int</text>
-    <text x="8" y="49.4" class="m" style="font-size:8.8px">-mementos: Deque&lt;TripMemento&gt;</text>
-    <text x="8" y="61.6" class="m" style="font-size:8.8px">-limit: int</text>
-    <line x1="0" y1="70" x2="338" y2="70" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="83.2" class="m" style="font-size:8.8px">+TripHistory()</text>
-    <text x="8" y="95.4" class="m" style="font-size:8.8px">+TripHistory(limit: int)</text>
-    <text x="8" y="107.6" class="m" style="font-size:8.8px">+save(memento: TripMemento)</text>
-    <text x="8" y="119.8" class="m" style="font-size:8.8px">+undo(): Optional&lt;TripMemento&gt;</text>
-    <text x="8" y="132.0" class="m" style="font-size:8.8px">+canUndo(): boolean</text>
-    <text x="8" y="144.2" class="m" style="font-size:8.8px">+clear()</text>
+  <g transform="translate(58,1038)">
+    <rect width="353" height="169" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="176.5" y="18" class="cls-name">DataRepository</text>
+    <line x1="0" y1="24" x2="353" y2="24" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="37.6" class="m" style="font-size:9.2px" text-decoration="underline">-DESTINATIONS_PATH: String</text>
+    <text x="8" y="50.2" class="m" style="font-size:9.2px" text-decoration="underline">-ITEMS_PATH: String</text>
+    <text x="8" y="62.8" class="m" style="font-size:9.2px">-destinations: List&lt;Destination&gt;</text>
+    <text x="8" y="75.4" class="m" style="font-size:9.2px">-itemTemplates: List&lt;ItemTemplate&gt;</text>
+    <line x1="0" y1="84" x2="353" y2="84" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="97.6" class="m" style="font-size:9.2px">+DataRepository()</text>
+    <text x="8" y="110.2" class="m" style="font-size:9.2px">+getDestinations(): List&lt;Destination&gt;</text>
+    <text x="8" y="122.8" class="m" style="font-size:9.2px">+findDestinationByCode(code: String): Optional&lt;Destination&gt;</text>
+    <text x="8" y="135.4" class="m" style="font-size:9.2px">+getItemTemplates(): List&lt;ItemTemplate&gt;</text>
+    <text x="8" y="148.0" class="m" style="font-size:9.2px">-loadList(mapper: ObjectMapper, resourcePath: String,</text>
+    <text x="8" y="160.6" class="m" style="font-size:9.2px">    typeRef: TypeReference&lt;List&lt;T&gt;&gt;): List&lt;T&gt;</text>
   </g>
-  <g transform="translate(390,265)">
-    <rect width="338" height="64" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="169.0" y="13" class="stereo">&#171;interface&#187;</text>
-    <text x="169.0" y="27" class="cls-name">TripObserver</text>
-    <line x1="0" y1="34" x2="338" y2="34" stroke="#0284c7" stroke-width="1.2"/>
-    <line x1="0" y1="42" x2="338" y2="42" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="55.2" class="m" style="font-size:8.8px">+onTripUpdated(trip: Trip)</text>
+  <g transform="translate(447,126)">
+    <rect width="353" height="156" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="176.5" y="18" class="cls-name">TripHistory</text>
+    <line x1="0" y1="24" x2="353" y2="24" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="37.6" class="m" style="font-size:9.2px" text-decoration="underline">+DEFAULT_LIMIT: int</text>
+    <text x="8" y="50.2" class="m" style="font-size:9.2px">-mementos: Deque&lt;TripMemento&gt;</text>
+    <text x="8" y="62.8" class="m" style="font-size:9.2px">-limit: int</text>
+    <line x1="0" y1="71" x2="353" y2="71" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="84.6" class="m" style="font-size:9.2px">+TripHistory()</text>
+    <text x="8" y="97.2" class="m" style="font-size:9.2px">+TripHistory(limit: int)</text>
+    <text x="8" y="109.8" class="m" style="font-size:9.2px">+save(memento: TripMemento)</text>
+    <text x="8" y="122.4" class="m" style="font-size:9.2px">+undo(): Optional&lt;TripMemento&gt;</text>
+    <text x="8" y="135.0" class="m" style="font-size:9.2px">+canUndo(): boolean</text>
+    <text x="8" y="147.6" class="m" style="font-size:9.2px">+clear()</text>
   </g>
-  <g transform="translate(390,341)">
-    <rect width="338" height="64" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="169.0" y="13" class="stereo">&#171;interface&#187;</text>
-    <text x="169.0" y="27" class="cls-name">FindingProvider</text>
-    <line x1="0" y1="34" x2="338" y2="34" stroke="#0284c7" stroke-width="1.2"/>
-    <line x1="0" y1="42" x2="338" y2="42" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="55.2" class="m" style="font-size:8.8px">+getLatestFindings(): List&lt;ComplianceFinding&gt;</text>
+  <g transform="translate(447,298)">
+    <rect width="353" height="64" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="176.5" y="13" class="stereo">&#171;interface&#187;</text>
+    <text x="176.5" y="27" class="cls-name">TripObserver</text>
+    <line x1="0" y1="34" x2="353" y2="34" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="42" x2="353" y2="42" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="55.6" class="m" style="font-size:9.2px">+onTripUpdated(trip: Trip)</text>
   </g>
-  <g transform="translate(390,417)">
-    <rect width="338" height="76" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="169.0" y="13" class="stereo">&#171;interface&#187;</text>
-    <text x="169.0" y="27" class="cls-name">LuggageAdviceProvider</text>
-    <line x1="0" y1="34" x2="338" y2="34" stroke="#0284c7" stroke-width="1.2"/>
-    <line x1="0" y1="42" x2="338" y2="42" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="55.2" class="m" style="font-size:8.8px">+getRecommendedBagType(): String</text>
-    <text x="8" y="67.4" class="m" style="font-size:8.8px">+getRecommendedFeatures(): List&lt;String&gt;</text>
+  <g transform="translate(447,378)">
+    <rect width="353" height="64" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="176.5" y="13" class="stereo">&#171;interface&#187;</text>
+    <text x="176.5" y="27" class="cls-name">FindingProvider</text>
+    <line x1="0" y1="34" x2="353" y2="34" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="42" x2="353" y2="42" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="55.6" class="m" style="font-size:9.2px">+getLatestFindings(): List&lt;ComplianceFinding&gt;</text>
   </g>
-  <g transform="translate(390,505)">
-    <rect width="338" height="80" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="169.0" y="17" class="cls-name">CapacityObserver</text>
-    <line x1="0" y1="24" x2="338" y2="24" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="37.2" class="m" style="font-size:8.8px">-latestFindings: List&lt;ComplianceFinding&gt;</text>
-    <line x1="0" y1="46" x2="338" y2="46" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="59.2" class="m" style="font-size:8.8px">+onTripUpdated(trip: Trip)</text>
-    <text x="8" y="71.4" class="m" style="font-size:8.8px">+getLatestFindings(): List&lt;ComplianceFinding&gt;</text>
+  <g transform="translate(447,458)">
+    <rect width="353" height="77" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="176.5" y="13" class="stereo">&#171;interface&#187;</text>
+    <text x="176.5" y="27" class="cls-name">LuggageAdviceProvider</text>
+    <line x1="0" y1="34" x2="353" y2="34" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="42" x2="353" y2="42" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="55.6" class="m" style="font-size:9.2px">+getRecommendedBagType(): String</text>
+    <text x="8" y="68.2" class="m" style="font-size:9.2px">+getRecommendedFeatures(): List&lt;String&gt;</text>
   </g>
-  <g transform="translate(390,597)">
-    <rect width="338" height="166" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="169.0" y="17" class="cls-name">LuggageRecommender</text>
-    <line x1="0" y1="24" x2="338" y2="24" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="37.2" class="m" style="font-size:8.8px" text-decoration="underline">+PERSONAL_ITEM_MAX_L: double</text>
-    <text x="8" y="49.4" class="m" style="font-size:8.8px" text-decoration="underline">+CARRY_ON_MAX_L: double</text>
-    <text x="8" y="61.6" class="m" style="font-size:8.8px" text-decoration="underline">+HEADROOM_FACTOR: double</text>
-    <text x="8" y="73.8" class="m" style="font-size:8.8px">-recommendedBagType: String</text>
-    <text x="8" y="86.0" class="m" style="font-size:8.8px">-recommendedFeatures: List&lt;String&gt;</text>
-    <line x1="0" y1="95" x2="338" y2="95" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="108.2" class="m" style="font-size:8.8px">+onTripUpdated(trip: Trip)</text>
-    <text x="8" y="120.4" class="m" style="font-size:8.8px">+getRecommendedBagType(): String</text>
-    <text x="8" y="132.6" class="m" style="font-size:8.8px">+getRecommendedFeatures(): List&lt;String&gt;</text>
-    <text x="8" y="144.8" class="m" style="font-size:8.8px">-chooseBagType(totalVolumeL: double): String</text>
-    <text x="8" y="157.0" class="m" style="font-size:8.8px">-chooseFeatures(trip: Trip): List&lt;String&gt;</text>
+  <g transform="translate(447,551)">
+    <rect width="353" height="81" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="176.5" y="18" class="cls-name">CapacityObserver</text>
+    <line x1="0" y1="24" x2="353" y2="24" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="37.6" class="m" style="font-size:9.2px">-latestFindings: List&lt;ComplianceFinding&gt;</text>
+    <line x1="0" y1="46" x2="353" y2="46" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="59.6" class="m" style="font-size:9.2px">+onTripUpdated(trip: Trip)</text>
+    <text x="8" y="72.2" class="m" style="font-size:9.2px">+getLatestFindings(): List&lt;ComplianceFinding&gt;</text>
   </g>
-  <g transform="translate(390,775)">
-    <rect width="338" height="149" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="169.0" y="13" class="stereo">&#171;abstract&#187;</text>
-    <text x="169.0" y="27" class="cls-abs">AbstractPackingStrategy</text>
-    <line x1="0" y1="34" x2="338" y2="34" stroke="#0284c7" stroke-width="1.2"/>
-    <line x1="0" y1="42" x2="338" y2="42" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="55.2" class="m" style="font-size:8.8px;font-style:italic">#targetPurpose(): TripPurpose</text>
-    <text x="8" y="67.4" class="m" style="font-size:8.8px">+generateStarterList(destination: Destination,</text>
-    <text x="8" y="79.6" class="m" style="font-size:8.8px">    season: Season, durationDays: int,</text>
-    <text x="8" y="91.8" class="m" style="font-size:8.8px">    catalog: List&lt;ItemTemplate&gt;,</text>
-    <text x="8" y="104.0" class="m" style="font-size:8.8px">    itemFactory: ItemFactory): List&lt;PackableItem&gt;</text>
-    <text x="8" y="116.2" class="m" style="font-size:8.8px">#addPurposeSpecificExtras(destination: Destination,</text>
-    <text x="8" y="128.4" class="m" style="font-size:8.8px">    season: Season, durationDays: int,</text>
-    <text x="8" y="140.6" class="m" style="font-size:8.8px">    items: List&lt;PackableItem&gt;)</text>
+  <g transform="translate(447,648)">
+    <rect width="353" height="170" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="176.5" y="18" class="cls-name">LuggageRecommender</text>
+    <line x1="0" y1="24" x2="353" y2="24" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="37.6" class="m" style="font-size:9.2px" text-decoration="underline">+PERSONAL_ITEM_MAX_L: double</text>
+    <text x="8" y="50.2" class="m" style="font-size:9.2px" text-decoration="underline">+CARRY_ON_MAX_L: double</text>
+    <text x="8" y="62.8" class="m" style="font-size:9.2px" text-decoration="underline">+HEADROOM_FACTOR: double</text>
+    <text x="8" y="75.4" class="m" style="font-size:9.2px">-recommendedBagType: String</text>
+    <text x="8" y="88.0" class="m" style="font-size:9.2px">-recommendedFeatures: List&lt;String&gt;</text>
+    <line x1="0" y1="97" x2="353" y2="97" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="110.6" class="m" style="font-size:9.2px">+onTripUpdated(trip: Trip)</text>
+    <text x="8" y="123.2" class="m" style="font-size:9.2px">+getRecommendedBagType(): String</text>
+    <text x="8" y="135.8" class="m" style="font-size:9.2px">+getRecommendedFeatures(): List&lt;String&gt;</text>
+    <text x="8" y="148.4" class="m" style="font-size:9.2px">-chooseBagType(totalVolumeL: double): String</text>
+    <text x="8" y="161.0" class="m" style="font-size:9.2px">-chooseFeatures(trip: Trip): List&lt;String&gt;</text>
   </g>
-  <g transform="translate(390,936)">
-    <rect width="338" height="88" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="169.0" y="13" class="stereo">&#171;interface&#187;</text>
-    <text x="169.0" y="27" class="cls-name">CatalogRepository</text>
-    <line x1="0" y1="34" x2="338" y2="34" stroke="#0284c7" stroke-width="1.2"/>
-    <line x1="0" y1="42" x2="338" y2="42" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="55.2" class="m" style="font-size:8.8px">+getDestinations(): List&lt;Destination&gt;</text>
-    <text x="8" y="67.4" class="m" style="font-size:8.8px">+findDestinationByCode(code: String): Optional&lt;Destination&gt;</text>
-    <text x="8" y="79.6" class="m" style="font-size:8.8px">+getItemTemplates(): List&lt;ItemTemplate&gt;</text>
+  <g transform="translate(447,834)">
+    <rect width="353" height="152" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="176.5" y="13" class="stereo">&#171;abstract&#187;</text>
+    <text x="176.5" y="27" class="cls-abs">AbstractPackingStrategy</text>
+    <line x1="0" y1="34" x2="353" y2="34" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="42" x2="353" y2="42" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="55.6" class="m" style="font-size:9.2px;font-style:italic">#targetPurpose(): TripPurpose</text>
+    <text x="8" y="68.2" class="m" style="font-size:9.2px">+generateStarterList(destination: Destination,</text>
+    <text x="8" y="80.8" class="m" style="font-size:9.2px">    season: Season, durationDays: int,</text>
+    <text x="8" y="93.4" class="m" style="font-size:9.2px">    catalog: List&lt;ItemTemplate&gt;,</text>
+    <text x="8" y="106.0" class="m" style="font-size:9.2px">    itemFactory: ItemFactory): List&lt;PackableItem&gt;</text>
+    <text x="8" y="118.6" class="m" style="font-size:9.2px">#addPurposeSpecificExtras(destination: Destination,</text>
+    <text x="8" y="131.2" class="m" style="font-size:9.2px">    season: Season, durationDays: int,</text>
+    <text x="8" y="143.8" class="m" style="font-size:9.2px">    items: List&lt;PackableItem&gt;)</text>
   </g>
-  <g transform="translate(742,100)">
-    <rect width="333" height="104" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="166.5" y="17" class="cls-name">ReadinessChecker</text>
-    <line x1="0" y1="24" x2="333" y2="24" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="37.2" class="m" style="font-size:8.8px" text-decoration="underline">+READY_HEADLINE: String</text>
-    <text x="8" y="49.4" class="m" style="font-size:8.8px" text-decoration="underline">+NOT_READY_HEADLINE: String</text>
-    <text x="8" y="61.6" class="m" style="font-size:8.8px">-findingProviders: List&lt;FindingProvider&gt;</text>
-    <line x1="0" y1="70" x2="333" y2="70" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="83.2" class="m" style="font-size:8.8px">+ReadinessChecker(findingProviders: List&lt;FindingProvider&gt;)</text>
-    <text x="8" y="95.4" class="m" style="font-size:8.8px">+evaluate(trip: Trip): ReadinessReport</text>
+  <g transform="translate(447,1002)">
+    <rect width="353" height="89" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="176.5" y="13" class="stereo">&#171;interface&#187;</text>
+    <text x="176.5" y="27" class="cls-name">CatalogRepository</text>
+    <line x1="0" y1="34" x2="353" y2="34" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="42" x2="353" y2="42" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="55.6" class="m" style="font-size:9.2px">+getDestinations(): List&lt;Destination&gt;</text>
+    <text x="8" y="68.2" class="m" style="font-size:9.2px">+findDestinationByCode(code: String): Optional&lt;Destination&gt;</text>
+    <text x="8" y="80.8" class="m" style="font-size:9.2px">+getItemTemplates(): List&lt;ItemTemplate&gt;</text>
   </g>
-  <g transform="translate(742,216)">
-    <rect width="333" height="236" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="166.5" y="13" class="stereo">&#171;record&#187;</text>
-    <text x="166.5" y="27" class="cls-name">ReadinessReport</text>
-    <line x1="0" y1="34" x2="333" y2="34" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="47.2" class="m" style="font-size:8.8px">-ready: boolean</text>
-    <text x="8" y="59.4" class="m" style="font-size:8.8px">-headline: String</text>
-    <text x="8" y="71.6" class="m" style="font-size:8.8px">-packedItemCount: int</text>
-    <text x="8" y="83.8" class="m" style="font-size:8.8px">-unpackedItemCount: int</text>
-    <text x="8" y="96.0" class="m" style="font-size:8.8px">-blockers: List&lt;String&gt;</text>
-    <text x="8" y="108.2" class="m" style="font-size:8.8px">-warnings: List&lt;String&gt;</text>
-    <line x1="0" y1="117" x2="333" y2="117" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="130.2" class="m" style="font-size:8.8px">+ReadinessReport(ready: boolean, headline: String,</text>
-    <text x="8" y="142.4" class="m" style="font-size:8.8px">    packedItemCount: int, unpackedItemCount: int,</text>
-    <text x="8" y="154.6" class="m" style="font-size:8.8px">    blockers: List&lt;String&gt;, warnings: List&lt;String&gt;)</text>
-    <text x="8" y="166.8" class="m" style="font-size:8.8px">+ready(): boolean</text>
-    <text x="8" y="179.0" class="m" style="font-size:8.8px">+headline(): String</text>
-    <text x="8" y="191.2" class="m" style="font-size:8.8px">+packedItemCount(): int</text>
-    <text x="8" y="203.4" class="m" style="font-size:8.8px">+unpackedItemCount(): int</text>
-    <text x="8" y="215.6" class="m" style="font-size:8.8px">+blockers(): List&lt;String&gt;</text>
-    <text x="8" y="227.8" class="m" style="font-size:8.8px">+warnings(): List&lt;String&gt;</text>
+  <g transform="translate(836,126)">
+    <rect width="347" height="106" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="173.5" y="18" class="cls-name">ReadinessChecker</text>
+    <line x1="0" y1="24" x2="347" y2="24" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="37.6" class="m" style="font-size:9.2px" text-decoration="underline">+READY_HEADLINE: String</text>
+    <text x="8" y="50.2" class="m" style="font-size:9.2px" text-decoration="underline">+NOT_READY_HEADLINE: String</text>
+    <text x="8" y="62.8" class="m" style="font-size:9.2px">-findingProviders: List&lt;FindingProvider&gt;</text>
+    <line x1="0" y1="71" x2="347" y2="71" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="84.6" class="m" style="font-size:9.2px">+ReadinessChecker(findingProviders: List&lt;FindingProvider&gt;)</text>
+    <text x="8" y="97.2" class="m" style="font-size:9.2px">+evaluate(trip: Trip): ReadinessReport</text>
   </g>
-  <g transform="translate(742,464)">
-    <rect width="333" height="64" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="166.5" y="13" class="stereo">&#171;interface&#187;</text>
-    <text x="166.5" y="27" class="cls-name">TipProvider</text>
-    <line x1="0" y1="34" x2="333" y2="34" stroke="#0284c7" stroke-width="1.2"/>
-    <line x1="0" y1="42" x2="333" y2="42" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="55.2" class="m" style="font-size:8.8px">+getTips(): List&lt;String&gt;</text>
+  <g transform="translate(836,248)">
+    <rect width="347" height="242" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="173.5" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="173.5" y="27" class="cls-name">ReadinessReport</text>
+    <line x1="0" y1="34" x2="347" y2="34" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="47.6" class="m" style="font-size:9.2px">-ready: boolean</text>
+    <text x="8" y="60.2" class="m" style="font-size:9.2px">-headline: String</text>
+    <text x="8" y="72.8" class="m" style="font-size:9.2px">-packedItemCount: int</text>
+    <text x="8" y="85.4" class="m" style="font-size:9.2px">-unpackedItemCount: int</text>
+    <text x="8" y="98.0" class="m" style="font-size:9.2px">-blockers: List&lt;String&gt;</text>
+    <text x="8" y="110.6" class="m" style="font-size:9.2px">-warnings: List&lt;String&gt;</text>
+    <line x1="0" y1="119" x2="347" y2="119" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="132.6" class="m" style="font-size:9.2px">+ReadinessReport(ready: boolean, headline: String,</text>
+    <text x="8" y="145.2" class="m" style="font-size:9.2px">    packedItemCount: int, unpackedItemCount: int,</text>
+    <text x="8" y="157.8" class="m" style="font-size:9.2px">    blockers: List&lt;String&gt;, warnings: List&lt;String&gt;)</text>
+    <text x="8" y="170.4" class="m" style="font-size:9.2px">+ready(): boolean</text>
+    <text x="8" y="183.0" class="m" style="font-size:9.2px">+headline(): String</text>
+    <text x="8" y="195.6" class="m" style="font-size:9.2px">+packedItemCount(): int</text>
+    <text x="8" y="208.2" class="m" style="font-size:9.2px">+unpackedItemCount(): int</text>
+    <text x="8" y="220.8" class="m" style="font-size:9.2px">+blockers(): List&lt;String&gt;</text>
+    <text x="8" y="233.4" class="m" style="font-size:9.2px">+warnings(): List&lt;String&gt;</text>
   </g>
-  <g transform="translate(742,540)">
-    <rect width="333" height="104" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="166.5" y="17" class="cls-name">ComplianceObserver</text>
-    <line x1="0" y1="24" x2="333" y2="24" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="37.2" class="m" style="font-size:8.8px">-rules: List&lt;ComplianceRule&gt;</text>
-    <text x="8" y="49.4" class="m" style="font-size:8.8px">-latestFindings: List&lt;ComplianceFinding&gt;</text>
-    <line x1="0" y1="58" x2="333" y2="58" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="71.2" class="m" style="font-size:8.8px">+ComplianceObserver(rules: List&lt;ComplianceRule&gt;)</text>
-    <text x="8" y="83.4" class="m" style="font-size:8.8px">+onTripUpdated(trip: Trip)</text>
-    <text x="8" y="95.6" class="m" style="font-size:8.8px">+getLatestFindings(): List&lt;ComplianceFinding&gt;</text>
+  <g transform="translate(836,506)">
+    <rect width="347" height="64" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="173.5" y="13" class="stereo">&#171;interface&#187;</text>
+    <text x="173.5" y="27" class="cls-name">TipProvider</text>
+    <line x1="0" y1="34" x2="347" y2="34" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="42" x2="347" y2="42" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="55.6" class="m" style="font-size:9.2px">+getTips(): List&lt;String&gt;</text>
   </g>
-  <g transform="translate(742,656)">
-    <rect width="333" height="64" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="166.5" y="13" class="stereo">&#171;interface&#187;</text>
-    <text x="166.5" y="27" class="cls-name">PackingStrategyProvider</text>
-    <line x1="0" y1="34" x2="333" y2="34" stroke="#0284c7" stroke-width="1.2"/>
-    <line x1="0" y1="42" x2="333" y2="42" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="55.2" class="m" style="font-size:8.8px">+forPurpose(purpose: TripPurpose): PackingStrategy</text>
+  <g transform="translate(836,586)">
+    <rect width="347" height="106" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="173.5" y="18" class="cls-name">ComplianceObserver</text>
+    <line x1="0" y1="24" x2="347" y2="24" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="37.6" class="m" style="font-size:9.2px">-rules: List&lt;ComplianceRule&gt;</text>
+    <text x="8" y="50.2" class="m" style="font-size:9.2px">-latestFindings: List&lt;ComplianceFinding&gt;</text>
+    <line x1="0" y1="59" x2="347" y2="59" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="72.6" class="m" style="font-size:9.2px">+ComplianceObserver(rules: List&lt;ComplianceRule&gt;)</text>
+    <text x="8" y="85.2" class="m" style="font-size:9.2px">+onTripUpdated(trip: Trip)</text>
+    <text x="8" y="97.8" class="m" style="font-size:9.2px">+getLatestFindings(): List&lt;ComplianceFinding&gt;</text>
   </g>
-  <g transform="translate(742,732)">
-    <rect width="333" height="54" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="166.5" y="17" class="cls-name">PackingStrategyFactory</text>
-    <line x1="0" y1="24" x2="333" y2="24" stroke="#0284c7" stroke-width="1.2"/>
-    <line x1="0" y1="32" x2="333" y2="32" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="45.2" class="m" style="font-size:8.8px">+forPurpose(purpose: TripPurpose): PackingStrategy</text>
+  <g transform="translate(836,708)">
+    <rect width="347" height="64" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="173.5" y="13" class="stereo">&#171;interface&#187;</text>
+    <text x="173.5" y="27" class="cls-name">PackingStrategyProvider</text>
+    <line x1="0" y1="34" x2="347" y2="34" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="42" x2="347" y2="42" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="55.6" class="m" style="font-size:9.2px">+forPurpose(purpose: TripPurpose): PackingStrategy</text>
   </g>
-  <g transform="translate(742,798)">
-    <rect width="333" height="90" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="166.5" y="17" class="cls-name">BusinessPackingStrategy</text>
-    <line x1="0" y1="24" x2="333" y2="24" stroke="#0284c7" stroke-width="1.2"/>
-    <line x1="0" y1="32" x2="333" y2="32" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="45.2" class="m" style="font-size:8.8px">#targetPurpose(): TripPurpose</text>
-    <text x="8" y="57.4" class="m" style="font-size:8.8px">#addPurposeSpecificExtras(destination: Destination,</text>
-    <text x="8" y="69.6" class="m" style="font-size:8.8px">    season: Season, durationDays: int,</text>
-    <text x="8" y="81.8" class="m" style="font-size:8.8px">    items: List&lt;PackableItem&gt;)</text>
+  <g transform="translate(836,788)">
+    <rect width="347" height="54" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="173.5" y="18" class="cls-name">PackingStrategyFactory</text>
+    <line x1="0" y1="24" x2="347" y2="24" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="32" x2="347" y2="32" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="45.6" class="m" style="font-size:9.2px">+forPurpose(purpose: TripPurpose): PackingStrategy</text>
   </g>
-  <g transform="translate(742,900)">
-    <rect width="333" height="90" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-    <text x="166.5" y="17" class="cls-name">OutdoorPackingStrategy</text>
-    <line x1="0" y1="24" x2="333" y2="24" stroke="#0284c7" stroke-width="1.2"/>
-    <line x1="0" y1="32" x2="333" y2="32" stroke="#0284c7" stroke-width="1.2"/>
-    <text x="8" y="45.2" class="m" style="font-size:8.8px">#targetPurpose(): TripPurpose</text>
-    <text x="8" y="57.4" class="m" style="font-size:8.8px">#addPurposeSpecificExtras(destination: Destination,</text>
-    <text x="8" y="69.6" class="m" style="font-size:8.8px">    season: Season, durationDays: int,</text>
-    <text x="8" y="81.8" class="m" style="font-size:8.8px">    items: List&lt;PackableItem&gt;)</text>
+  <g transform="translate(836,858)">
+    <rect width="347" height="92" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="173.5" y="18" class="cls-name">BusinessPackingStrategy</text>
+    <line x1="0" y1="24" x2="347" y2="24" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="32" x2="347" y2="32" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="45.6" class="m" style="font-size:9.2px">#targetPurpose(): TripPurpose</text>
+    <text x="8" y="58.2" class="m" style="font-size:9.2px">#addPurposeSpecificExtras(destination: Destination,</text>
+    <text x="8" y="70.8" class="m" style="font-size:9.2px">    season: Season, durationDays: int,</text>
+    <text x="8" y="83.4" class="m" style="font-size:9.2px">    items: List&lt;PackableItem&gt;)</text>
   </g>
-  <g transform="translate(1129,100)">
-    <rect width="338" height="76" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
-    <text x="169.0" y="13" class="stereo">&#171;interface&#187;</text>
-    <text x="169.0" y="27" class="cls-name">TripStore</text>
-    <line x1="0" y1="34" x2="338" y2="34" stroke="#15803d" stroke-width="1.2"/>
-    <line x1="0" y1="42" x2="338" y2="42" stroke="#15803d" stroke-width="1.2"/>
-    <text x="8" y="55.2" class="m" style="font-size:8.8px">+save(snapshot: TripSnapshot)</text>
-    <text x="8" y="67.4" class="m" style="font-size:8.8px">+load(): Optional&lt;TripSnapshot&gt;</text>
+  <g transform="translate(836,966)">
+    <rect width="347" height="92" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="173.5" y="18" class="cls-name">OutdoorPackingStrategy</text>
+    <line x1="0" y1="24" x2="347" y2="24" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="0" y1="32" x2="347" y2="32" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="8" y="45.6" class="m" style="font-size:9.2px">#targetPurpose(): TripPurpose</text>
+    <text x="8" y="58.2" class="m" style="font-size:9.2px">#addPurposeSpecificExtras(destination: Destination,</text>
+    <text x="8" y="70.8" class="m" style="font-size:9.2px">    season: Season, durationDays: int,</text>
+    <text x="8" y="83.4" class="m" style="font-size:9.2px">    items: List&lt;PackableItem&gt;)</text>
   </g>
-  <g transform="translate(1129,188)">
-    <rect width="338" height="129" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
-    <text x="169.0" y="17" class="cls-name">JsonFileTripStore</text>
-    <line x1="0" y1="24" x2="338" y2="24" stroke="#15803d" stroke-width="1.2"/>
-    <text x="8" y="37.2" class="m" style="font-size:8.8px">-file: Path</text>
-    <text x="8" y="49.4" class="m" style="font-size:8.8px">-mapper: ObjectMapper</text>
-    <line x1="0" y1="58" x2="338" y2="58" stroke="#15803d" stroke-width="1.2"/>
-    <text x="8" y="71.2" class="m" style="font-size:8.8px">+JsonFileTripStore(file: Path)</text>
-    <text x="8" y="83.4" class="m" style="font-size:8.8px">+getFile(): Path</text>
-    <text x="8" y="95.6" class="m" style="font-size:8.8px">+save(snapshot: TripSnapshot)</text>
-    <text x="8" y="107.8" class="m" style="font-size:8.8px">+load(): Optional&lt;TripSnapshot&gt;</text>
-    <text x="8" y="120.0" class="m" style="font-size:8.8px">-moveIntoPlace(temp: Path)</text>
+  <g transform="translate(1287,126)">
+    <rect width="353" height="77" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+    <text x="176.5" y="13" class="stereo">&#171;interface&#187;</text>
+    <text x="176.5" y="27" class="cls-name">TripStore</text>
+    <line x1="0" y1="34" x2="353" y2="34" stroke="#15803d" stroke-width="1.2"/>
+    <line x1="0" y1="42" x2="353" y2="42" stroke="#15803d" stroke-width="1.2"/>
+    <text x="8" y="55.6" class="m" style="font-size:9.2px">+save(snapshot: TripSnapshot)</text>
+    <text x="8" y="68.2" class="m" style="font-size:9.2px">+load(): Optional&lt;TripSnapshot&gt;</text>
   </g>
-  <g transform="translate(1129,329)">
-    <rect width="338" height="80" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
-    <text x="169.0" y="17" class="cls-name">TripAutoSaver</text>
-    <line x1="0" y1="24" x2="338" y2="24" stroke="#15803d" stroke-width="1.2"/>
-    <text x="8" y="37.2" class="m" style="font-size:8.8px">-store: TripStore</text>
-    <line x1="0" y1="46" x2="338" y2="46" stroke="#15803d" stroke-width="1.2"/>
-    <text x="8" y="59.2" class="m" style="font-size:8.8px">+TripAutoSaver(store: TripStore)</text>
-    <text x="8" y="71.4" class="m" style="font-size:8.8px">+onTripUpdated(trip: Trip)</text>
+  <g transform="translate(1287,219)">
+    <rect width="353" height="132" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+    <text x="176.5" y="18" class="cls-name">JsonFileTripStore</text>
+    <line x1="0" y1="24" x2="353" y2="24" stroke="#15803d" stroke-width="1.2"/>
+    <text x="8" y="37.6" class="m" style="font-size:9.2px">-file: Path</text>
+    <text x="8" y="50.2" class="m" style="font-size:9.2px">-mapper: ObjectMapper</text>
+    <line x1="0" y1="59" x2="353" y2="59" stroke="#15803d" stroke-width="1.2"/>
+    <text x="8" y="72.6" class="m" style="font-size:9.2px">+JsonFileTripStore(file: Path)</text>
+    <text x="8" y="85.2" class="m" style="font-size:9.2px">+getFile(): Path</text>
+    <text x="8" y="97.8" class="m" style="font-size:9.2px">+save(snapshot: TripSnapshot)</text>
+    <text x="8" y="110.4" class="m" style="font-size:9.2px">+load(): Optional&lt;TripSnapshot&gt;</text>
+    <text x="8" y="123.0" class="m" style="font-size:9.2px">-moveIntoPlace(temp: Path)</text>
   </g>
-  <g transform="translate(1129,421)">
-    <rect width="338" height="322" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
-    <text x="169.0" y="13" class="stereo">&#171;record&#187;</text>
-    <text x="169.0" y="27" class="cls-name">TripSnapshot</text>
-    <line x1="0" y1="34" x2="338" y2="34" stroke="#15803d" stroke-width="1.2"/>
-    <text x="8" y="47.2" class="m" style="font-size:8.8px">-destinationCode: String</text>
-    <text x="8" y="59.4" class="m" style="font-size:8.8px">-season: Season</text>
-    <text x="8" y="71.6" class="m" style="font-size:8.8px">-purpose: TripPurpose</text>
-    <text x="8" y="83.8" class="m" style="font-size:8.8px">-durationDays: int</text>
-    <text x="8" y="96.0" class="m" style="font-size:8.8px">-airlineTier: String</text>
-    <text x="8" y="108.2" class="m" style="font-size:8.8px">-unpackedItems: List&lt;ItemSnapshot&gt;</text>
-    <text x="8" y="120.4" class="m" style="font-size:8.8px">-luggage: List&lt;LuggageSnapshot&gt;</text>
-    <line x1="0" y1="129" x2="338" y2="129" stroke="#15803d" stroke-width="1.2"/>
-    <text x="8" y="142.2" class="m" style="font-size:8.8px">+TripSnapshot(destinationCode: String, season: Season,</text>
-    <text x="8" y="154.4" class="m" style="font-size:8.8px">    purpose: TripPurpose, durationDays: int,</text>
-    <text x="8" y="166.6" class="m" style="font-size:8.8px">    airlineTier: String, unpackedItems: List&lt;ItemSnapshot&gt;,</text>
-    <text x="8" y="178.8" class="m" style="font-size:8.8px">    luggage: List&lt;LuggageSnapshot&gt;)</text>
-    <text x="8" y="191.0" class="m" style="font-size:8.8px">+destinationCode(): String</text>
-    <text x="8" y="203.2" class="m" style="font-size:8.8px">+season(): Season</text>
-    <text x="8" y="215.4" class="m" style="font-size:8.8px">+purpose(): TripPurpose</text>
-    <text x="8" y="227.6" class="m" style="font-size:8.8px">+durationDays(): int</text>
-    <text x="8" y="239.8" class="m" style="font-size:8.8px">+airlineTier(): String</text>
-    <text x="8" y="252.0" class="m" style="font-size:8.8px">+unpackedItems(): List&lt;ItemSnapshot&gt;</text>
-    <text x="8" y="264.2" class="m" style="font-size:8.8px">+luggage(): List&lt;LuggageSnapshot&gt;</text>
-    <text x="8" y="276.4" class="m" style="font-size:8.8px" text-decoration="underline">+from(trip: Trip): TripSnapshot</text>
-    <text x="8" y="288.6" class="m" style="font-size:8.8px">+toTrip(catalog: CatalogRepository,</text>
-    <text x="8" y="300.8" class="m" style="font-size:8.8px">    airlinePolicies: AirlinePolicyProvider,</text>
-    <text x="8" y="313.0" class="m" style="font-size:8.8px">    itemFactory: ItemFactory): Trip</text>
+  <g transform="translate(1287,367)">
+    <rect width="353" height="81" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+    <text x="176.5" y="18" class="cls-name">TripAutoSaver</text>
+    <line x1="0" y1="24" x2="353" y2="24" stroke="#15803d" stroke-width="1.2"/>
+    <text x="8" y="37.6" class="m" style="font-size:9.2px">-store: TripStore</text>
+    <line x1="0" y1="46" x2="353" y2="46" stroke="#15803d" stroke-width="1.2"/>
+    <text x="8" y="59.6" class="m" style="font-size:9.2px">+TripAutoSaver(store: TripStore)</text>
+    <text x="8" y="72.2" class="m" style="font-size:9.2px">+onTripUpdated(trip: Trip)</text>
   </g>
-  <g transform="translate(1129,755)">
-    <rect width="338" height="175" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
-    <text x="169.0" y="13" class="stereo">&#171;record&#187;</text>
-    <text x="169.0" y="27" class="cls-name">LuggageSnapshot</text>
-    <line x1="0" y1="34" x2="338" y2="34" stroke="#15803d" stroke-width="1.2"/>
-    <text x="8" y="47.2" class="m" style="font-size:8.8px">-id: String</text>
-    <text x="8" y="59.4" class="m" style="font-size:8.8px">-category: String</text>
-    <text x="8" y="71.6" class="m" style="font-size:8.8px">-items: List&lt;ItemSnapshot&gt;</text>
-    <line x1="0" y1="80" x2="338" y2="80" stroke="#15803d" stroke-width="1.2"/>
-    <text x="8" y="93.2" class="m" style="font-size:8.8px">+LuggageSnapshot(id: String, category: String,</text>
-    <text x="8" y="105.4" class="m" style="font-size:8.8px">    items: List&lt;ItemSnapshot&gt;)</text>
-    <text x="8" y="117.6" class="m" style="font-size:8.8px">+id(): String</text>
-    <text x="8" y="129.8" class="m" style="font-size:8.8px">+category(): String</text>
-    <text x="8" y="142.0" class="m" style="font-size:8.8px">+items(): List&lt;ItemSnapshot&gt;</text>
-    <text x="8" y="154.2" class="m" style="font-size:8.8px" text-decoration="underline">+from(bag: Luggage): LuggageSnapshot</text>
-    <text x="8" y="166.4" class="m" style="font-size:8.8px">+toLuggage(itemFactory: ItemFactory): Luggage</text>
+  <g transform="translate(1287,464)">
+    <rect width="353" height="331" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+    <text x="176.5" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="176.5" y="27" class="cls-name">TripSnapshot</text>
+    <line x1="0" y1="34" x2="353" y2="34" stroke="#15803d" stroke-width="1.2"/>
+    <text x="8" y="47.6" class="m" style="font-size:9.2px">-destinationCode: String</text>
+    <text x="8" y="60.2" class="m" style="font-size:9.2px">-season: Season</text>
+    <text x="8" y="72.8" class="m" style="font-size:9.2px">-purpose: TripPurpose</text>
+    <text x="8" y="85.4" class="m" style="font-size:9.2px">-durationDays: int</text>
+    <text x="8" y="98.0" class="m" style="font-size:9.2px">-airlineTier: String</text>
+    <text x="8" y="110.6" class="m" style="font-size:9.2px">-unpackedItems: List&lt;ItemSnapshot&gt;</text>
+    <text x="8" y="123.2" class="m" style="font-size:9.2px">-luggage: List&lt;LuggageSnapshot&gt;</text>
+    <line x1="0" y1="132" x2="353" y2="132" stroke="#15803d" stroke-width="1.2"/>
+    <text x="8" y="145.6" class="m" style="font-size:9.2px">+TripSnapshot(destinationCode: String, season: Season,</text>
+    <text x="8" y="158.2" class="m" style="font-size:9.2px">    purpose: TripPurpose, durationDays: int,</text>
+    <text x="8" y="170.8" class="m" style="font-size:9.2px">    airlineTier: String, unpackedItems: List&lt;ItemSnapshot&gt;,</text>
+    <text x="8" y="183.4" class="m" style="font-size:9.2px">    luggage: List&lt;LuggageSnapshot&gt;)</text>
+    <text x="8" y="196.0" class="m" style="font-size:9.2px">+destinationCode(): String</text>
+    <text x="8" y="208.6" class="m" style="font-size:9.2px">+season(): Season</text>
+    <text x="8" y="221.2" class="m" style="font-size:9.2px">+purpose(): TripPurpose</text>
+    <text x="8" y="233.8" class="m" style="font-size:9.2px">+durationDays(): int</text>
+    <text x="8" y="246.4" class="m" style="font-size:9.2px">+airlineTier(): String</text>
+    <text x="8" y="259.0" class="m" style="font-size:9.2px">+unpackedItems(): List&lt;ItemSnapshot&gt;</text>
+    <text x="8" y="271.6" class="m" style="font-size:9.2px">+luggage(): List&lt;LuggageSnapshot&gt;</text>
+    <text x="8" y="284.2" class="m" style="font-size:9.2px" text-decoration="underline">+from(trip: Trip): TripSnapshot</text>
+    <text x="8" y="296.8" class="m" style="font-size:9.2px">+toTrip(catalog: CatalogRepository,</text>
+    <text x="8" y="309.4" class="m" style="font-size:9.2px">    airlinePolicies: AirlinePolicyProvider,</text>
+    <text x="8" y="322.0" class="m" style="font-size:9.2px">    itemFactory: ItemFactory): Trip</text>
   </g>
-  <g transform="translate(1129,942)">
-    <rect width="338" height="333" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
-    <text x="169.0" y="13" class="stereo">&#171;record&#187;</text>
-    <text x="169.0" y="27" class="cls-name">ItemSnapshot</text>
-    <line x1="0" y1="34" x2="338" y2="34" stroke="#15803d" stroke-width="1.2"/>
-    <text x="8" y="47.2" class="m" style="font-size:8.8px">-id: String</text>
-    <text x="8" y="59.4" class="m" style="font-size:8.8px">-itemType: String</text>
-    <text x="8" y="71.6" class="m" style="font-size:8.8px">-name: String</text>
-    <text x="8" y="83.8" class="m" style="font-size:8.8px">-category: String</text>
-    <text x="8" y="96.0" class="m" style="font-size:8.8px">-weightKg: double</text>
-    <text x="8" y="108.2" class="m" style="font-size:8.8px">-volumeL: double</text>
-    <text x="8" y="120.4" class="m" style="font-size:8.8px">-liquidMl: int</text>
-    <text x="8" y="132.6" class="m" style="font-size:8.8px">-batteryMah: int</text>
-    <text x="8" y="144.8" class="m" style="font-size:8.8px">-tags: Set&lt;ItemTag&gt;</text>
-    <line x1="0" y1="153" x2="338" y2="153" stroke="#15803d" stroke-width="1.2"/>
-    <text x="8" y="166.2" class="m" style="font-size:8.8px">+ItemSnapshot(id: String, itemType: String, name: String,</text>
-    <text x="8" y="178.4" class="m" style="font-size:8.8px">    category: String, weightKg: double, volumeL: double,</text>
-    <text x="8" y="190.6" class="m" style="font-size:8.8px">    liquidMl: int, batteryMah: int, tags: Set&lt;ItemTag&gt;)</text>
-    <text x="8" y="202.8" class="m" style="font-size:8.8px">+id(): String</text>
-    <text x="8" y="215.0" class="m" style="font-size:8.8px">+itemType(): String</text>
-    <text x="8" y="227.2" class="m" style="font-size:8.8px">+name(): String</text>
-    <text x="8" y="239.4" class="m" style="font-size:8.8px">+category(): String</text>
-    <text x="8" y="251.6" class="m" style="font-size:8.8px">+weightKg(): double</text>
-    <text x="8" y="263.8" class="m" style="font-size:8.8px">+volumeL(): double</text>
-    <text x="8" y="276.0" class="m" style="font-size:8.8px">+liquidMl(): int</text>
-    <text x="8" y="288.2" class="m" style="font-size:8.8px">+batteryMah(): int</text>
-    <text x="8" y="300.4" class="m" style="font-size:8.8px">+tags(): Set&lt;ItemTag&gt;</text>
-    <text x="8" y="312.6" class="m" style="font-size:8.8px" text-decoration="underline">+from(item: PackableItem): ItemSnapshot</text>
-    <text x="8" y="324.8" class="m" style="font-size:8.8px">+toItem(itemFactory: ItemFactory): PackableItem</text>
+  <g transform="translate(1287,811)">
+    <rect width="353" height="179" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+    <text x="176.5" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="176.5" y="27" class="cls-name">LuggageSnapshot</text>
+    <line x1="0" y1="34" x2="353" y2="34" stroke="#15803d" stroke-width="1.2"/>
+    <text x="8" y="47.6" class="m" style="font-size:9.2px">-id: String</text>
+    <text x="8" y="60.2" class="m" style="font-size:9.2px">-category: String</text>
+    <text x="8" y="72.8" class="m" style="font-size:9.2px">-items: List&lt;ItemSnapshot&gt;</text>
+    <line x1="0" y1="81" x2="353" y2="81" stroke="#15803d" stroke-width="1.2"/>
+    <text x="8" y="94.6" class="m" style="font-size:9.2px">+LuggageSnapshot(id: String, category: String,</text>
+    <text x="8" y="107.2" class="m" style="font-size:9.2px">    items: List&lt;ItemSnapshot&gt;)</text>
+    <text x="8" y="119.8" class="m" style="font-size:9.2px">+id(): String</text>
+    <text x="8" y="132.4" class="m" style="font-size:9.2px">+category(): String</text>
+    <text x="8" y="145.0" class="m" style="font-size:9.2px">+items(): List&lt;ItemSnapshot&gt;</text>
+    <text x="8" y="157.6" class="m" style="font-size:9.2px" text-decoration="underline">+from(bag: Luggage): LuggageSnapshot</text>
+    <text x="8" y="170.2" class="m" style="font-size:9.2px">+toLuggage(itemFactory: ItemFactory): Luggage</text>
+  </g>
+  <g transform="translate(1287,1006)">
+    <rect width="353" height="343" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+    <text x="176.5" y="13" class="stereo">&#171;record&#187;</text>
+    <text x="176.5" y="27" class="cls-name">ItemSnapshot</text>
+    <line x1="0" y1="34" x2="353" y2="34" stroke="#15803d" stroke-width="1.2"/>
+    <text x="8" y="47.6" class="m" style="font-size:9.2px">-id: String</text>
+    <text x="8" y="60.2" class="m" style="font-size:9.2px">-itemType: String</text>
+    <text x="8" y="72.8" class="m" style="font-size:9.2px">-name: String</text>
+    <text x="8" y="85.4" class="m" style="font-size:9.2px">-category: String</text>
+    <text x="8" y="98.0" class="m" style="font-size:9.2px">-weightKg: double</text>
+    <text x="8" y="110.6" class="m" style="font-size:9.2px">-volumeL: double</text>
+    <text x="8" y="123.2" class="m" style="font-size:9.2px">-liquidMl: int</text>
+    <text x="8" y="135.8" class="m" style="font-size:9.2px">-batteryMah: int</text>
+    <text x="8" y="148.4" class="m" style="font-size:9.2px">-tags: Set&lt;ItemTag&gt;</text>
+    <line x1="0" y1="157" x2="353" y2="157" stroke="#15803d" stroke-width="1.2"/>
+    <text x="8" y="170.6" class="m" style="font-size:9.2px">+ItemSnapshot(id: String, itemType: String, name: String,</text>
+    <text x="8" y="183.2" class="m" style="font-size:9.2px">    category: String, weightKg: double, volumeL: double,</text>
+    <text x="8" y="195.8" class="m" style="font-size:9.2px">    liquidMl: int, batteryMah: int, tags: Set&lt;ItemTag&gt;)</text>
+    <text x="8" y="208.4" class="m" style="font-size:9.2px">+id(): String</text>
+    <text x="8" y="221.0" class="m" style="font-size:9.2px">+itemType(): String</text>
+    <text x="8" y="233.6" class="m" style="font-size:9.2px">+name(): String</text>
+    <text x="8" y="246.2" class="m" style="font-size:9.2px">+category(): String</text>
+    <text x="8" y="258.8" class="m" style="font-size:9.2px">+weightKg(): double</text>
+    <text x="8" y="271.4" class="m" style="font-size:9.2px">+volumeL(): double</text>
+    <text x="8" y="284.0" class="m" style="font-size:9.2px">+liquidMl(): int</text>
+    <text x="8" y="296.6" class="m" style="font-size:9.2px">+batteryMah(): int</text>
+    <text x="8" y="309.2" class="m" style="font-size:9.2px">+tags(): Set&lt;ItemTag&gt;</text>
+    <text x="8" y="321.8" class="m" style="font-size:9.2px" text-decoration="underline">+from(item: PackableItem): ItemSnapshot</text>
+    <text x="8" y="334.4" class="m" style="font-size:9.2px">+toItem(itemFactory: ItemFactory): PackableItem</text>
   </g>
 </svg>
