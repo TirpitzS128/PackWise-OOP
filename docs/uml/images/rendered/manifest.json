@@ -36,23 +36,73 @@
   "cdLayers": [
     {
       "id": "class-diagram",
-      "heading": "CD-1 — Unified Architectural Class Diagram Overview (All 6 Packages)",
-      "caption": "Figure 2: Unified Architectural Class Diagram showing package boundaries, SOLID interfaces, and core cross-layer relationships."
+      "heading": "Layer Overview 1 — Unified Architectural Class Diagram (All 6 Packages)",
+      "caption": "Figure 2: Unified Architectural Class Diagram showing Boundary, Control, and Entity package relationships across all 6 packages."
     },
     {
       "id": "cd-layer-2-domain-policy",
-      "heading": "CD-2 — Domain Entities & Compliance Policy Layer (model + policy)",
-      "caption": "Figure 3: Complete Domain & Compliance Policy Class Diagram — Trip, TripMemento, Luggage & PackableItem hierarchies, Flyweight AirlinePolicy tiers, and ComplianceRule implementations."
+      "heading": "Layer Overview 2 — Domain Entities & Compliance Policy Signatures (model + policy)",
+      "caption": "Figure 3: Complete attribute, constructor, and method signatures for com.packwise.model and com.packwise.policy."
     },
     {
       "id": "cd-layer-3-service-persistence",
-      "heading": "CD-3 — Application Service, Observers, Strategy & Persistence Layer (service + persistence)",
-      "caption": "Figure 4: Complete Service & Persistence Class Diagram — TripSession Facade, TripHistory Caretaker, segregated Observer interfaces, Template-Method PackingStrategies, and atomic JSON persistence."
+      "heading": "Layer Overview 3 — Application Service & Persistence Signatures (service + persistence)",
+      "caption": "Figure 4: Complete attribute, constructor, and method signatures for com.packwise.service and com.packwise.persistence."
     },
     {
       "id": "cd-layer-4-boundary-web",
-      "heading": "CD-4 — Browser GUI Boundary & Web Controller Layer (gui + web)",
-      "caption": "Figure 5: Complete Frontend & Web Boundary Class Diagram — PackWiseGUI, its 11 composed view classes, ApiClient, Javalin ApiController, ResponsePresenter, and immutable record DTOs."
+      "heading": "Layer Overview 4 — Browser GUI Boundary & Web Controller Signatures (gui + web)",
+      "caption": "Figure 5: Complete attribute, constructor, and method signatures for the Browser GUI classes and com.packwise.web / web.dto."
+    }
+  ],
+  "cdItems": [
+    {
+      "id": "cd-01",
+      "heading": "CD-1 Model: trip and luggage"
+    },
+    {
+      "id": "cd-02",
+      "heading": "CD-2 Model: items and item factory"
+    },
+    {
+      "id": "cd-03",
+      "heading": "CD-3 Policy: airline tiers"
+    },
+    {
+      "id": "cd-04",
+      "heading": "CD-4 Policy: compliance rules"
+    },
+    {
+      "id": "cd-05",
+      "heading": "CD-5 Service: session, undo and readiness"
+    },
+    {
+      "id": "cd-06",
+      "heading": "CD-6 Service: observers"
+    },
+    {
+      "id": "cd-07",
+      "heading": "CD-7 Service: packing strategies and catalog"
+    },
+    {
+      "id": "cd-08",
+      "heading": "CD-8 Persistence"
+    },
+    {
+      "id": "cd-09",
+      "heading": "CD-9 Web: server classes"
+    },
+    {
+      "id": "cd-10",
+      "heading": "CD-10 Web: request and response objects"
+    },
+    {
+      "id": "cd-11",
+      "heading": "CD-11 GUI: page object, server access and helpers"
+    },
+    {
+      "id": "cd-12",
+      "heading": "CD-12 GUI: view objects"
     }
   ]
 }

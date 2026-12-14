@@ -1,5 +1,9 @@
 # PackWise — Object-Oriented Travel Packing & Compliance Assistant
 
+* **Course:** Object-Oriented Programming Final Project — **Group 9** (`Shuo Cao sw6529`, `Jason Wang qw2343`, `Eric Wu ew2725`)
+* **GitHub Repository:** [https://github.com/TirpitzS128/PackWise-OOP](https://github.com/TirpitzS128/PackWise-OOP)
+* **Final Project Report (PDF & DOCX):** [`docs/PackWise_Final_Report.pdf`](docs/PackWise_Final_Report.pdf) · [`docs/PackWise_Final_Report.docx`](docs/PackWise_Final_Report.docx)
+
 PackWise is a self-contained, locally run Object-Oriented Java application with a lightweight HTML/CSS/JS GUI. It generates context-aware starter packing lists, lets users pack items into separate luggage containers (`PersonalItem`, `CarryOn`, `CheckedBag`) with live **"Risk of Overflow!"** warnings, and validates bags against airline tier policies (`Budget`, `Normal`, `Premium`, `Transpacific`), aviation security rules, and destination customs bans.
 
 ---
@@ -74,7 +78,14 @@ src/main/resources/public/js/views/
 * **Departure readiness:** each `ComplianceRule` decides whether its findings block departure (`ComplianceSeverity.blocksDeparture()`, or an explicit flag such as the unpacked-passport warning). `ReadinessChecker` only aggregates findings and the `Trip`'s counts, so adding a rule needs no change to it (OCP). The passport is any item tagged `TRAVEL_DOCUMENT` (catalog passport or a "Passport / Travel Document" item the traveler adds), never matched by name.
 * **Persistence:** `TripAutoSaver` (an observer) saves a `TripSnapshot` through the `TripStore` interface after every change; `JsonFileTripStore` writes it atomically to a local JSON file, and `PackWiseApplication` reopens it on startup.
 * **SOLID:** small single-purpose classes (SRP); new rules, bags or tiers are added as new classes (OCP); subclasses are fully substitutable (LSP); purpose-specific advice lives in `TripPurpose`, so adding a purpose needs no if-chain edits (OCP); small interfaces `TripObserver`, `FindingProvider`, `LuggageAdviceProvider`, `TipProvider`, `ComplianceRule`, `CatalogRepository` (ISP); `TripSession` and `ResponsePresenter` depend only on abstractions (`CatalogRepository`, `AirlinePolicyProvider`, `PackingStrategyProvider`, `ItemFactory`, the provider interfaces), wired in `PackWiseApplication` with constructor injection only (DIP); `LiquidItem` and `BatteryItem` can replace `PackableItem` anywhere (LSP).
-* **UML Documentation & Images:**
-  * [Use Cases & Descriptions](docs/uml/use-cases.md) ([PNG](docs/uml/images/use-case-diagram.png) · [SVG](docs/uml/images/use-case-diagram.svg))
-  * [Class Diagram](docs/uml/class-diagram.md) ([PNG](docs/uml/images/class-diagram.png) · [SVG](docs/uml/images/class-diagram.svg))
-  * [Sequence Diagrams](docs/uml/sequence-diagrams.md) ([SD1 PNG](docs/uml/images/sequence-trip-setup.png) · [SD2 PNG](docs/uml/images/sequence-move-item.png))
+* **UML Documentation & High-Resolution PNG / SVG Diagrams:**
+  * [Final Project Report (Vector PDF)](docs/PackWise_Final_Report.pdf) · [Editable Word Report (DOCX)](docs/PackWise_Final_Report.docx)
+  * [Use Cases & Descriptions (`UC-01`..`UC-08`)](docs/uml/use-cases.md) ([PNG](docs/uml/images/use-case-diagram.png) · [SVG](docs/uml/images/use-case-diagram.svg))
+  * [Sequence Diagrams (`SD-01`..`SD-08`)](docs/uml/sequence-diagrams.md):
+    * [SD-01 Configure Trip](docs/uml/images/rendered/sd-01.png) · [SD-02 Add Custom Item](docs/uml/images/rendered/sd-02.png) · [SD-03 Edit Item Size](docs/uml/images/rendered/sd-03.png) · [SD-04 Remove Item](docs/uml/images/rendered/sd-04.png) · [SD-05 Move / Pack Item](docs/uml/images/rendered/sd-05.png) · [SD-06 Add Extra Luggage](docs/uml/images/rendered/sd-06.png) · [SD-07 Remove Luggage](docs/uml/images/rendered/sd-07.png) · [SD-08 Check Departure Readiness](docs/uml/images/rendered/sd-08.png)
+  * [Class Diagrams (`CD-0`..`CD-12` & Layer Views)](docs/uml/class-diagram.md):
+    1. [Layer Overview 1 — Unified Architectural Overview (PNG)](docs/uml/images/class-diagram.png)
+    2. [Layer Overview 2 — Domain Entities & Compliance Policy (PNG)](docs/uml/images/cd-layer-2-domain-policy.png)
+    3. [Layer Overview 3 — Service, Observers, Strategy & Persistence (PNG)](docs/uml/images/cd-layer-3-service-persistence.png)
+    4. [Layer Overview 4 — Browser GUI Boundary & Web Controller (PNG)](docs/uml/images/cd-layer-4-boundary-web.png)
+    5. Detailed Package Views: [CD-0](docs/uml/images/rendered/cd-00.png) · [CD-1](docs/uml/images/rendered/cd-01.png) · [CD-2](docs/uml/images/rendered/cd-02.png) · [CD-3](docs/uml/images/rendered/cd-03.png) · [CD-4](docs/uml/images/rendered/cd-04.png) · [CD-5](docs/uml/images/rendered/cd-05.png) · [CD-6](docs/uml/images/rendered/cd-06.png) · [CD-7](docs/uml/images/rendered/cd-07.png) · [CD-8](docs/uml/images/rendered/cd-08.png) · [CD-9](docs/uml/images/rendered/cd-09.png) · [CD-10](docs/uml/images/rendered/cd-10.png) · [CD-11](docs/uml/images/rendered/cd-11.png) · [CD-12](docs/uml/images/rendered/cd-12.png)
