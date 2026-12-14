@@ -2,6 +2,8 @@
 
 ## Cohesive Layer Class Diagrams (Full-Bleed Landscape Views)
 
+Class Diagram 1 shows the main classes of all six packages and their key relationships. Class Diagrams 2–4 list every attribute and operation with its parameter and return types. The detailed views `CD-0` through `CD-12` below show every class and every relationship with its multiplicities.
+
 1. **Class Diagram 1 — Unified Architectural Overview (`all` packages)**
    ![Class Diagram 1 — Architectural Overview](images/class-diagram.png)
 2. **Class Diagram 2 — Domain Entities & Compliance Policy Layer (`model` + `policy`)**
